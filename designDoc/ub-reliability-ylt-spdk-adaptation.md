@@ -2,7 +2,7 @@
 
 [PR #12](https://github.com/yyyuanhao426-hash/Mooncake/pull/12) · [TENT 设备设计](https://github.com/ren-shi-qi/AnaysisDoc/blob/bf473d794e93ce6664cecf6319576f8192bc15c5/designDoc/tent-ub-reliability-current-and-target.md) · [读写代码走读](https://github.com/ren-shi-qi/AnaysisDoc/blob/bf473d794e93ce6664cecf6319576f8192bc15c5/designDoc/tent-ub-read-write-code-walkthrough.md) · [模块化方案](https://github.com/ren-shi-qi/AnaysisDoc/blob/bf473d794e93ce6664cecf6319576f8192bc15c5/link-level-reliability-modularization/README.md)
 
-[请求如何提交](#1-从-tent-读写看-ylt-和-spdk-如何提交请求) · [当前架构](#2-当前架构) · [各类 WR 现状](#3-各类-wr-现状) · [公共模块改造](#4-公共模块改造) · [YLT 接入](#5-ylt-接入) · [SPDK 接入](#6-spdk-接入) · [接入顺序](#7-接入顺序) · [TENT 接口对照](#8-tent-接入可靠性模块的接口对照)
+[请求如何提交](#1-从-tent-读写看-ylt-和-spdk-如何提交请求) · [当前架构](#2-当前架构) · [各类 WR 现状](#3-各类-wr-现状) · [公共模块改造](#4-公共模块改造) · [YLT 接入](#5-ylt-接入) · [SPDK 接入](#6-spdk-接入) · [接入顺序](#7-接入顺序) · [TENT 接口对照](#8-tent-接入可靠性模块的接口对照) · [工作量估算](#9-适配工作量估算)
 
 ## 1. 从 TENT 读写看 YLT 和 SPDK 如何提交请求
 
@@ -419,3 +419,47 @@ TENT 只提交单边读写。`postJfrWr`、`postJettyRecvWr`、`proposedPath` �
 | 排空单个逻辑 Jetty | [`UbEndpoint`](https://github.com/HangCong126/Mooncake/blob/ff504c3c3d2f7984071f5c813bdf34df39edb369/mooncake-transfer-engine/tent/src/transport/ub/endpoint.cpp#L476-L495) | [`Adapter::quiesceJetty`](https://github.com/HangCong126/Mooncake/blob/ff504c3c3d2f7984071f5c813bdf34df39edb369/mooncake-transfer-engine/tent/src/transport/ub/ub-reliability/tent/adapter.cpp#L720-L748) | `progress → Device::pollJfc` | 停止该 Jetty 的新提交，推进在途请求，只取走属于它的完成。超时仍保留目标和内存引用 |
 | 解除绑定与释放内存 | `UbEndpoint`、TENT 缓冲区管理 | [`unbindJetty / resetJetty / deleteJetty`](https://github.com/HangCong126/Mooncake/blob/ff504c3c3d2f7984071f5c813bdf34df39edb369/mooncake-transfer-engine/tent/src/transport/ub/ub-reliability/tent/adapter.cpp#L555-L576)、[`unregisterLocalSegment / unimportRemoteSegment`](https://github.com/HangCong126/Mooncake/blob/ff504c3c3d2f7984071f5c813bdf34df39edb369/mooncake-transfer-engine/tent/src/transport/ub/ub-reliability/tent/adapter.cpp#L469-L490) | `Device::unimportJetty`、`releaseSegment` | 解除远端目标绑定，释放本地注册段和远端导入段。仍有引用时返回忙，保留资源供后续重试 |
 | 关闭设备 | `UbContext`、`UbTransport::Impl` | [`Adapter::deleteJfc / closeContext`](https://github.com/HangCong126/Mooncake/blob/ff504c3c3d2f7984071f5c813bdf34df39edb369/mooncake-transfer-engine/tent/src/transport/ub/ub-reliability/tent/adapter.cpp#L369-L398)、[`ReliabilityBinding::release`](https://github.com/HangCong126/Mooncake/blob/ff504c3c3d2f7984071f5c813bdf34df39edb369/mooncake-transfer-engine/tent/src/transport/ub/ub-reliability/tent/install.cpp#L202-L214) | `Device::close()` | 清理逻辑队列，确认设备关闭成功，再由原生适配器关闭物理 Context 并退出 |
+
+## 9. 适配工作量估算
+
+**建议先按 33–51 人天安排首轮接入。** YLT 支持故障核验和断连重建，SPDK 保留 TCP capsule，让 target 的数据 READ/WRITE 使用可靠性设备。若还要求 YLT 在连接内切换、SPDK 的 URMA capsule 也能迁移，预计再投入 **22–34 人天**，两阶段合计 **55–85 人天**。
+
+### 9.1 估算范围
+
+估算以第 8 节的接口为起点，复用已有的物理选路、发送池、原生探针和排空机制。TENT 只计回归验证。YLT 计入客户端和服务端，SPDK 计入 initiator 和 target，公共模块只计一次。
+
+按熟悉 C/C++ 和 URMA 的工程师估算。假设已有两台可联调的主机，每端至少两个可用物理口，能够注入链路故障。两端可协同升级，使用 RM 和各候选路径均可注册的主机内存。开发包含接口设计、实现和评审，验证包含自动化用例、双端真机联调、问题修复与回归。这是按工作项拆分的工程估算，尚无两套宿主的实测工时。
+
+### 9.2 首轮接入
+
+| 工作项 | 改动与验收边界 | 开发（人天） | 验证（人天） | 小计（人天） |
+| --- | --- | ---: | ---: | ---: |
+| 公共模块 | 隔离有序连接和独立读写的投递与完成状态，区分队列故障与对端核验。验证预投 RECV 后其他读写仍可多路径选路，回归 TENT | 4–6 | 2–3 | 6–9 |
+| YLT 建连与内存 | 扩展双方握手，建立主备端口、目标和缓冲区映射，校验版本不匹配与建连回滚 | 3–4 | 1–2 | 4–6 |
+| YLT 收发与重建 | 接入 SEND、RECV、补收和协程回调。验证故障后新连接避开故障路径，旧 RPC 只结算一次，缓冲区安全归还 | 3–5 | 2–3 | 5–8 |
+| SPDK C 接口与构建 | 封装设备句柄、投递、轮询和关闭。两个 C 传输模块可独立链接，能区分未接纳与结果未知 | 2–3 | 1–2 | 3–5 |
+| SPDK 双端握手与内存 | 扩展路径和区域描述，打通 initiator 注册、target 导入与撤销。验证切换后访问正确区域且旧代次失效 | 4–6 | 2–3 | 6–9 |
+| SPDK 数据投递与完成 | 接入 target 拉取和推送、额度等待及 poll group 分发。验证拉取失败不执行后端写，推送未完成不返回成功 | 4–6 | 2–3 | 6–9 |
+| SPDK 异常退出 | 处理 abort、断连、在途 DMA 和跨线程回调。验证迟到完成不匹配新 CID，排空前不释放内存 | 2–3 | 1–2 | 3–5 |
+| **首轮合计** | **公共模块 6–9，YLT 9–14，SPDK 18–28** | **22–33** | **11–18** | **33–51** |
+
+若只做一个宿主，并按同一套公共能力交付，YLT 约 **15–23 人天**，SPDK 约 **24–37 人天**。已有公共模块后，新增另一个宿主只计该宿主的工作量。
+
+### 9.3 有序连接迁移的追加投入
+
+首轮允许旧会话失败，由宿主结算后重建。若要求原会话继续使用，双方还要确认旧代次已经停止、新接收队列已经就绪，并对执行结果未知的请求保留退出路径。
+
+| 追加工作项 | 主要改动 | 开发（人天） | 验证（人天） | 小计（人天） |
+| --- | --- | ---: | ---: | ---: |
+| 公共切换协议 | 按连接提出和确认候选，隔离新旧代次，验证双方同时切换、确认丢失和候选再次失效 | 4–6 | 2–3 | 6–9 |
+| YLT 连接内切换 | 保留控制连接，协调旧 RECV 排空、新队列补收和恢复发送。验证分段消息保序与协程单次唤醒 | 4–6 | 3–5 | 7–11 |
+| SPDK URMA capsule | 管理 inline 帧寿命、命令与响应接收额度、qpair 切换和数据阶段依赖，验证切换时无重复执行或重复完成 | 6–9 | 3–5 | 9–14 |
+| **追加合计** | **两套宿主共用切换协议** | **14–21** | **8–13** | **22–34** |
+
+### 9.4 排期与主要不确定性
+
+按两名工程师全职投入、每人每周 5 个工作日估算，**首轮约 4–6 周，两阶段累计约 7–10 周**。先共同确定连接代次、完成归属和排空接口，再并行推进两个宿主。建议一人负责公共模块与 YLT，另一人负责 SPDK 两端。区间已考虑接口衔接和双端联调，未计设备排队或外部依赖修复的等待时间。
+
+最值得先验证的是 **YLT 能否安全收回旧 RECV**，以及 **SPDK 断连后能否证明远端 DMA 已停止**。前者决定连接能否原地切换，后者决定缓冲区何时能重新使用。若现有 provider 无法给出必要证据，应保留断连重建和资源隔离，并单独估算底层改造。
+
+上述范围不含 GPU 内存跨口映射、NUMA 驱动扩展、多版本混合滚动升级、跨控制器容灾和性能专项调优。若要求执行结果未知的 RPC 或 NVMe 命令也能自动重放，还需上层提供去重或幂等协议，不能从链路切换成功推导出重放安全。
