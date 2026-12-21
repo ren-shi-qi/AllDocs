@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" width="1200" height="830" role="img" aria-labelledby="map-title map-desc" lang="zh-CN"><title id="map-title">3FS 接口与数据路径总图</title><desc id="map-desc">POSIX 和 USRBIO 共享文件客户端。KV Cache 专用客户端绕过普通文件路径。三者最终通过块接口访问存储节点。</desc><g font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1200" height="830" rx="0" fill="#fff" stroke="none"/>
+<text x="25" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#112d50">3FS   /   接口与数据路径</text>
+<text x="1172" y="37" text-anchor="end" font-size="16" font-weight="400" fill="#49617e">实线 ↓ 读写请求　　 虚线 ⇢ 元数据与路由</text>
+<rect x="940" y="66" width="237" height="639" rx="14" fill="#f5f8fd" stroke="#d3dfed"/>
+<text x="28" y="97" text-anchor="start" font-size="14" font-weight="700" fill="#49617e">01</text>
+<text x="28" y="121" text-anchor="start" font-size="17" font-weight="700" fill="#112d50">应用接口</text>
+<text x="28" y="236" text-anchor="start" font-size="14" font-weight="700" fill="#49617e">02</text>
+<text x="28" y="260" text-anchor="start" font-size="17" font-weight="700" fill="#112d50">本机交互</text>
+<text x="28" y="381" text-anchor="start" font-size="14" font-weight="700" fill="#49617e">03</text>
+<text x="28" y="405" text-anchor="start" font-size="17" font-weight="700" fill="#112d50">客户端</text>
+<text x="28" y="497" text-anchor="start" font-size="14" font-weight="700" fill="#49617e">04</text>
+<text x="28" y="521" text-anchor="start" font-size="17" font-weight="700" fill="#112d50">网络传输</text>
+<text x="28" y="603" text-anchor="start" font-size="14" font-weight="700" fill="#49617e">05</text>
+<text x="28" y="627" text-anchor="start" font-size="17" font-weight="700" fill="#112d50">存储接口</text>
+<text x="28" y="720" text-anchor="start" font-size="14" font-weight="700" fill="#49617e">06</text>
+<text x="28" y="744" text-anchor="start" font-size="17" font-weight="700" fill="#112d50">数据落盘</text>
+<g data-route="file">
+<rect x="130" y="66" width="248" height="102" rx="10" fill="#eaf2ff" stroke="none"/>
+<rect x="130" y="66" width="248" height="5" rx="2" fill="#1754b5" stroke="none"/>
+<text x="254" y="95" text-anchor="middle" font-size="16" font-weight="600" fill="#1754b5">普通文件应用</text>
+<text x="254" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#1754b5">POSIX 文件接口</text>
+<text x="254" y="151" text-anchor="middle" font-size="15" font-weight="400" fill="#112d50">open · pread · pwrite</text>
+<path d="M254 168V191" stroke="#1754b5" stroke-width="2"/><path d="M249 189h10l-5 8Z" fill="#1754b5"/>
+<rect x="130" y="197" width="248" height="110" rx="10" fill="#eaf2ff" stroke="none"/>
+<text x="254" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#1754b5">内核 FUSE</text>
+<text x="254" y="260" text-anchor="middle" font-size="16" font-weight="400" fill="#112d50">转发文件读写请求</text>
+<text x="254" y="286" text-anchor="middle" font-size="14" font-weight="400" fill="#112d50">数据经内核交付</text>
+<path d="M254 307V333" stroke="#1754b5" stroke-width="2"/><path d="M249 331h10l-5 8Z" fill="#1754b5"/>
+</g>
+<g data-route="usr">
+<rect x="395" y="66" width="248" height="102" rx="10" fill="#f1ebff" stroke="none"/>
+<rect x="395" y="66" width="248" height="5" rx="2" fill="#6541a9" stroke="none"/>
+<text x="519" y="95" text-anchor="middle" font-size="16" font-weight="600" fill="#6541a9">高并发文件应用</text>
+<text x="519" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#6541a9">USRBIO 批量接口</text>
+<text x="519" y="151" text-anchor="middle" font-size="15" font-weight="400" fill="#112d50">通过 FUSE 打开，取得 fd</text>
+<path d="M519 168V191" stroke="#6541a9" stroke-width="2"/><path d="M514 189h10l-5 8Z" fill="#6541a9"/>
+<rect x="395" y="197" width="248" height="110" rx="10" fill="#f1ebff" stroke="none"/>
+<text x="519" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#6541a9">共享内存</text>
+<text x="519" y="260" text-anchor="middle" font-size="16" font-weight="400" fill="#112d50">Ior 提交请求、接收通知</text>
+<text x="519" y="286" text-anchor="middle" font-size="14" font-weight="400" fill="#112d50">Iov 存数据，绕过 FUSE 数据路径</text>
+<path d="M519 307V333" stroke="#6541a9" stroke-width="2"/><path d="M514 331h10l-5 8Z" fill="#6541a9"/>
+</g>
+<g data-route="kv">
+<rect x="660" y="66" width="248" height="102" rx="10" fill="#def6ef" stroke="none"/>
+<rect x="660" y="66" width="248" height="5" rx="2" fill="#007360" stroke="none"/>
+<text x="784" y="95" text-anchor="middle" font-size="16" font-weight="600" fill="#007360">推理服务   /   vnext 新增</text>
+<text x="784" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#007360">KV Cache 专用接口</text>
+<text x="784" y="151" text-anchor="middle" font-size="15" font-weight="400" fill="#112d50">open_table · read · write</text>
+<path d="M784 168V191" stroke="#007360" stroke-width="2"/><path d="M779 189h10l-5 8Z" fill="#007360"/>
+<rect x="660" y="197" width="248" height="110" rx="10" fill="#def6ef" stroke="none"/>
+<text x="784" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#007360">KV Cache 客户端库</text>
+<text x="784" y="260" text-anchor="middle" font-size="16" font-weight="400" fill="#112d50">按表和缓存键访问</text>
+<text x="784" y="286" text-anchor="middle" font-size="14" font-weight="400" fill="#112d50">不打开普通文件，不经 USRBIO</text>
+<path d="M784 307V333" stroke="#007360" stroke-width="2"/><path d="M779 331h10l-5 8Z" fill="#007360"/>
+</g>
+<g data-route="file usr">
+<rect x="130" y="339" width="513" height="105" rx="10" fill="#eaf2ff" stroke="#adc6ed"/>
+<text x="386" y="373" text-anchor="middle" font-size="21" font-weight="700" fill="#1754b5">3FS 文件客户端  /  用户态守护进程</text>
+<text x="386" y="401" text-anchor="middle" font-size="17" font-weight="400" fill="#112d50">用文件布局把 fd、偏移、长度换成块请求</text>
+<text x="386" y="426" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">普通文件和 USRBIO 共用这一步</text>
+<path d="M386 444V470" stroke="#1754b5" stroke-width="2"/><path d="M381 468h10l-5 8Z" fill="#1754b5"/>
+</g>
+<g data-route="kv">
+<rect x="660" y="339" width="248" height="105" rx="10" fill="#def6ef" stroke="#96d5c7"/>
+<text x="784" y="373" text-anchor="middle" font-size="19" font-weight="700" fill="#007360">专用客户端的块寻址</text>
+<text x="784" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#112d50">前缀哈希 ＋ 缓存类型</text>
+<text x="784" y="426" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">直接构造块请求</text>
+<path d="M784 444V470" stroke="#007360" stroke-width="2"/><path d="M779 468h10l-5 8Z" fill="#007360"/>
+</g>
+<rect x="130" y="476" width="778" height="68" rx="10" fill="#e8eef8" stroke="none"/>
+<text x="519" y="504" text-anchor="middle" font-size="20" font-weight="700" fill="#112d50">批量 RPC  ·  RDMA 数据传输</text>
+<text x="519" y="528" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">把发往同一存储节点的多个请求合并发送</text>
+<path d="M519 544V565" stroke="#112d50" stroke-width="2"/><path d="M514 563h10l-5 8Z" fill="#112d50"/>
+<rect x="130" y="571" width="778" height="87" rx="10" fill="#112d50" stroke="none"/>
+<text x="519" y="606" text-anchor="middle" font-size="23" font-weight="700" fill="white">Chunk API   /   存储服务的块读写接口</text>
+<text x="519" y="636" text-anchor="middle" font-size="17" font-weight="400" fill="#dcecff">按块键查本地索引，定位数据所在的文件和偏移</text>
+<path d="M320 658V684" stroke="#112d50" stroke-width="2"/><path d="M315 682h10l-5 8Z" fill="#112d50"/>
+<path d="M718 658V684" stroke="#112d50" stroke-width="2"/><path d="M713 682h10l-5 8Z" fill="#112d50"/>
+<rect x="130" y="690" width="380" height="85" rx="10" fill="#eaf2ff" stroke="none"/>
+<rect x="528" y="690" width="380" height="85" rx="10" fill="#def6ef" stroke="none"/>
+<text x="320" y="723" text-anchor="middle" font-size="20" font-weight="700" fill="#1754b5">复制链  ·  CRAQ</text>
+<text x="320" y="751" text-anchor="middle" font-size="16" font-weight="400" fill="#112d50">各节点分别存一份完整的块</text>
+<text x="718" y="723" text-anchor="middle" font-size="20" font-weight="700" fill="#007360">EC 链  ·  纠删码</text>
+<text x="718" y="751" text-anchor="middle" font-size="16" font-weight="400" fill="#112d50">各节点分散存放数据片和校验片</text>
+<text x="1058" y="100" text-anchor="middle" font-size="19" font-weight="700" fill="#112d50">控制与元数据</text>
+<text x="1058" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">按需查询，文件内容不经此处</text>
+<g data-route="file usr">
+<rect x="955" y="157" width="207" height="140" rx="10" fill="#fff" stroke="#d3dfed"/>
+<text x="1058" y="189" text-anchor="middle" font-size="18" font-weight="700" fill="#1754b5">元数据服务</text>
+<text x="1058" y="221" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">文件路径 → inode、布局</text>
+<text x="1058" y="247" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">由 FoundationDB 持久化</text>
+<text x="1058" y="273" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">两种文件访问共用</text>
+<path d="M602 339V324H922V226H954" stroke="#1754b5" stroke-width="2" stroke-dasharray="5 5" fill="none"/><path d="M947 221l8 5-8 5Z" fill="#1754b5"/>
+</g>
+<rect x="955" y="355" width="207" height="140" rx="10" fill="#fff" stroke="#d3dfed"/>
+<text x="1058" y="387" text-anchor="middle" font-size="18" font-weight="700" fill="#112d50">集群管理服务</text>
+<text x="1058" y="419" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">节点状态、复制链与版本</text>
+<text x="1058" y="445" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">各客户端获取路由</text>
+<text x="1058" y="471" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">过期时刷新后重试</text>
+<path d="M644 438H651V459H925V424H954 M909 424H925" stroke="#49617e" stroke-width="2" stroke-dasharray="5 5" fill="none"/><path d="M947 419l8 5-8 5Z" fill="#49617e"/>
+<rect x="951" y="531" width="215" height="158" rx="10" fill="#fff" stroke="#d3dfed"/>
+<text x="1058" y="564" text-anchor="middle" font-size="17" font-weight="700" fill="#112d50">如何区分两个接口？</text>
+<text x="1058" y="596" text-anchor="middle" font-size="16" font-weight="700" fill="#6541a9">USRBIO 面向应用</text>
+<text x="1058" y="620" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">处理文件和偏移</text>
+<text x="1058" y="650" text-anchor="middle" font-size="16" font-weight="700" fill="#007360">Chunk API 面向客户端</text>
+<text x="1058" y="674" text-anchor="middle" font-size="15" font-weight="400" fill="#49617e">处理数据块</text>
+<text x="26" y="810" text-anchor="start" font-size="15" font-weight="400" fill="#49617e">逻辑分层示意  ·  只画请求方向，省略响应与缓存命中。复制与 EC 是冗余方式，按块选择。</text>
+<text x="1170" y="810" text-anchor="end" font-size="15" font-weight="400" fill="#49617e">3FS  §3.2 / §3.3 / §6.2</text>
+</g>
+</svg>
