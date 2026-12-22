@@ -62,9 +62,15 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 
 .holes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0}.holes span{padding:12px 0;text-align:center;background:#dfebff;border:2px solid #c2d8fa;border-radius:7px;color:#174996;font-weight:650}.holes .cold{background:#fff1d8;border-color:#f2c173;color:#844304}.holes .free{background:repeating-linear-gradient(135deg,#fff,#fff 5px,#e9eef3 5px,#e9eef3 9px);border:2px dashed #718397;color:#344a61}#eviction,#takeaway,#decode-owner{scroll-margin-top:85px}#eviction output{display:block;margin:10px 0;font-size:15px}#eviction code{overflow-wrap:anywhere}#eviction button{cursor:pointer}.reading-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 20px;font-size:15px}
 
-.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 14px}.choices>div{display:flex;flex-direction:column;background:#fff;border:1px solid #d1ddea;border-top:4px solid #1b5acc;border-radius:12px;padding:18px}.choices>div:last-child{border-top-color:#008570}.choices h3{margin:10px 0 6px;font-size:21px}.choices p{font-size:15px;line-height:1.7;margin:4px 0 16px}.choices a{display:block;margin-top:auto;padding-top:12px;border-top:1px solid #dce6f0;font-size:14px;line-height:1.65}.choices a b{display:block;font-size:19px}.choices .tag{align-self:flex-start;font-size:13px}
-.prefixrow{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:8px;margin:13px 0;font-size:14px}.prefixrow>div{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.prefixrow i{background:#dae7fa;border-radius:4px;height:31px}.prefixrow i.used{background:#098374}.prefixrow i.work{background:#3564bc}.prefixrow i.question{background:#3564bc}#prefix-view output{display:block;line-height:1.75;margin:12px 0 6px}#prefix-view .pick{flex-wrap:wrap}#prefix-view .row{flex-wrap:wrap;gap:10px}#prefix-view{scroll-margin-top:80px}
-@media(max-width:960px){.choices{grid-template-columns:1fr}nav div{overflow-x:auto;white-space:nowrap}nav div a{flex-shrink:0}.prefixrow{grid-template-columns:70px 1fr;gap:4px}.prefixrow i{height:24px}.choices>div{padding:14px}}
+
+#io-needs{margin:18px 0 10px}#io-needs table{border-collapse:separate;border-spacing:0;width:100%;border-radius:12px;overflow:hidden;border:1px solid #cfdaea;table-layout:fixed}
+#io-needs th,#io-needs td{line-height:1.52;padding:11px 12px;text-align:left;vertical-align:top;font-size:15px;overflow-wrap:anywhere;border:0;border-bottom:1px solid #dce5f1}
+#io-needs thead th{color:#18395f;background:#e6effb;font-size:14px}#io-needs tbody th{color:#143963;background:#f7faff;font-size:16px}
+#io-needs tr:last-child>*{border-bottom:none}#io-needs tbody tr:last-child>*{background:#f0faf7}#io-needs tr>*:first-child{width:15%}#io-needs tr>*:nth-child(2){width:22%}#io-needs tr>*:nth-child(3){width:20%}#io-needs tr>*:nth-child(4){width:22%}#io-needs td b{color:#16498b;display:block;font-weight:650}#io-needs td small,#io-needs th small{font-size:13px;line-height:1.5;margin-top:5px}#io-needs .rw{display:flex;gap:3px;margin:8px 0 4px;max-width:175px}#io-needs .rw i{flex:1;height:16px;border-radius:3px;background:#dce5ef}#io-needs .rw .r{background:#2b65bd}#io-needs .rw .w{background:#00816e}.io-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:18px;color:#415673}.io-legend span:before{display:inline-block;content:"";width:12px;height:12px;border-radius:3px;margin-right:5px;background:#2b65bd}.io-legend span+span:before{background:#00816e}.io-legend span+span+span:before{background:#dce5ef}
+@media(max-width:880px){#io-needs table,#io-needs tbody{display:block;border:none;background:none}#io-needs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#io-needs tr{display:block;border:1px solid #cfdaea;border-radius:10px;overflow:hidden;background:white;margin-bottom:13px}#io-needs tbody tr>*:nth-child(n){display:block;width:auto;padding:10px 13px;border:0}#io-needs tbody tr td:nth-child(n){display:grid;grid-template-columns:73px minmax(0,1fr);gap:8px;border-top:1px solid #e1e9f4;font-size:14px}#io-needs td:before{content:attr(data-label);font-weight:600;color:#48648a;font-size:13px}#io-needs th small{display:inline;margin-left:10px}.io-legend{gap:8px}}
+
+
+@media(max-width:960px){nav div{overflow-x:auto;white-space:nowrap}nav div a{flex-shrink:0}}
 
 #toc{padding:26px 0 0}#toc h2{font-size:24px;margin:0}#toc .row,.chapter-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:14px}.toc-list>div{border:1px solid #d3e0ee;background:white;display:flex;border-radius:9px;align-items:center;padding:8px 12px;gap:10px}.toc-list a{display:flex;gap:12px;align-items:center;flex:1;min-width:0;font-size:16px;font-weight:600;color:#193b65}.toc-list a:hover{color:var(--b)}.toc-list a b{font-size:13px;color:var(--b)}.toc-list small{white-space:nowrap;font-size:13px}.fold{cursor:pointer;border:1px solid #c5d6ec;border-radius:7px;padding:6px 12px;color:#154f9c;background:white;font-family:inherit;font-size:14px;white-space:nowrap}.fold:hover,.fold[aria-expanded=false]{background:#e5efff;color:#174caa}.fold:focus-visible{outline:3px solid #079480}.chapter-bar{margin-bottom:8px}.chapter-bar>div:last-child{display:flex;gap:14px;align-items:center;font-size:14px}.chapter-body[hidden]{display:none!important}.chapter-folded{padding:17px 0 6px;border-bottom:1px solid #d6e1ec}.chapter-folded h2{font-size:21px;margin:0 0 8px;color:#526784}#terms .row{flex-wrap:wrap;gap:8px}#prod .moreio{margin:9px 0}#prod .moreio>summary{font-size:16px}#prod .moreio>div{display:block}#prod .moreio article{padding:14px 0}#prod .moreio>summary::marker{color:#135dba}
 @media(max-width:780px){.toc-list{grid-template-columns:1fr}.toc-list>div{gap:6px;padding:8px}.toc-list a{font-size:14px;gap:7px}.fold{font-size:13px;padding:6px 9px}.toc-list small{font-size:12px}nav div{overflow-x:auto}nav a{flex-shrink:0}#toc .row{gap:8px}}
@@ -86,11 +92,11 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 @media print{#fig-guide [data-fig]::after{display:none}}
 
 
-#kv-why,#kv-reason{scroll-margin-top:82px}#kv-why{margin:26px 0 14px}#kv-why h3{margin-bottom:10px}#kv-reason{margin:14px 0}.kv-route{display:grid;grid-template-columns:1.5fr 1fr auto 1.7fr auto 1.7fr auto 1fr;gap:10px;align-items:center;font-size:15px;color:#174991}.kv-route span{padding:14px 4px;text-align:center;background:#eaf2ff;border-radius:7px;font-weight:600}.kv-route i{font-style:normal}.kv-route.direct{color:#006d61}.kv-route.direct span{background:#dbf4ed}.kv-route.direct span:nth-of-type(2){grid-column:4/7}.kv-count .stats3{margin:0}.kv-count .stats3 b span{color:inherit}
-@media(max-width:800px){.kv-route,.kv-route.direct{grid-template-columns:1fr;gap:3px;text-align:center}.kv-route.direct span:nth-of-type(2){grid-column:auto}.kv-route i{transform:rotate(90deg);line-height:1}.kv-route span{padding:6px}.kv-count .stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.kv-count .stats3>div{padding:6px}.kv-count .stats3 b{font-size:15px}.kv-count .stats3 small{font-size:12px}}
+#kv-why,#kv-reason{scroll-margin-top:82px}#kv-why{margin:26px 0 14px}#kv-why h3{margin-bottom:10px}#kv-reason{margin:14px 0}.kv-route{display:grid;grid-template-columns:1.5fr 1fr auto 1.7fr auto 1.7fr auto 1fr;gap:10px;align-items:center;font-size:15px;color:#174991}.kv-route span{padding:14px 4px;text-align:center;background:#eaf2ff;border-radius:7px;font-weight:600}.kv-route i{font-style:normal}.kv-route.direct{color:#006d61}.kv-route.direct span{background:#dbf4ed}.kv-route.direct span:nth-of-type(2){grid-column:4/7}
+@media(max-width:800px){.kv-route,.kv-route.direct{grid-template-columns:1fr;gap:3px;text-align:center}.kv-route.direct span:nth-of-type(2){grid-column:auto}.kv-route i{transform:rotate(90deg);line-height:1}.kv-route span{padding:6px}}
 </style>
 <header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语速查</a><a href="#base">3FS 架构</a><a href="#delta">版本对照</a><a href="#scenes">应用选型</a><a href="#prod">文件实测</a><a href="#kv">推理缓存</a><a href="#reliability">可靠性</a></div></nav></header>
-<div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>从共享文件系统到推理缓存</h2><p>3FS 把多台服务器的磁盘和带宽汇集起来。预处理保留文件兼容性，训练应对集中写入，推理靠共享缓存减少重复计算。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
+<div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>从共享文件系统到推理缓存</h2><p>3FS 把多台服务器的磁盘和带宽汇集起来。预处理顺序扫描，训练随机取样、集中保存检查点，推理批量读取分散的 KV 块。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
 <main>
 <section id="toc" aria-label="分享目录"><div class="row"><h2>目录 <small>约 20 分钟</small></h2><div><button class="fold" id="unfold">全部展开</button> <button class="fold" id="fold">全部折叠</button></div></div><div id="toc-list" class="toc-list"></div></section>
 <section id="terms">
@@ -198,7 +204,7 @@ inference('恢复盘延迟从约 2 ms 升至 4 ms，但文件分布在数十至�
 
 pages.push({"notes":"每一格代表 64 KiB，先用两行图让大家数出 16 格和 10 格。后台转换以块为单位，论文举例是写满且约 30 分钟没有被覆盖。这样新写入不必同步更新分散在多台机器上的校验数据。代价是读 EC 块可能先多一次元数据查询。客户端可以并行多读一份校验，利用最快到达的足够数量的响应减少等待。"});
 add('长前缀需要读带宽，隔天再用还需要缓存容量',85,'§2 · 据表 1、表 2 重绘',3,
-'<div class="flow"><b>上次的长文档</b><b>已有对话</b><b class="green">新问题</b></div><div class="flow"><b style="flex:2.06" class="gray">相同前缀 · 读取已缓存的 KV</b><b class="green">新增部分 · 计算</b></div>'+
+'<div class="flow"><b>前缀越长，涉及的块越多</b><b class="green">多块并发读取，考验随机读带宽</b></div>'+
 split('<div class="panel"><h3>读取上下文长度 · P90</h3><div>'+bar('Flash API',165/261*100,'165K')+bar('Pro API',100,'261K')+bar('Flash 聊天',157/261*100,'157K')+'</div><small>单位为 token，观测 3 天</small></div>',
 '<div class="panel"><h3>缓存块复用间隔 · P99</h3><div>'+bar('Flash API',1553/80712*100,'26 分',true)+bar('Pro API',2323/80712*100,'39 分',true)+bar('Flash 聊天',100,'22.4 小时',true)+bar('Pro 聊天',45966/80712*100,'12.8 小时',true)+'</div><small>观测 4 天，按秒换算</small></div>','two')+note('上下文长度决定要读多少，复用间隔决定要留多久。'),
 '论文披露，DeepSeek 每天服务超过 100 万亿个 token。这个数字衡量总体服务规模，不能直接换算成缓存读取流量。左侧 P90 表示约九成请求在该长度以内，剩下的一成仍然很长。右侧看缓存块两次使用的时间间隔，Flash 聊天的第 99 百分位约为 22.4 小时。两个样本窗口不同，不能把两个分位数拼成同一个请求。');
@@ -230,11 +236,6 @@ part('base',1,'3FS 把多台机器的磁盘组织成共享文件系统',3);
 out+='<div class="chapter-lead">训练任务在 A 组 GPU 上保存检查点，重启后 B 组 GPU 能从同一路径读回。<strong>文件名保持不变，3FS 在底层把一次读拆给多台存储服务器并行完成。</strong></div>';
 out+=note('3FS 优先保障高带宽、强一致性和跨平台兼容。数据集与检查点通常写好后反复读，任务运行时很少删除。单次小 I/O 的最低延迟和高频目录更新排在后面。')+
 '<div class="reading-links"><b>微信文章重点导读</b><a href="#io-path">文件读写</a><a href="#meta-layers">缓存索引</a><a href="#eviction">打孔淘汰</a><a href="#decode-owner">降级读</a><a href="#takeaway">落地条件与疑点</a></div>';
-
-
-
-
-
 
 item('paper','图 1 上半部是两种文件接口，下半部是两条访问路径',
 '<p>两种接口都通向中间的 <b>3FS Userspace Client（用户态客户端）</b>。例如用 USRBIO 读文件，先通过左上打开文件，客户端向左下查询布局。再从右上提交批量读，客户端从右下取回数据。</p>'+
@@ -396,28 +397,31 @@ grid(['生产实例','用途与容量','聚合带宽 · 日均 → 峰值'],[
 ['独立全闪 · 300 节点','推理缓存约 100 PiB','读 6.3 → 10.8 TiB/s<br>写 530 → 858 GiB/s'],
 ['机械盘 · 最大实例','约 500 PiB 网页与备份，块大小调到 10 MiB 量级','适合大容量顺序读写，论文未给出同口径带宽']
 ])+'<p>两套全闪实例的单节点配置相同。每台有 96 核 AMD EPYC 9A85、12 × 96 GB DDR5-6400、20 × 30.72 TB PCIe 5.0 ×4 NVMe SSD 和两张 400 Gbps ConnectX-7 网卡，使用 RoCE 网络。通用集群另有 3 台物理节点部署元数据服务、FoundationDB 和集群管理服务。图 2 的 200 Gbps 指计算客户端。</p>',ref(8,'§5.1–5.2')+'　'+ref(11,'§6.2、§7'));
-out+='<div class="bridge"><span>选接口时，先看应用要读写文件，还是要按前缀复用推理缓存。</span><a href="#scenes">应用选型 ↓</a></div>';
-part('scenes',3,'应用场景与接口选型',2);
-out+='<div class="chapter-lead"><strong>选接口，先看应用手里有什么。</strong>预处理和训练知道文件名与偏移，推理服务匹配完历史前缀，手里拿到的是一组缓存键。<a href="#kv-why">这组键为什么值得单独做一个客户端？ ↓</a></div>'+
-'<div class="choices"><div><span class="tag">已有 · POSIX / FUSE</span><h3>预处理已有的文件</h3><p>Smallpond 用 DuckDB 处理 CSV、Parquet。已有工具按文件名读写，依赖目录、重命名或链接，挂载后即可沿用。</p><a href="#graysort"><b>110.5 TiB · 30 分 14 秒</b>图 6　50 台计算节点完成排序。这里测的是整项任务。↘</a></div>'+
-'<div><span class="tag">已有 · USRBIO</span><h3>批量读样本、写检查点</h3><p>仍按文件偏移读写。应用能批量提交、管理共享缓冲区，且普通异步 I/O 达不到目标时，可用 USRBIO 减少拷贝。</p><a href="#single-client"><b>两者都可达约 23 GiB/s</b>图 2　并发充足时 POSIX AIO 和 USRBIO 均接近上限。同配置下 USRBIO 通常延迟更低。↘</a></div>'+
-'<div><span class="tag new">vnext 新增 · KV Cache Client</span><h3>按前缀键批量取回 KV</h3><p>推理服务需要用键找块、写入新块、回收冷块。专用客户端直接把键转成块请求，免去在应用侧把键映射到文件位置。</p><a href="#kv-why"><b>每 128 个 token 一块</b>§6.2　以 V4.1-Flash 的压缩 KV 为例，每块约 112 KiB。看一次追问会读几块。↘</a></div></div>'+
-'<p><b>训练怎么选？</b>　<a href="#checkpoint">图 3</a> 中，集群典型写峰约 3 TiB/s，持续约 6 秒。论文未披露训练框架的接口。选型时可用相同检查点、并发和硬件，比较两条文件路径的保存时间、恢复时间与 CPU 占用。</p>'+
-'<div id="kv-why"><h3>旧版已能把 KV 存成文件，为什么还要做专用客户端？</h3><p><strong>USRBIO 减少文件读写中的拷贝，但调用方仍要给出文件描述符和偏移。专用客户端让推理服务直接提交缓存键。</strong> 用一次追问看看差别发生在哪里。</p></div>'+
-'<div class="board" id="prefix-view"><div class="row"><h4>第一步　推理服务匹配前缀，确定能复用多少 KV</h4><div class="pick" role="group" aria-label="前缀是否匹配"><button data-reuse="8">原文追问</button><button data-reuse="3">中途改文</button><button data-reuse="0">缓存已淘汰</button></div></div>'+
-'<p>模型处理输入时会为每层生成键和值（KV）。保留这些中间结果，下次就可以跳过相同前缀的预填充计算。</p>'+
-'<div class="prefixrow"><b>首次输入</b><div>'+('<i class="work"></i>'.repeat(10))+'</div></div><div class="prefixrow"><b>再次提问</b><div id="reuse-strip"></div></div>'+
-'<small>蓝色需要计算，绿色可以复用。示例中每格 512 个 token，前 8 格是报告，后 2 格是问题。</small><output id="reuse-result" aria-live="polite"></output>'+
-'<div class="kv-count">'+stats(['<span id="hit-tokens"></span>','命中的前缀 token'],['<span id="hit-blocks"></span>','要取回的压缩 KV 块'],['<span id="hit-bytes"></span>','逻辑读取量 · 约'])+'</div>'+
-'<small>按 V4.1-Flash 每 128 个 token 一块、每块 112 KiB 估算。假设可复用的块全部从 3FS 读取。块数与文件打开次数、RPC 次数没有一一对应关系。</small></div>'+
-'<div class="board" id="kv-reason"><h4>第二步　已知前缀哈希和缓存类型，怎样取回这些块？</h4>'+
+out+='<div class="bridge"><span>同一套存储要服务几种截然不同的读写方式。先看访问位置和请求如何成批到达，再选接口。</span><a href="#scenes">应用选型 ↓</a></div>';
+part('scenes',3,'三类应用的读写需求与接口选型',2);
+const ioStrip=pattern=>'<div class="rw" aria-hidden="true">'+[...pattern].map(c=>'<i class="'+c+'"></i>').join('')+'</div>';
+const ioHeads=['应用场景','对象与大小','访问位置','批量与并发','接口选择'];
+const ioRows=[
+['预处理<small>扫描与中间结果</small>','<b>大文件或数据分区</b>扫描输入，分批写出中间结果。<small><a href="#graysort">图 6 · 排序总量 110.5 TiB ↘</a></small>','<b>以顺序读写为主</b>'+ioStrip('rrrrrrrr....')+ioStrip('..wwwwwwww..'),'多台机器并行处理不同分区，每个任务连续读写一段数据。','<b>POSIX / FUSE</b>保留路径、目录和重命名，直接沿用 Smallpond、DuckDB。'],
+['训练<small>加载样本</small>','<b>大文件中的小记录</b>可用 FFRecord 把许多样本打包。<small>样本大小随数据集变化。</small>','<b>打乱采样时随机读</b>'+ioStrip('r..r.r...r..')+'<small>同一文件内的不同偏移</small>','一个训练批次要取多条记录，可合并请求或并发读取。','<b>POSIX AIO / USRBIO</b>先测异步读。提交或拷贝开销较高时评估 USRBIO。'],
+['训练<small>保存与恢复检查点</small>','<b>一份状态约 10 TiB</b>V4-Pro 的模型参数和优化器状态合计。<small><a href="#checkpoint">图 3 · 集群写入峰值 ↘</a></small>','<b>大段顺序写、顺序读</b>'+ioStrip('wwwwwwwwww..')+ioStrip('rrrrrrrrrr..'),'每 5–20 分钟集中保存一次。后训练和评测可同时加载多份检查点。','<b>先测文件接口</b>按保存窗口与恢复时限评估 USRBIO。论文未披露实际调用接口。'],
+['推理<small>读写 KV Cache</small>','<b>按键访问缓存块</b>每 128 个 token 一块。压缩块约 112–630 KiB。<small><a href="#cache-perf">图 7 · 缓存池读写 ↘</a></small>','<b>随机读为主，持续写入</b>'+ioStrip('.r...rr..r.r')+ioStrip('..w....w....'),'一次请求批量取回多个分散的块。新块陆续写入，空间满时淘汰冷块。','<b>KV Cache Client</b>按前缀键批量访问块服务，无需先定位文件偏移。<small>vnext 新增</small>']
+];
+out+='<div class="chapter-lead"><strong>大文件也可以批量随机读。</strong> 例如一次提交十条样本读取请求，每条指向同一个文件里的不同位置。</div>'+
+'<div class="io-legend"><b>访问位置示意</b><span>读</span><span>写</span><span>本批未访问</span><small>格子表示逻辑位置，色块数量不代表流量或读写比例。</small></div>'+
+'<div id="io-needs"><table aria-label="预处理、训练与推理的读写需求"><thead><tr>'+ioHeads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+ioRows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map((cell,i)=>'<td data-label="'+ioHeads[i+1]+'"><div>'+cell+'</div></td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+'<small>表中大小分别指排序总量、单份检查点总量或单个压缩块，不代表单次 I/O 大小。接口列包含选型建议。'+ref(2,'论文 §2')+'　'+ref(10,'§6.2')+'　'+ref(11,'§7')+'　'+link(firstRead,'3FS 样本随机读取')+'　'+link('https://github.com/HFAiLab/ffrecord','FFRecord')+'</small>'+
+
+'<div id="kv-why"><h3>样本和 KV 都是批量随机读，为什么用不同接口？</h3><p>打包样本时，数据集索引可以预先记录每条样本的文件偏移。推理缓存不断写入、淘汰，应用手里只有前缀键。<strong>如果沿用文件接口，缓存层还要持续维护键与文件位置的对应关系。</strong></p></div>'+
+
+'<div class="board" id="kv-reason"><h4>同样一批 KV 块，两条路径怎样定位数据</h4>'+
 '<div class="kv-route"><b>旧版 · 文件</b><span>缓存键</span><i>→</i><span>找到对应文件和偏移</span><i>→</i><span>用 fd 和偏移读文件</span><i>→</i><span>块服务</span></div>'+
 '<div class="kv-route direct"><b>vnext · 专用客户端</b><span>缓存键</span><i>→</i><span>按键批量提交块请求</span><i>→</i><span>块服务</span></div>'+
-'<p><b>换成 USRBIO 能省掉中间这步吗？</b>　USRBIO 能批量读写、复用已打开的文件，但它只接受文件位置，无法直接回答“这个前缀的 KV 在哪儿”。</p>'+
-pair('<b>假设每块单独存成文件</b>用键生成文件名很方便。新块写入、冷块淘汰时却要频繁创建和删除目录项。','<b>假设把多块合进大文件</b>文件数量减少了。缓存层又得维护键到偏移的索引，还要追踪哪些区间可以回收。')+
+extra('文件方案的两种取舍 · 独立文件或合并存放',pair('<b>假设每块单独存成文件</b>用键生成文件名很方便。新块写入、冷块淘汰时却要频繁创建和删除目录项。','<b>假设把多块合进大文件</b>文件数量减少了。缓存层又得维护键到偏移的索引，还要追踪哪些区间可以回收。')+'<small>两种布局用于解释设计取舍。论文未披露旧版具体布局，也未证明元数据是旧版瓶颈。</small>')+
+
 '<p><b>vnext 把定位交给块服务。</b>　客户端按键选择目标链，存储节点用本地 RocksDB 找到数据位置。冷块可按 LRU 直接回收。文件目录和 inode 不再参与这条路径，底层的索引、批量 RPC 和空间分配仍可复用。</p>'+
-'<small>上面两种文件布局用于解释设计取舍。论文没有披露旧版实际采用的文件布局，也没有证明元数据是当时的性能瓶颈。'+link(repo+'#readme','官方新旧路径说明')+'　'+ref(10,'§6.2 · 低开销索引与回收')+'</small></div>'+
-pair('<b>独立 SSD 池解决容量问题</b>超过一成请求的上下文超过 15 万 token，聊天缓存复用间隔的 P99 超过 12 小时。低成本的大容量池让不同节点隔天仍有机会复用。<a href="#kv">表 1、2 ↓</a>','<b>专用客户端解决按键访问问题</b>论文报告读齐一次请求所需 KV 的中位耗时为 14.7 ms。这是整套系统的观测值，作者没有单独测出省去文件路径节省了多少时间。<a href="#cache-perf">图 7 ↓</a>')+
+'<small>'+link(repo+'#readme','官方新旧路径说明')+'　'+ref(10,'§6.2 · 低开销索引与回收')+'</small></div>'+
+
 '<div class="bridge"><span>保留文件名和目录语义的任务，仍要在 POSIX 与 USRBIO 之间选择。下面看同一客户端上的对照实验。</span><a href="#prod">文件实测 ↓</a></div>';
 part('prod',4,'文件 I/O 实测，何时值得接入 USRBIO？',2);
 out+='<div class="chapter-lead"><strong>先测普通异步文件接口。</strong> 若已满足时限，现有程序可以继续使用。若内核转发和内存拷贝限制了吞吐，再用相同负载评估 USRBIO。</div>';
@@ -474,8 +478,8 @@ split('<div>独立发送　·　同时在途占 8 格'+slots(8,'busy')+'</div>',
 extra('RDMA 的读写方向取决于发起方','<p>读写方向取决于谁发起操作。应用读文件时，块服务器主动写入客户端内存。应用写文件时，块服务器从客户端拉取数据，使用 RDMA READ，由每台块服务器限制同时拉取的请求数。32 是论文部署中的接收端配置，不是每秒请求数。</p>'),ref(12,'§7 · 拥塞控制'));
 out+='</div></details>';
 out+='<div class="bridge"><span>两条文件路径都要把文件偏移换成块号。推理服务已经知道要找的上下文前缀，可以省去这一步。</span><a href="#kv">推理缓存 ↓</a></div>';
-part('kv',5,'推理按上下文前缀取块，复用已经完成的计算',5);
-out+='<div class="chapter-lead">前面比较了按键取块和读文件。回到长报告的例子，缓存也可能已经淘汰。线上能否复用，取决于三个条件。<strong>前缀匹配得上，缓存保留得够久，数据能及时送到 GPU。</strong> 先看真实请求对带宽和容量的要求。</div>';
+part('kv',5,'推理缓存要同时满足随机读带宽与长时间留存',5);
+out+='<div class="chapter-lead"><strong>一条请求要读多少块，决定读取压力。一个块隔多久再用，决定容量需求。</strong> 下面用线上分布解释独立 SSD 池的规模，再看按键批量读写的实现。</div>';
 
 use(11,'data','<p>论文报告每天服务超过 100 万亿个 token。存储要承担多少流量，还取决于前缀长度和复用间隔。以 V4-Flash 聊天为例，上下文长度的 P90 为 15.7 万 token，缓存块复用间隔的 P99 约为 22.4 小时。两项统计来自不同窗口，分别说明一次要读的量和两次访问之间的间隔。</p>'+pages[11].body);
 out+=extra('表 1、2 · 上下文长度和缓存复用间隔的完整分位数',grid(['上下文长度 · 3 天','P50','P90','P95','P99','最大'],[['Flash API','14.3K','165K','259K','483K','1M'],['Pro API','54.3K','261K','371K','507K','1M'],['Flash 聊天','9.5K','157K','307K','632K','972K']])+grid(['复用间隔 · 4 天（秒）','P50','P90','P95','P99','P99.9'],[['Flash API',8,161,163,'1,553','50,130'],['Pro API',13,108,243,'2,323','59,938'],['Flash 聊天',66,'1,545','8,855','80,712','198,536'],['Pro 聊天',37,391,'1,723','45,966','166,718']])+'<p>三个场景的上下文长度中位数都超过 9 千 token。即使是复用较快的 API，P99.9 间隔也超过 13 小时。表 1 未列 Pro 聊天，两个观察窗口不能拼成同一次请求。</p>',ref(2,'表 1')+'　'+ref(3,'表 2'));
@@ -666,17 +670,7 @@ grid(['要验证什么','线上结果依赖什么','如何在自己的负载上�
 pair('<b>疑点一 · BIBD 能否直接扩到任意规模</b>固定每条链的节点数和每对节点的共现次数后，链数随节点数的平方增长。论文未披露任意规模下的分组方案。<a href="#balance">看七节点演示 ↑</a>','<b>疑点二 · 112 KiB 如何切成 4 片</b>直接等分为 28 KiB，与论文所述大于 32 KiB 有差异。需要核实实际落盘尺寸，现有信息无法确认是否有填充。')+'</div>';
 out+='<div class="conclude"><h3>回到选型，先看任务最怕哪种等待</h3><p><b>预处理</b>看整批数据多久跑完。<b>训练</b>看写入峰值时保存和恢复要多久。两者都可先测文件接口，拷贝成为瓶颈时再评估 USRBIO。</p><p><b>推理</b>看前缀能否命中、多久读齐。<b>故障时</b>还要看元数据能否访问、剩余分片够不够，以及补写和重算哪个更划算。</p></div>';
 $('#story').innerHTML=out+'</section><footer><b>原始资料</b>　'+link(pdf,'DeepSeek 3FS 系统论文')+'　'+link(old,'main 设计文档')+'　'+link(repo,'vnext 仓库')+'<br><b>延伸资料</b>　'+link(qa,'DeepInfer 部署问答')+'　'+link(model,'V4.1-Flash 模型说明')+'　'+link(wechat,'微信文章《DeepSeek 3FS最新论文：100 PiB KV Cache的生产存储架构》')+'<br>图 1–8 均取自论文原图，点击可放大。其他图示依据标注章节绘制，容量和成本比例为算例。</footer>';
-function showReuse(n){
-  const blocks=n*512/128;
-  $('#hit-tokens').textContent=(n*512).toLocaleString('en-US');
-  $('#hit-blocks').textContent=blocks;
-  $('#hit-bytes').textContent=blocks?(blocks*112/1024).toFixed(2)+' MiB':'0 MiB';
 
-  document.querySelectorAll('[data-reuse]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.reuse)===n));
-  $('#reuse-strip').innerHTML='<i class="used"></i>'.repeat(n)+'<i class="work"></i>'.repeat(10-n);
-  $('#reuse-result').textContent=({8:'报告完全相同，直接读取前 8 格的 KV，只需对新问题的 2 格做预填充。',3:'从第 4 格开始改了内容，只有前 3 格仍匹配。后文即使相同，也依赖已改变的上文，剩余 7 格需要重新计算。',0:'报告内容相同，但没有可用的 KV。模型需要重新处理全部 10 格，仍然可以回答问题。'})[n];
-}
-document.querySelectorAll('[data-reuse]').forEach(b=>b.onclick=()=>showReuse(Number(b.dataset.reuse)));showReuse(8);
 $('#punch').onclick=()=>{const slot=$('#cold-slot'),empty=slot.classList.toggle('free');slot.textContent=empty?'空洞':'C';$('#punch').textContent=empty?'重置示例':'淘汰 C';$('#punch-result').textContent=empty?'索引 A B D E　·　占用 4 格。C 已释放，D、E 偏移和文件长度保持不变。':'索引 A B C D E　·　占用 5 格。C 最久未访问，下一次回收会选中它。'};
 for(const [id,n] of [['single-client',2],['graysort',6],['checkpoint',3],['cache-perf',7]])document.querySelector('[data-fig="'+n+'"]').closest('article').id=id;
 function ioDemo(k){const ops=25e9/(k*1024),gb=Math.min(25e9,400000*k*1024); document.querySelectorAll('[data-kib]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.kib)===k));$('#io-req').textContent='约需 '+(ops/1e4).toFixed(2)+' 万次 I/O 每秒';$('#io-fill').style.width=gb/25e9*100+'%';$('#io-explain').textContent=ops>400000?'按 40 万 IOPS 估算，只能传输约 '+(gb/1073741824).toFixed(2)+' GiB/s。':'所需 IOPS 低于参考值。还需检验并发、内存拷贝和设备是否跟得上。'}
@@ -772,7 +766,7 @@ function fail(x){document.querySelectorAll('#fail button').forEach(b=>b.setAttri
 $('#fail').onclick=e=>{if(e.target.tagName==='BUTTON')fail(e.target.textContent)};fail('A');
 const zoom=$('dialog');document.querySelectorAll('[data-fig]').forEach(b=>b.onclick=()=>{$('dialog img').src=b.firstChild.src;$('dialog b').textContent=b.firstChild.alt;zoom.showModal()});zoom.onclick=e=>{if(e.target===zoom||e.target.tagName==='BUTTON')zoom.close()};
 
-const chapterTitles=['术语速查','3FS 基础架构','2025 开源版与 vnext','应用场景与接口选型','文件接口实测','推理与 KV Cache','可靠性与故障恢复'];
+const chapterTitles=['术语速查','3FS 基础架构','2025 开源版与 vnext','读写需求与接口选型','文件接口实测','推理与 KV Cache','可靠性与故障恢复'];
 const chapters=[$('#terms'),...document.querySelectorAll('#story > section')];
 const folds=[];
 function foldButton(parent,id,label){
