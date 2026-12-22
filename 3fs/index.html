@@ -21,7 +21,7 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 @media(max-width:980px){#interfaces .mobilehint{display:block}#interfaces{padding:10px}}@media print{#interfaces svg{min-width:0}#interfaces .muted-route{opacity:1}#interfaces .pick{display:none}#interfaces{break-inside:avoid}}
 .chunkmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.chunkmap>div{padding:13px;background:#eaf2ff;border-top:4px solid var(--b);border-radius:8px}.chunkmap>div.ec{background:#e2f6ef;border-color:var(--g)}.chunkmap .ec strong{color:var(--g)}.chunkmap strong,.chunkmap small{display:block}.chunkmap .chunkfill{height:11px;background:white;margin:9px 0;border-radius:3px}.chunkfill i{display:block;height:100%;border-radius:3px;background:var(--b)}.ec .chunkfill i{background:var(--g)}.chunkmap>div.focused{outline:2px solid #243f61;outline-offset:2px}#ec-decision .pick button{white-space:normal}#ec-decision .pick{gap:8px}#ec-decision output{display:block;min-height:3.5em}#gpu-path .lane b{margin-bottom:4px}#gpu-path .direct{border:1px dashed #899ab3;background:#f5f7fb;padding:12px;border-radius:7px;text-align:center}
 @media(max-width:700px){.chunkmap{grid-template-columns:1fr}.chunkmap>div{padding:10px}.chunkmap .chunkfill{height:7px}#ec-decision .pick button{flex:1 1 40%;padding:7px 4px}}
-#gpu-path{scroll-margin-top:6px}
+#gpu-path{scroll-margin-top:80px}.gpu-trade{padding:12px;background:var(--tint);color:var(--ink);border-radius:8px;line-height:1.55;font-size:15px;text-align:left;margin:10px 0 14px}.gpu-trade b{display:block;margin-bottom:3px}.gpu-trade span{font-size:14px}.gpu-explain{font-size:16px;line-height:1.75}.gpu-explain b{color:#114b9f}
 .gpu-routes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .gpu-route{--ink:#184da3;--tint:#e7efff;display:grid;gap:0;border:1px solid var(--l);border-radius:12px;padding:16px;color:var(--ink);text-align:center;min-width:0}
 .gpu-route.gds{--ink:#006957;--tint:#def5ee}
@@ -548,10 +548,11 @@ use(13);
 item('data','缓存保留数天，两款模型的周平均命中率达到 95.0% 和 97.6%', '<p>读得快之外，还要在用户返回时留得住。图 8 比较两款模型各自的线上表现。下方滑块单独演示计费变化，不能据此推算 GPU 成本降幅。</p>'+split(fig(8,'命中率与保留时间下界'),'<h4>实际观测 · 一周平均命中率</h4><div>'+bar('V4-Flash',95,'95.0%')+bar('V4-Pro',97.6,'97.6%',true)+'</div><p>保留时间下界为 API 2.7 天、聊天 7.7 天。空间满时按 LRU 淘汰，这些天数不代表固定有效期。</p>','two')+
 grid(['命中率观察窗口','V4-Flash','V4-Pro'],[['§6.2 · 单日最低','94.1%','96.2%'],['图 8 · 一周内下界','> 92.0%','> 96.3%'],['图 8 · 一周平均','≈ 95.0%','≈ 97.6%']])+inference('保留时间取所有块服务器上从最后访问到淘汰的最短观测间隔。两个场景的下界均以天计，可以覆盖大量跨小时复用。','单日和一周是不同的观测窗口。论文没有对不同容量做对照，无法据此确定最小所需容量或计算 GPU 节省比例。')+
 '<div class="panel"><h4>输入费用试算　·　从 95% 到 99%，未命中部分减少 80%</h4>'+split('<div class="row"><label for="rate">目标命中率</label><b id="target"></b></div><input id="rate" type="range" min="95" max="100" value="99" step=".1"><small>假设命中单价为未命中的 1/50，按每 100 个输入 token 计算相对费用。</small>','<div id="bars"></div><div class="row"><span>输入费用变化</span><b class="num" id="save" aria-live="polite"></b></div>','two')+'</div>',ref(11,'图 8 · §1–2、§6.2'),pages[14].notes);
-out+='<div class="bridge">读齐 KV 后，还需要把数据送入显存。接下来沿着一次读取看数据如何移动，以及 14.7 ms 这个指标没有单独拆出的搬运成本。</div>';
+out+='<div class="bridge">图 7 的 14.7 ms 描述一次请求的 KV 读取。要判断 GPU 会不会等数据，还得看这些块怎样进入显存、何时能被下一层使用。</div>';
 const gpuRoute=direct=>`<div class="gpu-route ${direct?'gds':''}">
-<h4>${direct?'远端 GDS 直通路径':'DeepSeek V4.1-Flash'}</h4>
-<small>${direct?'对照模型 · 假设设备和文件系统支持直通':'DeepInfer 公开流程 · 两阶段搬运'}</small>
+<h4>${direct?'远端 GDS 直通 · 对照方案':'DeepInfer · 实际部署'}</h4>
+<small>${direct?'假设存储栈支持直通，传输前需准备好目标显存':'V4.1-Flash · 独立进程取数，引擎逐层搬入'}</small>
+<div class="gpu-trade">${direct?'<b>直接写入指定的 GPU 缓冲区</b><span>省去主机中转。提前读取时，需要为在途数据留出可写的显存空间。</span>':'<b>提前取回，按层送入 GPU</b><span>取数进程先写共享内存。引擎按计算进度读同一份数据，代价是多一次主机写入和读出。</span>'}</div>
 <div class="gpu-source">远端存储　·　1 GiB KV</div>
 <div class="gpu-net">↓　跨网络 1 次　·　进入计算节点</div>
 <div class="gpu-node">网卡 ① <span>接收远端数据</span></div>
@@ -564,17 +565,19 @@ ${direct?`<div class="gpu-leg bypass"><span>PCIe ①<br>1 GiB</span><b>网卡直
 <div class="gpu-node hbm">GPU 显存 HBM <span>收到 1 GiB</span></div>
 <div class="gpu-totals"><div><b>${direct?'1 次':'2 次'}</b><small>网卡参与</small></div><div><b>${direct?'1 GiB':'3 GiB'}</b><small>PCIe 搬运合计</small></div><div><b>${direct?'0':'2 GiB'}</b><small>主机内存读写</small></div></div>
 </div>`;
-item('ext','DeepInfer 用网卡把 KV 从主机内存送进显存',
-'<p>第一段把 KV 从远端缓存池取到本机，第二段把 KV 分层送进 GPU。DeepInfer 团队发现，小块搬运时 CUDA 拷贝引擎表现不佳，因此在第二段使用 GDR。</p>'+
-'<div class="board" id="gpu-path"><h4>从远端读取 1 GiB，比较计算节点上的搬运路径</h4><small>按公开流程推算的有效数据流量，非硬件计数器实测。两条路径均假设只从远端取数一次。</small>'+
+item('ext','既然 GDS 能直达显存，为什么 DeepInfer 先写共享内存？',
+'<div class="gpu-explain"><p><b>共享内存让取数进程和推理引擎按各自的节奏工作。</b> 独立进程异步从 3FS 取回 KV，推理引擎里的线程从同一块主机内存逐层搬进显存，尽量让搬运和前向计算同时进行。</p>'+
+'<p><b>工程示例</b>　假设 GPU 正在算第 5 层，第 6 层的目标显存还在使用。左图可以先把第 6 层的 KV 留在主机内存。右图若要同时预取，就得另备可写的显存，或者等原来的位置可用。若目标显存早已备好，直通能少搬数据。</p>'+
+'<small>DeepInfer 公开了左图的流程和逐层重叠目标。上面的显存复用场景用来解释取舍，公开资料没有说明是否评测过 GDS，也没有给出两条路径的端到端对照结果。</small></div>'+
+'<div class="board"><h4>同样从远端读 1 GiB，区别在于数据先落在哪里</h4><small>按公开流程推算的有效数据流量，非硬件计数器实测。两条路径均假设只从远端取数一次。</small>'+
 '<div class="gpu-routes">'+gpuRoute(false)+gpuRoute(true)+'</div>'+
-note('两次网卡参与，只有一次跨网络取数。第一阶段网卡把数据放进主机共享内存，第二阶段由网卡做本地搬运，从内存读出并写进显存。')+
+note('<b>两条路径都只跨网络取一次。</b> 左图网卡第二次参与的是本机内存到显存的搬运。右图少了主机内存这一站，也可能用到 GDR。')+
 '<small>图中 ①、② 标记网卡的两次工作，不代表两张物理网卡。官方未说明是否复用同一张卡或具体的本机回环方式。PCIe 按端点间的数据搬运段计数，主机内存按读写字节计数，两者有重叠，不能相加。忽略协议、冗余片、重试和存储端内部 I/O。3 段搬运不代表同一条链路承载 3 倍流量或延迟增加到 3 倍。</small></div>'+
-'<div class="gpu-why"><h4>两段搬运的收益与代价</h4>'+
-pair('<b>官方说明　·　为何用网卡搬第二段</b>DeepInfer 报告，CUDA 拷贝引擎处理细粒度 KV 块时表现不佳。使用 GDR 后，网卡可利用 PCIe 带宽，无需占用 GPU 的计算单元（SM）。引擎尝试让逐层搬运与前向计算重叠。','<b>工程推断　·　为何先放进主机内存</b>独立进程可提前取回后续层的数据，让推理引擎按需搬入显存。这样可把存储到达时间与显存分配分开，代价是额外的内存流量、PCIe 传输和缓冲区占用。')+
-'<p>公开资料解释了第二段为何选 GDR，未给出保留中转缓冲区与 GDS 直通的端到端对照实验。GDS 也能异步预取。要判断哪条路径更快，应在同样的并发和块大小下，比较 GPU 等数据的时间、显存占用和首个 token 的尾延迟。</p></div>'+
-note('<b>KV Cache 客户端决定取哪些块，GDR 让网卡能直接访问显存，GDS 直通路径则让存储数据绕过主机内存中转。</b> DeepInfer 公开流程在第二段用了 GDR，整条路径仍经过主机共享内存。')+
-extra('远端 GDS 可借助 GDR 访问显存','<p>可以。远程存储的 GDS 直通路径可以借助支持 GDR 的网卡访问 GPU 显存。判断是否实现存储直达显存，要看数据实际落在哪里，不能只看客户端名称或是否使用 RDMA。</p>'),
+'<div class="gpu-why"><h4>看图时容易混淆的两个问题</h4>'+
+pair('<b>为什么第二段用 GDR？</b>DeepInfer 报告 CUDA 拷贝引擎处理细粒度 KV 时表现不佳。改用 RDMA 网卡搬运，可充分利用 PCIe 带宽，也不占用 GPU 计算单元（SM）。这项观察只涉及第二段。','<b>把 GDR 换成 GDS 就能直通吗？</b>GDR 让网卡访问显存。GDS 直通还需要存储栈支持把数据直接交给 GPU。3FS 专用客户端按键读块，标准 cuFile 按文件句柄和偏移读，接入时还要解决接口和缓冲区的衔接。')+
+'<p><b>如何判断哪条更适合？</b>　GDS 也支持异步读取。让两条路径处理相同的 KV 块、并发量和显存预算，再比较 GPU 等待数据的时间、主机与显存的峰值占用、首个 token 的 P99 延迟。仅凭少两段 PCIe 搬运无法判断端到端收益。</p></div>'+
+'<small>'+link(kvSource+'lib/KvCacheLib.h','3FS · BlobKey 与 IoBufHandle')+'　'+link('https://docs.nvidia.com/gpudirect-storage/api-reference-guide/cufile-api-functional-specification.html','NVIDIA · cuFile 异步读取')+'</small>',
+
 link(qa,'DeepInfer 部署说明')+'　'+link('https://docs.nvidia.com/gpudirect-storage/overview-guide/index.html','NVIDIA GDS')+'　'+link('https://docs.nvidia.com/cuda/gpudirect-rdma/','NVIDIA GDR'));
 out+='<div class="bridge"><span>一个长前缀跨越多块 SSD。单盘故障就可能让多个前缀缺片，集中重算会突然增加 GPU 负担。</span><a href="#reliability">故障恢复 ↓</a></div>';
 part('reliability',6,'故障时先保证能读，再按数据价值恢复冗余',5);
@@ -790,6 +793,7 @@ function poolDemo(mode){
  });
 }
 document.querySelectorAll('[data-pool]').forEach(b=>b.onclick=()=>poolDemo(b.dataset.pool));poolDemo('busy');
+$('.gpu-explain').closest('article').id='gpu-path';
 const chapterTitles=['术语速查','3FS 基础架构','2025 开源版与 vnext','读写需求与接口选型','文件接口实测','推理与 KV Cache','可靠性与故障恢复'];
 const chapters=[$('#terms'),...document.querySelectorAll('#story > section')];
 const folds=[];
