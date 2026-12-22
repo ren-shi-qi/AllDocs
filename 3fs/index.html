@@ -85,6 +85,9 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 @media(max-width:850px){#fig-guide{grid-template-columns:1fr;gap:10px}#fig-guide figure{max-width:530px;margin:auto;padding:7px}.fig-key{font-size:14px}.fig-key b{font-size:14px}#fig-guide [data-fig]::after{border-width:2px}}
 @media print{#fig-guide [data-fig]::after{display:none}}
 
+
+#kv-why,#kv-reason{scroll-margin-top:82px}#kv-why{margin:26px 0 14px}#kv-why h3{margin-bottom:10px}#kv-reason{margin:14px 0}.kv-route{display:grid;grid-template-columns:1.5fr 1fr auto 1.7fr auto 1.7fr auto 1fr;gap:10px;align-items:center;font-size:15px;color:#174991}.kv-route span{padding:14px 4px;text-align:center;background:#eaf2ff;border-radius:7px;font-weight:600}.kv-route i{font-style:normal}.kv-route.direct{color:#006d61}.kv-route.direct span{background:#dbf4ed}.kv-route.direct span:nth-of-type(2){grid-column:4/7}.kv-count .stats3{margin:0}.kv-count .stats3 b span{color:inherit}
+@media(max-width:800px){.kv-route,.kv-route.direct{grid-template-columns:1fr;gap:3px;text-align:center}.kv-route.direct span:nth-of-type(2){grid-column:auto}.kv-route i{transform:rotate(90deg);line-height:1}.kv-route span{padding:6px}.kv-count .stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.kv-count .stats3>div{padding:6px}.kv-count .stats3 b{font-size:15px}.kv-count .stats3 small{font-size:12px}}
 </style>
 <header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语速查</a><a href="#base">3FS 架构</a><a href="#delta">版本对照</a><a href="#scenes">应用选型</a><a href="#prod">文件实测</a><a href="#kv">推理缓存</a><a href="#reliability">可靠性</a></div></nav></header>
 <div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>从共享文件系统到推理缓存</h2><p>3FS 把多台服务器的磁盘和带宽汇集起来。预处理保留文件兼容性，训练应对集中写入，推理靠共享缓存减少重复计算。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
@@ -395,17 +398,27 @@ grid(['生产实例','用途与容量','聚合带宽 · 日均 → 峰值'],[
 ])+'<p>两套全闪实例的单节点配置相同。每台有 96 核 AMD EPYC 9A85、12 × 96 GB DDR5-6400、20 × 30.72 TB PCIe 5.0 ×4 NVMe SSD 和两张 400 Gbps ConnectX-7 网卡，使用 RoCE 网络。通用集群另有 3 台物理节点部署元数据服务、FoundationDB 和集群管理服务。图 2 的 200 Gbps 指计算客户端。</p>',ref(8,'§5.1–5.2')+'　'+ref(11,'§6.2、§7'));
 out+='<div class="bridge"><span>选接口时，先看应用要读写文件，还是要按前缀复用推理缓存。</span><a href="#scenes">应用选型 ↓</a></div>';
 part('scenes',3,'应用场景与接口选型',2);
-out+='<div class="chapter-lead"><strong>读写文件，先用 POSIX。批量文件 I/O 受内核转发或拷贝限制时，评估 USRBIO。推理要复用历史计算时，用 KV Cache。</strong> 旧版已能把 KV 存成文件，vnext 新增的专用客户端可以按键直接读写缓存块。</div>'+
+out+='<div class="chapter-lead"><strong>选接口，先看应用手里有什么。</strong>预处理和训练知道文件名与偏移，推理服务匹配完历史前缀，手里拿到的是一组缓存键。<a href="#kv-why">这组键为什么值得单独做一个客户端？ ↓</a></div>'+
 '<div class="choices"><div><span class="tag">已有 · POSIX / FUSE</span><h3>预处理已有的文件</h3><p>Smallpond 用 DuckDB 处理 CSV、Parquet。已有工具按文件名读写，依赖目录、重命名或链接，挂载后即可沿用。</p><a href="#graysort"><b>110.5 TiB · 30 分 14 秒</b>图 6　50 台计算节点完成排序。这里测的是整项任务。↘</a></div>'+
 '<div><span class="tag">已有 · USRBIO</span><h3>批量读样本、写检查点</h3><p>仍按文件偏移读写。应用能批量提交、管理共享缓冲区，且普通异步 I/O 达不到目标时，可用 USRBIO 减少拷贝。</p><a href="#single-client"><b>两者都可达约 23 GiB/s</b>图 2　并发充足时 POSIX AIO 和 USRBIO 均接近上限。同配置下 USRBIO 通常延迟更低。↘</a></div>'+
-'<div><span class="tag new">vnext 新增 · KV Cache Client</span><h3>推理复用相同前缀</h3><p>多轮对话反复携带同一份文档。推理系统匹配前缀，再由客户端按键调用 Chunk API，省去为缓存块打开普通文件的步骤。</p><a href="#cache-perf"><b>读齐 KV 中位耗时 14.7 ms</b>图 7　测的是单次请求的缓存读取。论文未给新旧客户端的提速比。↘</a></div></div>'+
+'<div><span class="tag new">vnext 新增 · KV Cache Client</span><h3>按前缀键批量取回 KV</h3><p>推理服务需要用键找块、写入新块、回收冷块。专用客户端直接把键转成块请求，免去在应用侧把键映射到文件位置。</p><a href="#kv-why"><b>每 128 个 token 一块</b>§6.2　以 V4.1-Flash 的压缩 KV 为例，每块约 112 KiB。看一次追问会读几块。↘</a></div></div>'+
 '<p><b>训练怎么选？</b>　<a href="#checkpoint">图 3</a> 中，集群典型写峰约 3 TiB/s，持续约 6 秒。论文未披露训练框架的接口。选型时可用相同检查点、并发和硬件，比较两条文件路径的保存时间、恢复时间与 CPU 占用。</p>'+
-'<div class="board" id="prefix-view"><div class="row"><h3>同一份长报告，第二次提问能省多少计算？</h3><div class="pick" role="group" aria-label="前缀是否匹配"><button data-reuse="8">原文追问</button><button data-reuse="3">中途改文</button><button data-reuse="0">缓存已淘汰</button></div></div>'+
+'<div id="kv-why"><h3>旧版已能把 KV 存成文件，为什么还要做专用客户端？</h3><p><strong>USRBIO 减少文件读写中的拷贝，但调用方仍要给出文件描述符和偏移。专用客户端让推理服务直接提交缓存键。</strong> 用一次追问看看差别发生在哪里。</p></div>'+
+'<div class="board" id="prefix-view"><div class="row"><h4>第一步　推理服务匹配前缀，确定能复用多少 KV</h4><div class="pick" role="group" aria-label="前缀是否匹配"><button data-reuse="8">原文追问</button><button data-reuse="3">中途改文</button><button data-reuse="0">缓存已淘汰</button></div></div>'+
 '<p>模型处理输入时会为每层生成键和值（KV）。保留这些中间结果，下次就可以跳过相同前缀的预填充计算。</p>'+
 '<div class="prefixrow"><b>首次输入</b><div>'+('<i class="work"></i>'.repeat(10))+'</div></div><div class="prefixrow"><b>再次提问</b><div id="reuse-strip"></div></div>'+
-'<small>蓝色表示需要计算，绿色表示读取已缓存的 KV。前 8 格是报告，后 2 格是本次问题。</small><output id="reuse-result" aria-live="polite"></output><small>教学示例，每格代表等量 token。跳过的输入比例不能直接换算成耗时或 GPU 成本降幅。</small></div>'+
-'<p><b>为什么还要存到 SSD？</b>　论文表 1、2 显示，超过一成请求的上下文超过 15 万 token，聊天缓存复用间隔的 P99 超过 12 小时。按容量算，SSD 比显存和主机内存便宜。共享池能让不同计算节点在数小时后继续复用同一前缀。<a href="#kv">查看复用分布 ↓</a></p>'+
-'<div class="bridge"><span>接下来用预处理与训练的实测数据，判断普通文件接口何时够用、何时值得接入 USRBIO。</span><a href="#prod">文件实测 ↓</a></div>';
+'<small>蓝色需要计算，绿色可以复用。示例中每格 512 个 token，前 8 格是报告，后 2 格是问题。</small><output id="reuse-result" aria-live="polite"></output>'+
+'<div class="kv-count">'+stats(['<span id="hit-tokens"></span>','命中的前缀 token'],['<span id="hit-blocks"></span>','要取回的压缩 KV 块'],['<span id="hit-bytes"></span>','逻辑读取量 · 约'])+'</div>'+
+'<small>按 V4.1-Flash 每 128 个 token 一块、每块 112 KiB 估算。假设可复用的块全部从 3FS 读取。块数与文件打开次数、RPC 次数没有一一对应关系。</small></div>'+
+'<div class="board" id="kv-reason"><h4>第二步　已知前缀哈希和缓存类型，怎样取回这些块？</h4>'+
+'<div class="kv-route"><b>旧版 · 文件</b><span>缓存键</span><i>→</i><span>找到对应文件和偏移</span><i>→</i><span>用 fd 和偏移读文件</span><i>→</i><span>块服务</span></div>'+
+'<div class="kv-route direct"><b>vnext · 专用客户端</b><span>缓存键</span><i>→</i><span>按键批量提交块请求</span><i>→</i><span>块服务</span></div>'+
+'<p><b>换成 USRBIO 能省掉中间这步吗？</b>　USRBIO 能批量读写、复用已打开的文件，但它只接受文件位置，无法直接回答“这个前缀的 KV 在哪儿”。</p>'+
+pair('<b>假设每块单独存成文件</b>用键生成文件名很方便。新块写入、冷块淘汰时却要频繁创建和删除目录项。','<b>假设把多块合进大文件</b>文件数量减少了。缓存层又得维护键到偏移的索引，还要追踪哪些区间可以回收。')+
+'<p><b>vnext 把定位交给块服务。</b>　客户端按键选择目标链，存储节点用本地 RocksDB 找到数据位置。冷块可按 LRU 直接回收。文件目录和 inode 不再参与这条路径，底层的索引、批量 RPC 和空间分配仍可复用。</p>'+
+'<small>上面两种文件布局用于解释设计取舍。论文没有披露旧版实际采用的文件布局，也没有证明元数据是当时的性能瓶颈。'+link(repo+'#readme','官方新旧路径说明')+'　'+ref(10,'§6.2 · 低开销索引与回收')+'</small></div>'+
+pair('<b>独立 SSD 池解决容量问题</b>超过一成请求的上下文超过 15 万 token，聊天缓存复用间隔的 P99 超过 12 小时。低成本的大容量池让不同节点隔天仍有机会复用。<a href="#kv">表 1、2 ↓</a>','<b>专用客户端解决按键访问问题</b>论文报告读齐一次请求所需 KV 的中位耗时为 14.7 ms。这是整套系统的观测值，作者没有单独测出省去文件路径节省了多少时间。<a href="#cache-perf">图 7 ↓</a>')+
+'<div class="bridge"><span>保留文件名和目录语义的任务，仍要在 POSIX 与 USRBIO 之间选择。下面看同一客户端上的对照实验。</span><a href="#prod">文件实测 ↓</a></div>';
 part('prod',4,'文件 I/O 实测，何时值得接入 USRBIO？',2);
 out+='<div class="chapter-lead"><strong>先测普通异步文件接口。</strong> 若已满足时限，现有程序可以继续使用。若内核转发和内存拷贝限制了吞吐，再用相同负载评估 USRBIO。</div>';
 item('data','并发足够时，POSIX AIO 和 USRBIO 都能接近网卡上限',
@@ -462,7 +475,7 @@ extra('RDMA 的读写方向取决于发起方','<p>读写方向取决于谁发�
 out+='</div></details>';
 out+='<div class="bridge"><span>两条文件路径都要把文件偏移换成块号。推理服务已经知道要找的上下文前缀，可以省去这一步。</span><a href="#kv">推理缓存 ↓</a></div>';
 part('kv',5,'推理按上下文前缀取块，复用已经完成的计算',5);
-out+='<div class="chapter-lead">应用选型中的长报告示例假设相同前缀仍在。线上能否复用，取决于三个条件。<strong>前缀匹配得上，缓存保留得够久，数据能及时送到 GPU。</strong> 先看真实请求对带宽和容量的要求。</div>';
+out+='<div class="chapter-lead">前面比较了按键取块和读文件。回到长报告的例子，缓存也可能已经淘汰。线上能否复用，取决于三个条件。<strong>前缀匹配得上，缓存保留得够久，数据能及时送到 GPU。</strong> 先看真实请求对带宽和容量的要求。</div>';
 
 use(11,'data','<p>论文报告每天服务超过 100 万亿个 token。存储要承担多少流量，还取决于前缀长度和复用间隔。以 V4-Flash 聊天为例，上下文长度的 P90 为 15.7 万 token，缓存块复用间隔的 P99 约为 22.4 小时。两项统计来自不同窗口，分别说明一次要读的量和两次访问之间的间隔。</p>'+pages[11].body);
 out+=extra('表 1、2 · 上下文长度和缓存复用间隔的完整分位数',grid(['上下文长度 · 3 天','P50','P90','P95','P99','最大'],[['Flash API','14.3K','165K','259K','483K','1M'],['Pro API','54.3K','261K','371K','507K','1M'],['Flash 聊天','9.5K','157K','307K','632K','972K']])+grid(['复用间隔 · 4 天（秒）','P50','P90','P95','P99','P99.9'],[['Flash API',8,161,163,'1,553','50,130'],['Pro API',13,108,243,'2,323','59,938'],['Flash 聊天',66,'1,545','8,855','80,712','198,536'],['Pro 聊天',37,391,'1,723','45,966','166,718']])+'<p>三个场景的上下文长度中位数都超过 9 千 token。即使是复用较快的 API，P99.9 间隔也超过 13 小时。表 1 未列 Pro 聊天，两个观察窗口不能拼成同一次请求。</p>',ref(2,'表 1')+'　'+ref(3,'表 2'));
@@ -654,6 +667,11 @@ pair('<b>疑点一 · BIBD 能否直接扩到任意规模</b>固定每条链的�
 out+='<div class="conclude"><h3>回到选型，先看任务最怕哪种等待</h3><p><b>预处理</b>看整批数据多久跑完。<b>训练</b>看写入峰值时保存和恢复要多久。两者都可先测文件接口，拷贝成为瓶颈时再评估 USRBIO。</p><p><b>推理</b>看前缀能否命中、多久读齐。<b>故障时</b>还要看元数据能否访问、剩余分片够不够，以及补写和重算哪个更划算。</p></div>';
 $('#story').innerHTML=out+'</section><footer><b>原始资料</b>　'+link(pdf,'DeepSeek 3FS 系统论文')+'　'+link(old,'main 设计文档')+'　'+link(repo,'vnext 仓库')+'<br><b>延伸资料</b>　'+link(qa,'DeepInfer 部署问答')+'　'+link(model,'V4.1-Flash 模型说明')+'　'+link(wechat,'微信文章《DeepSeek 3FS最新论文：100 PiB KV Cache的生产存储架构》')+'<br>图 1–8 均取自论文原图，点击可放大。其他图示依据标注章节绘制，容量和成本比例为算例。</footer>';
 function showReuse(n){
+  const blocks=n*512/128;
+  $('#hit-tokens').textContent=(n*512).toLocaleString('en-US');
+  $('#hit-blocks').textContent=blocks;
+  $('#hit-bytes').textContent=blocks?(blocks*112/1024).toFixed(2)+' MiB':'0 MiB';
+
   document.querySelectorAll('[data-reuse]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.reuse)===n));
   $('#reuse-strip').innerHTML='<i class="used"></i>'.repeat(n)+'<i class="work"></i>'.repeat(10-n);
   $('#reuse-result').textContent=({8:'报告完全相同，直接读取前 8 格的 KV，只需对新问题的 2 格做预填充。',3:'从第 4 格开始改了内容，只有前 3 格仍匹配。后文即使相同，也依赖已改变的上文，剩余 7 格需要重新计算。',0:'报告内容相同，但没有可用的 KV。模型需要重新处理全部 10 格，仍然可以回答问题。'})[n];
