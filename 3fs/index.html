@@ -65,10 +65,15 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 14px}.choices>div{display:flex;flex-direction:column;background:#fff;border:1px solid #d1ddea;border-top:4px solid #1b5acc;border-radius:12px;padding:18px}.choices>div:last-child{border-top-color:#008570}.choices h3{margin:10px 0 6px;font-size:21px}.choices p{font-size:15px;line-height:1.7;margin:4px 0 16px}.choices a{display:block;margin-top:auto;padding-top:12px;border-top:1px solid #dce6f0;font-size:14px;line-height:1.65}.choices a b{display:block;font-size:19px}.choices .tag{align-self:flex-start;font-size:13px}
 .prefixrow{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:8px;margin:13px 0;font-size:14px}.prefixrow>div{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.prefixrow i{background:#dae7fa;border-radius:4px;height:31px}.prefixrow i.used{background:#098374}.prefixrow i.work{background:#3564bc}.prefixrow i.question{background:#3564bc}#prefix-view output{display:block;line-height:1.75;margin:12px 0 6px}#prefix-view .pick{flex-wrap:wrap}#prefix-view .row{flex-wrap:wrap;gap:10px}#prefix-view{scroll-margin-top:80px}
 @media(max-width:960px){.choices{grid-template-columns:1fr}nav div{overflow-x:auto;white-space:nowrap}nav div a{flex-shrink:0}.prefixrow{grid-template-columns:70px 1fr;gap:4px}.prefixrow i{height:24px}.choices>div{padding:14px}}
+
+#toc{padding:26px 0 0}#toc h2{font-size:24px;margin:0}#toc .row,.chapter-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:14px}.toc-list>div{border:1px solid #d3e0ee;background:white;display:flex;border-radius:9px;align-items:center;padding:8px 12px;gap:10px}.toc-list a{display:flex;gap:12px;align-items:center;flex:1;min-width:0;font-size:16px;font-weight:600;color:#193b65}.toc-list a:hover{color:var(--b)}.toc-list a b{font-size:13px;color:var(--b)}.toc-list small{white-space:nowrap;font-size:13px}.fold{cursor:pointer;border:1px solid #c5d6ec;border-radius:7px;padding:6px 12px;color:#154f9c;background:white;font-family:inherit;font-size:14px;white-space:nowrap}.fold:hover,.fold[aria-expanded=false]{background:#e5efff;color:#174caa}.fold:focus-visible{outline:3px solid #079480}.chapter-bar{margin-bottom:8px}.chapter-bar>div:last-child{display:flex;gap:14px;align-items:center;font-size:14px}.chapter-body[hidden]{display:none!important}.chapter-folded{padding:17px 0 6px;border-bottom:1px solid #d6e1ec}.chapter-folded h2{font-size:21px;margin:0 0 8px;color:#526784}#terms .row{flex-wrap:wrap;gap:8px}#prod .moreio{margin:9px 0}#prod .moreio>summary{font-size:16px}#prod .moreio>div{display:block}#prod .moreio article{padding:14px 0}#prod .moreio>summary::marker{color:#135dba}
+@media(max-width:780px){.toc-list{grid-template-columns:1fr}.toc-list>div{gap:6px;padding:8px}.toc-list a{font-size:14px;gap:7px}.fold{font-size:13px;padding:6px 9px}.toc-list small{font-size:12px}nav div{overflow-x:auto}nav a{flex-shrink:0}#toc .row{gap:8px}}
+@media print{.fold,.chapter-bar a,#toc{display:none!important}}
 </style>
-<header><nav><b>DeepSeek　/　3FS</b><div><a href="#terms">术语速查</a><a href="#base">3FS 架构</a><a href="#delta">版本对照</a><a href="#scenes">应用选型</a><a href="#prod">文件实测</a><a href="#kv">推理缓存</a><a href="#reliability">可靠性</a></div></nav></header>
+<header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语速查</a><a href="#base">3FS 架构</a><a href="#delta">版本对照</a><a href="#scenes">应用选型</a><a href="#prod">文件实测</a><a href="#kv">推理缓存</a><a href="#reliability">可靠性</a></div></nav></header>
 <div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>从共享文件系统到推理缓存</h2><p>3FS 把多台服务器的磁盘和带宽汇集起来。预处理保留文件兼容性，训练应对集中写入，推理靠共享缓存减少重复计算。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
 <main>
+<section id="toc" aria-label="分享目录"><div class="row"><h2>目录 <small>约 20 分钟</small></h2><div><button class="fold" id="unfold">全部展开</button> <button class="fold" id="fold">全部折叠</button></div></div><div id="toc-list" class="toc-list"></div></section>
 <section id="terms">
 <div class="row"><h2>术语速查</h2><small>按需查阅　·　<a href="#base">进入 20 分钟主线 ↓</a></small></div>
 <div class="three">
@@ -189,6 +194,7 @@ pages.push({"notes":"图 8 是生产数据。缓存按空间压力淘汰，保�
 const chains=['ABC','EAD','FGA','BDF','GEB','DCG','CFE'];
 const kvSource='https://github.com/deepseek-ai/3FS/blob/vnext/src/client/kvcache/';
 const old='https://github.com/deepseek-ai/3FS/blob/main/docs/design_notes.md',link=(url,t)=>'<a href="'+url+'" target="_blank" rel="noopener">'+t+' ↗</a>';
+const firstRepo='https://github.com/deepseek-ai/3FS/blob/815e55e4c070653f320d3a45cf32d71d3b1778f3/',firstRead=firstRepo+'README.md',firstDesign=firstRepo+'docs/design_notes.md';
 const tags={old:'已有设计 · main',new:'新增能力 · vnext',data:'论文实测',lab:'机制示意',mix:'版本对照',ext:'配套系统 · DeepInfer',paper:'论文设计',calc:'机制算例 · 非实测'};
 const qa='https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md',model='https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash',wechat='https://mp.weixin.qq.com/s/qCCNy2pHe9TBT4-PeoTBdQ';
 const extra=(title,body,src='')=>'<details class="extra"><summary>'+title+'</summary><div class="body">'+body+(src?'<small>'+src+'</small>':'')+'</div></details>';
@@ -337,17 +343,24 @@ out+='<div id="interfaces"><div class="row"><div class="pick" aria-label="高亮
 </g>
 </svg>
 `+'</div><div class="row"><small>依据 '+ref(4,'论文架构')+'、'+link(old+'#asynchronous-zero-copy-api','文件接口')+' 和 '+link(kvSource+'lib/README.md','KV 客户端接口')+' 绘制</small><small><a href="#io-path">文件读写细节 ↓</a>　<a href="#api-compare">块接口对比 ↓</a></small></div></div>';
-part('delta',2,'12 月 18 日，vnext 新增专用缓存客户端和纠删码',1);
+part('delta',2,'从 2025 年开源版到 vnext，新增了什么？',3);
 out+='<div class="chapter-lead"><strong>专用客户端改变推理服务如何找到数据，纠删码改变数据怎样存放。</strong> 例如，检查点仍通过文件接口访问，底层却可以用纠删码节省空间。</div>';
-out+=flow('2024　'+link('https://arxiv.org/pdf/2408.14158#page=9','180 节点 · 超 20 PiB'),'-2025.02　3FS 开源','+2026.12.18　vnext 与系统论文');
-item('mix','对照 main，看清哪些机制已经存在',
-grid(['能力','旧版 main 已有','12 月 18 日 vnext 与论文'],[
-['文件访问','FUSE 兼容路径、异步零拷贝接口','沿用并解释 USRBIO 的队列、缓冲区和单机带宽'],
+out+=flow('2024　'+link('https://arxiv.org/abs/2408.14158','Fire-Flyer 平台论文'),'-2025.02　'+link(firstRead,'3FS 首次开源'),'+2026.12.18　'+link(pdf,'3FS 系统论文'));
+item('mix','2025 年已能保存 KV，vnext 让客户端按键直接访问块服务',
+'<p>早期的 Fire-Flyer 论文介绍了整套 AI 计算平台。2025 年首次开源提交包含设计说明与基准测试，未见独立的 3FS 论文。以下用开源首版对照 vnext，新增项以官方更新说明为准。</p>'+
+grid(['能力','2025.02 · 首次开源','vnext · 系统论文与代码'],[
+['文件访问','FUSE 和异步零拷贝接口已有 Iov、Ior。','沿用 USRBIO。图 2 补充了与 POSIX 的单机对照测试。'],
 ['副本与故障处理','CRAQ、BIBD 均衡布局、心跳、链版本、增量恢复','沿用并展示换盘期间设备和客户端的实测曲线'],
 ['数据冗余','以完整副本保存数据块','<b>新增 ①　纠删码（EC）</b><br>按块选择复制或编码，支持两种状态切换'],
-['推理缓存','把 KV Cache 存成普通文件','<b>新增 ②　专用 KV Cache 客户端</b><br>用前缀键直接访问 chunk API'],
-['生产规模','已有训练、预处理和推理场景','论文披露训练写峰、故障恢复和缓存池指标，不能当作版本提速对照']
-],'matrix')+note('论文在生产实例上观测和测试。图 2 看单客户端，图 6 看预处理任务，图 3 看训练集群，图 7、8 看独立缓存池。不同对象的数据不能当作版本升级前后的对照。'),link(old,'main 设计说明')+'　'+link(repo+'#readme','vnext 更新说明'));
+['推理缓存','README 已把 KV Cache 列为用途。新版说明确认旧路径把 KV 存为普通文件。','<b>新增 ②　专用 KV Cache Client</b><br>按缓存键调用 Chunk API，绕过文件目录查找。'],
+['缓存回收','已有垃圾回收删除操作的 IOPS 曲线。','论文详述 LRU、打孔和概率式修复。披露时间不足以确定首次上线时间。']
+],'matrix')+note('文件层的 Iov、Ior 和块服务早已存在。新版的变化是推理服务可以通过专用客户端直达块服务，不再为每份 KV 走文件路径。'),link(firstDesign,'首版设计说明')+'　'+link(firstRepo+'src/lib/api/hf3fs_usrbio.h','首版 USRBIO')+'　'+link(repo+'#readme','vnext 更新说明'));
+out+='<div class="board" id="bench-history"><h3>两版公布的性能，哪些可以放在一起看？</h3>'+
+grid(['测量对象','2025 年首版 README','新版论文','怎样解读'],[
+['排序','110.5 TiB，30 分 14 秒','图 6 同样为 3.66 TiB/min','规模与成绩一致。无法据此判断版本提速。'],
+['集群读带宽','180 台存储节点，500 多台客户端压测，约 6.6 TiB/s','图 3 观测 240 台存储节点，生产读峰 4.67 TiB/s','压测与后训练、评测混合流量不同，不能推出新版本退步。'],
+['KV Cache 读取','全部 KV 客户端读峰约 40 GiB/s','图 7 记录 300 节点独立池，日均 6.3 TiB/s，峰值 10.8 TiB/s','首版未给出同配置的 KV 测试。不能把峰值之比归因于新客户端。']
+])+'<small>'+link(firstRead,'2025 年首次提交 · 三组测试')+'　'+ref(8,'新版 §5')+'　'+ref(10,'新版 §6')+'</small></div>';
 out+=extra('部署对照　·　240 节点通用集群与 300 节点推理缓存池',
 grid(['生产实例','用途与容量','聚合带宽 · 日均 → 峰值'],[
 ['通用全闪 · 240 节点','训练、评测与临时数据，双副本约 64 PiB','读 0.96 → 4.67 TiB/s<br>写 0.25 → 3.23 TiB/s'],
@@ -367,9 +380,18 @@ out+='<div class="chapter-lead"><strong>读写文件，先用 POSIX。批量文�
 '<small>蓝色表示需要计算，绿色表示读取已缓存的 KV。前 8 格是报告，后 2 格是本次问题。</small><output id="reuse-result" aria-live="polite"></output><small>教学示例，每格代表等量 token。跳过的输入比例不能直接换算成耗时或 GPU 成本降幅。</small></div>'+
 '<p><b>为什么还要存到 SSD？</b>　论文表 1、2 显示，超过一成请求的上下文超过 15 万 token，聊天缓存复用间隔的 P99 超过 12 小时。按容量算，SSD 比显存和主机内存便宜。共享池能让不同计算节点在数小时后继续复用同一前缀。<a href="#kv">查看复用分布 ↓</a></p>'+
 '<div class="bridge"><span>接下来用预处理与训练的实测数据，判断普通文件接口何时够用、何时值得接入 USRBIO。</span><a href="#prod">文件实测 ↓</a></div>';
-part('prod',4,'先看请求大小和并发度，再决定是否接入 USRBIO',4);
-out+='<div class="chapter-lead"><strong>普通文件接口能支撑论文中的预处理任务。训练写检查点是否也够用，要看实际写入窗口。</strong> 先比较同一台机器上的接口，再看两种生产负载分别需要什么。</div>';
-out+=split(box('现有工具直接读写文件','挂载 3FS 后，应用继续使用 open、read、write，无需改写读写逻辑。'),box('批量读写可接入 USRBIO','仍通过 FUSE 打开文件。随后用共享队列和缓冲区提交数据请求，减少内核转发与拷贝。'),'two');
+part('prod',4,'文件 I/O 实测，何时值得接入 USRBIO？',2);
+out+='<div class="chapter-lead"><strong>先测普通异步文件接口。</strong> 若已满足时限，现有程序可以继续使用。若内核转发和内存拷贝限制了吞吐，再用相同负载评估 USRBIO。</div>';
+item('data','并发足够时，POSIX AIO 和 USRBIO 都能接近网卡上限',
+'<p>图 2 在同一客户端比较同步文件 I/O、异步文件 I/O（POSIX AIO）和 USRBIO。每小时测试多种配置，汇总一天的随机读写中位数。</p>'+
+split(fig(2,'单客户端随机读写 · 左列延迟，右列带宽'),'<h4>低并发读延迟</h4>'+pair('<b>4 KiB</b>约 350 μs','<b>2 MiB</b>约 1 ms')+'<small>写入还要复制或编码，因此延迟更高。</small>'+num('≈ 23 GiB/s','并发充分时，两种异步接口均接近 200 Gbps 网卡上限'))+
+note('图 2 中，同配置下 USRBIO 通常延迟更低、带宽更高。图 3 未披露训练使用的接口。'),ref(8,'图 2 · §5.2'),pages[6].notes);
+out+='<details class="extra moreio"><summary>应用实测 · 图 6 排序与图 3 检查点写入</summary><div>';
+use(7);
+use(5,'data','<p>从预处理转到训练，约束也变了。V4-Pro 单份检查点约 10 TiB，通常每 5–20 分钟保存一次。后训练与评测还会同时读取多个检查点。下面是 240 个存储节点的单日合计流量。</p>'+pages[5].body+grid(['集群带宽','全天平均','全天最高','观察重点'],[['读取','0.96 TiB/s','4.67 TiB/s','并行加载不同检查点'],['写入','0.25 TiB/s','3.23 TiB/s','每隔约 20 分钟出现短时高峰']])+
+note('论文没有披露训练框架使用的具体接口。评估自己的训练任务时，先用普通异步接口实测保存和恢复时长，再决定是否值得改造。'));
+out+='</div></details>';
+out+='<details class="extra moreio"><summary>路径细节 · FUSE、共享内存与 IOPS 算例</summary><div>';
 item('calc','同样的带宽，4 KiB 小读需要的请求数是 512 KiB 的 128 倍',
 '<p>每次多搬一些数据，就能摊薄每个请求的固定开销。尝试改变读请求大小，看看一张 200 Gbps 网卡需要处理多少次读取。</p>'+
 '<div class="board" id="io-model"><div class="row"><h4>目标带宽约 23.28 GiB/s</h4><div class="pick" role="group" aria-label="每次读取的大小">'+[4,64,512,2048].map(k=>'<button data-kib="'+k+'">'+(k===2048?'2 MiB':k+' KiB')+'</button>').join('')+'</div></div><output id="io-req" aria-live="polite"></output><div class="io-meter"><i id="io-fill"></i></div><p id="io-explain"></p><small>条长表示仅考虑操作次数上限时，理论上能覆盖的目标带宽比例。以论文中 FUSE 实测约 40 万 IOPS 作固定参考，忽略协议开销、内存拷贝和其他瓶颈。不同块大小的实际 IOPS 会变化。</small></div>'+
@@ -390,16 +412,11 @@ item('old','USRBIO 保留文件打开流程，数据通过共享内存交付',
 note('<b>Ior 传指令和完成通知，Iov 存真正的文件内容。</b> 读文件时，应用先指定一块空的接收区域，网卡随后填入数据。')+
 '<details><summary>批量提交能合并发往同一节点的请求</summary><p>假设每处读 512 KiB，共 16 MiB。应用可以把 32 条请求写进 Ior，每条指向 Iov 的不同区域。守护进程按批取出请求，再把发往同一存储节点的操作合并成 RPC。批处理减少请求开销，共享内存减少数据拷贝。这两种优化可以同时生效。</p><p>图中假设需要从远端取数，省略缓存命中、内存注册和部分协议步骤。USRBIO 需要应用调用专用接口。普通文件接口也可以异步并发读取。</p></details>'
 ,link(old+'#asynchronous-zero-copy-api','旧版异步接口')+'　'+ref(5,'§3.3 · 数据路径'));
-item('data','并发足够时，POSIX AIO 和 USRBIO 都能接近网卡上限',
-'<p>图 2 在同一客户端比较同步文件 I/O、异步文件 I/O（POSIX AIO）和 USRBIO。每小时测试多种配置，汇总一天的随机读写中位数。</p>'+
-split(fig(2,'单客户端随机读写 · 左列延迟，右列带宽'),'<h4>低并发读延迟</h4>'+pair('<b>4 KiB</b>约 350 μs','<b>2 MiB</b>约 1 ms')+'<small>写入还要复制或编码，因此延迟更高。</small>'+num('≈ 23 GiB/s','并发充分时，两种异步接口均接近 200 Gbps 网卡上限'))+
-inference('相同设置下，USRBIO 通常延迟更低、带宽更高。如果普通异步接口已接近上限，选择时还应比较 CPU 占用和接入成本。','两种接口在高并发下峰值接近，不能推断它们在所有块大小、队列深度和延迟要求下都等效。'),ref(8,'图 2 · §5.2'),pages[6].notes);
 out+=extra('应用崩溃后，守护进程根据 FUSE 通知回收内存',
 lane('创建 Iov 或 Ior<br>打开虚拟目录作为租约','进程退出，内核关闭描述符<br>FUSE_RELEASEDIR 通知守护进程','回收队列和缓冲区<br>在途操作完成后释放引用')+
 '<p>数据读写绕过内核 FUSE 路径，进程退出通知仍由 FUSE 提供。守护进程无需另建一套应用心跳检测。保留用户态客户端也便于支持 x86、ARM 和多种内核版本。</p>',ref(5,'§3.3.2 · Iov 与 Ior 回收'));
-use(7);
-use(5,'data','<p>从预处理转到训练，约束也变了。V4-Pro 单份检查点约 10 TiB，通常每 5–20 分钟保存一次。后训练与评测还会同时读取多个检查点。下面是 240 个存储节点的单日合计流量。</p>'+pages[5].body+grid(['集群带宽','全天平均','全天最高','观察重点'],[['读取','0.96 TiB/s','4.67 TiB/s','并行加载不同检查点'],['写入','0.25 TiB/s','3.23 TiB/s','每隔约 20 分钟出现短时高峰']])+
-note('论文没有披露训练框架使用的具体接口。评估自己的训练任务时，先用普通异步接口实测保存和恢复时长，再决定是否值得改造。'));
+out+='</div></details>';
+out+='<details class="extra moreio"><summary>其他瓶颈 · 元数据更新与网络拥塞</summary><div>';
 item('data','小文件的瓶颈在创建和删除，换读写接口也绕不过去',
 '<p>USRBIO 省下的是文件内容的搬运。每新建或删除一个文件，仍要更新目录和属性。文件越小，传输同样的数据需要的元数据操作就越多。</p>'+
 split('<div class="board"><h4>通用集群的元数据操作 · 次/秒</h4><div>'+bar('只读打开',100,'970,000')+bar('创建文件',100*69/970,'69,000',true)+bar('删除文件',100*46.5/970,'46,500',true)+'</div></div>',
@@ -416,6 +433,7 @@ lane('<b>① 存储端先申请</b>多个块服务器准备回传数据','<b>②
 split('<div>独立发送　·　同时在途占 8 格'+slots(8,'busy')+'</div>','<div>合并成一次 RPC　·　占 1 格'+slots(1,'batch')+'</div>','two')+
 '<small>每格代表一个在途接收名额。流水线逐条发送时，每条各占一个名额，更容易耗尽配额。示意假设 8 个请求可合并。多一次授权会增加等待，但能抑制多对一拥塞（Incast），为其他服务器留出接收名额。</small></div>'+
 extra('RDMA 的读写方向取决于发起方','<p>读写方向取决于谁发起操作。应用读文件时，块服务器主动写入客户端内存。应用写文件时，块服务器从客户端拉取数据，使用 RDMA READ，由每台块服务器限制同时拉取的请求数。32 是论文部署中的接收端配置，不是每秒请求数。</p>'),ref(12,'§7 · 拥塞控制'));
+out+='</div></details>';
 out+='<div class="bridge"><span>两条文件路径都要把文件偏移换成块号。推理服务已经知道要找的上下文前缀，可以省去这一步。</span><a href="#kv">推理缓存 ↓</a></div>';
 part('kv',5,'推理按上下文前缀取块，复用已经完成的计算',5);
 out+='<div class="chapter-lead">应用选型中的长报告示例假设相同前缀仍在。线上能否复用，取决于三个条件。<strong>前缀匹配得上，缓存保留得够久，数据能及时送到 GPU。</strong> 先看真实请求对带宽和容量的要求。</div>';
@@ -709,5 +727,44 @@ $('#fail').innerHTML=[...'ABCDEFG'].map(x=>'<button>'+x+'</button>').join('');
 function fail(x){document.querySelectorAll('#fail button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===x));$('#chains').innerHTML=chains.map((s,i)=>'<div><small>链 '+(i+1)+'</small>'+[...s].map(c=>'<b class="'+(x===c?'lost':s.includes(x)?'peer':'')+'">'+c+'</b>').join('')+'</div>').join('');$('#redirect').textContent=x+' 失效后，可接手的副本分别是　'+chains.map((s,i)=>s.includes(x)?'链 '+(i+1)+' → '+s.replace(x,'').split('').join('、'):'').filter(Boolean).join('　/　')}
 $('#fail').onclick=e=>{if(e.target.tagName==='BUTTON')fail(e.target.textContent)};fail('A');
 const zoom=$('dialog');document.querySelectorAll('[data-fig]').forEach(b=>b.onclick=()=>{$('dialog img').src=b.firstChild.src;$('dialog b').textContent=b.firstChild.alt;zoom.showModal()});zoom.onclick=e=>{if(e.target===zoom||e.target.tagName==='BUTTON')zoom.close()};
+
+const chapterTitles=['术语速查','3FS 基础架构','2025 开源版与 vnext','应用场景与接口选型','文件接口实测','推理与 KV Cache','可靠性与故障恢复'];
+const chapters=[$('#terms'),...document.querySelectorAll('#story > section')];
+const folds=[];
+function foldButton(parent,id,label){
+ const el=document.createElement('button');el.type='button';el.className='fold';el.setAttribute('aria-controls',id);el.dataset.label=label;parent.append(el);return el;
+}
+chapters.forEach((section,i)=>{
+ const id=section.id, label=chapterTitles[i], terms=i===0, head=terms?section.querySelector('.row'):section.querySelector('h2'), kicker=section.querySelector('.kicker');
+ const content=document.createElement('div');content.id=id+'-content';content.className='chapter-body';
+ while(head.nextSibling)content.append(head.nextSibling);section.append(content);
+ const row=document.createElement('div');
+ row.innerHTML='<a href="#'+id+'"><b>'+(terms?'·':'0'+i)+'</b>'+label+'</a><small>'+(terms?'速查':kicker.textContent.split('/')[1].trim())+'</small>';
+ $('#toc-list').append(row);
+ let holder=head;
+ if(!terms){const bar=document.createElement('div');head.before(bar);bar.className='chapter-bar';bar.append(kicker);holder=document.createElement('div');holder.innerHTML='<a href="#toc">目录 ↑</a>';bar.append(holder)}
+ const controls=[foldButton(row,content.id,label),foldButton(holder,content.id,label)];
+ function set(open){
+  section.classList.toggle('chapter-folded',!open);content.hidden=!open;
+  controls.forEach(btn=>{btn.textContent=open?'折叠':'展开';btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',btn.textContent+label)});
+ }
+ controls.forEach(b=>b.onclick=()=>set(content.hidden));
+ folds.push({section,content,set});set(true)
+});
+$('#fold').onclick=()=>folds.forEach(f=>f.set(false));
+$('#unfold').onclick=()=>folds.forEach(f=>f.set(true));
+function reveal(hash){
+ if(!hash||hash==='#')return;
+ const target=document.getElementById(hash.slice(1));if(!target)return;
+ const fold=folds.find(f=>f.section.contains(target));if(fold)fold.set(true);
+ for(let e=target.parentElement;e;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true;
+ return target
+}
+document.addEventListener('click',e=>{const anchor=e.target.closest('a[href^="#"]');if(anchor&&!e.ctrlKey&&!e.metaKey)reveal(anchor.hash)},true);
+function followHash(){const t=reveal(location.hash);if(t)t.scrollIntoView({block:'start',behavior:'instant'})}
+window.addEventListener('hashchange',followHash);if(location.hash)followHash();
+let restorePrint=[];
+window.addEventListener('beforeprint',()=>{restorePrint=folds.filter(f=>f.content.hidden).map(f=>()=>f.set(false));folds.forEach(f=>f.set(true));document.querySelectorAll('.moreio:not([open])').forEach(el=>{restorePrint.push(()=>el.open=false);el.open=true})});
+window.addEventListener('afterprint',()=>restorePrint.forEach(fn=>fn()));
 const nav=[...document.querySelectorAll('nav a')];function sync(){let i=nav.findLastIndex(a=>$(a.hash).getBoundingClientRect().top<120);nav.forEach((a,j)=>a.classList.toggle('active',j===i))}window.addEventListener('scroll',sync,{passive:true});sync();
 </script></html>
