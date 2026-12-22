@@ -107,8 +107,11 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 @media(max-width:750px){.cv-field,.mc-grid{grid-template-columns:1fr;gap:8px}.cv-field>div:first-child small{display:inline-block;margin-left:8px}.cv-arrow{margin:0}.cv-box{padding:12px}.cv-steps{grid-template-columns:repeat(2,1fr)}.cv-slot,.cv-slot b{font-size:13px}.cv-slot{padding:6px 1px}.cv-ec{gap:4px}.cv-box .pick{flex-wrap:wrap}.cv-read{font-size:14px}.cv-detail{min-height:0}.mc-col{padding:11px}}
 @media print{.cv-actions,.cv-steps{display:none}}
 
+
+.mc-file{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}.mc-file>span{display:grid;place-items:center;text-align:center;border:1px solid #c0d1e2;border-radius:6px;background:#fff;color:#35506b;font-size:14px;padding:6px 1px}.mc-file>span.selected{background:var(--mc);border-color:var(--mc);color:#fff}.mc-file em{font-size:12px;font-weight:400;color:inherit}#moon-combine .pick{flex-wrap:wrap;gap:6px}#moon-combine .mc-box{overflow-wrap:anywhere}#moon-combine .mc-grid{min-width:0}#moon-combine .mc-col{display:flex;flex-direction:column}#moon-combine .mc-box:last-child{flex:1}
+@media(max-width:450px){#moon-combine{padding:10px}#moon-combine .mc-box{font-size:14px;padding:10px 8px}.mc-file em{font-size:11px}#moon-combine .mc-col h4{font-size:16px}}
 </style>
-<header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语速查</a><a href="#base">3FS 架构</a><a href="#delta">版本对照</a><a href="#scenes">应用选型</a><a href="#prod">文件实测</a><a href="#kv">推理缓存</a><a href="#reliability">可靠性</a><a href="#moon">Mooncake 对比</a></div></nav></header>
+<header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语速查</a><a href="#base">3FS 架构</a><a href="#delta">版本对照</a><a href="#scenes">应用选型</a><a href="#prod">文件实测</a><a href="#kv">推理缓存</a><a href="#reliability">可靠性</a><a href="#moon">适配器对比</a></div></nav></header>
 <div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>从共享文件系统到推理缓存</h2><p>3FS 把多台服务器的磁盘和带宽汇集起来。预处理顺序扫描，训练随机取样、集中保存检查点，推理批量读取分散的 KV 块。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
 <main>
 <section id="toc" aria-label="分享目录"><div class="row"><h2>目录 <small>约 20 分钟</small></h2><div><button class="fold" id="unfold">全部展开</button> <button class="fold" id="fold">全部折叠</button></div></div><div id="toc-list" class="toc-list"></div></section>
@@ -174,7 +177,7 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 <dt><a href="#gpu-path">GDR · GPUDirect RDMA　 /　 GDS · GPUDirect Storage</a></dt><dd>GDR 让网卡等设备直接访问 GPU 显存。GDS 提供存储与显存之间的直接数据路径，可绕过主机内存中转。</dd>
 <dt>Incast · 多对一拥塞</dt><dd>多台机器同时往同一个接收端发送数据，可能造成拥塞。</dd>
 <dt>inode · 文件记录　 /　 RocksDB · 本地键值数据库</dt><dd>inode 记录文件属性和布局。3FS 在存储节点上用 RocksDB 记录数据块位于哪个本地文件、哪个偏移。</dd>
-<dt><a href="#moon">Mooncake Store / Transfer Engine</a></dt><dd>Store 管理共享缓存对象和副本位置。Transfer Engine 在进程与节点的缓冲区间传输数据。</dd>
+<dt><a href="#moon">Mooncake Master / DFS 副本</a></dt><dd>Master 管理对象及副本位置。HF3FS 适配器将 DFS 副本保存在 3FS 共享文件的一段区间里。</dd>
 </dl></details>
 <small class="units">读图提示　1 EiB = 1,024 PiB，1 PiB = 1,024 TiB。TiB/s 表示每秒传输量。P50 是中位数，P99 表示约 99% 的观测值不超过该值。</small>
 </section>
@@ -712,35 +715,40 @@ grid(['要验证什么','线上结果依赖什么','如何在自己的负载上�
 pair('<b>疑点一 · BIBD 能否直接扩到任意规模</b>固定每条链的节点数和每对节点的共现次数后，链数随节点数的平方增长。论文未披露任意规模下的分组方案。<a href="#balance">看七节点演示 ↑</a>','<b>疑点二 · 112 KiB 如何切成 4 片</b>直接等分为 28 KiB，与论文所述大于 32 KiB 有差异。需要核实实际落盘尺寸，现有信息无法确认是否有填充。')+'</div>';
 out+='<div class="conclude"><h3>回到选型，先看任务最怕哪种等待</h3><p><b>预处理</b>看整批数据多久跑完。<b>训练</b>看写入峰值时保存和恢复要多久。两者都可先测文件接口，拷贝成为瓶颈时再评估 USRBIO。</p><p><b>推理</b>看前缀能否命中、多久读齐。<b>故障时</b>还要看元数据能否访问、剩余分片够不够，以及补写和重算哪个更划算。</p></div>';
 
-out+='<div class="bridge"><span>3FS 解决了块放在哪里、如何保护。放到推理系统里，还要决定请求交给哪台机器、KV 从哪里搬到哪里。</span><a href="#moon">对比 Mooncake ↓</a></div>';
-part('moon',7,'3FS 与 Mooncake，谁管缓存，谁搬数据？',3);
-const moonDocs='https://kvcache-ai.github.io/Mooncake/',moonPaper='https://www.usenix.org/system/files/fast25-qin.pdf',moonStore=moonDocs+'design/store/mooncake-store.html',moonAdapter=moonDocs+'getting_started/plugin-usage/3FS-USRBIO-Plugin.html';
-out+='<div class="chapter-lead"><strong>3FS 从共享文件系统扩展到按键存取 KV。Mooncake 从推理服务出发，把 KV 的放置、跨机传输和请求调度一起考虑。</strong> 比存储，看 3FS 的 KV 路径与 Mooncake Store。比调度，还要把 DeepInfer 等上层组件算进去。</div>';
-item('compare','同一份历史 KV，下一个请求交给了另一台 GPU 服务器',
-'<p>假设前缀已经匹配，节点 B 需要取回对应的块。下面分别看 DeepInfer 公开的 3FS 读路径和 Mooncake Store 的远端内存命中路径。</p>'+
-'<div class="mc-grid"><div class="mc-col"><h4>DeepInfer ＋ 3FS</h4><small>命中共享 SSD 池中的历史块</small><div class="mc-box"><b>推理入口与 kvcache-store</b>查前缀命中长度，完成请求路由。</div><div class="mc-arr">↓　交给 B 的取数进程</div><div class="mc-box"><b>KV Cache Client → 块服务器</b>按键定位链，查询块状态与本地索引，从 SSD 并行读取所需分片。</div><div class="mc-arr">↓　RDMA 取回，按需解码</div><div class="mc-box"><b>B 的共享内存 → GPU</b>引擎通过 GDR 逐层将 KV 搬进显存。</div></div>'+
-'<div class="mc-col"><h4>推理引擎 ＋ Mooncake Store</h4><small>命中节点 A 注册的远端内存</small><div class="mc-box"><b>推理引擎与缓存连接器</b>确定需要的对象键，向 Store 查询可读副本。</div><div class="mc-arr">↓　Master 返回副本位置</div><div class="mc-box"><b>Store Client → Transfer Engine</b>选择可读副本，按源和目标缓冲区发起传输。数据无需经过 Master 中转。</div><div class="mc-arr">↓　示例采用 RDMA</div><div class="mc-box"><b>A 的内存 → B 的缓冲区</b>硬件和集成支持时，可直接写到 B 的 GPU 显存。</div></div></div>'+
-'<small>两图展示不同介质下的一次命中。Mooncake 也支持 SSD 层，DeepInfer 也使用本地内存。两条路径的步骤数无法直接预测延迟。</small>'+
-extra('FAST ’25 论文和开源项目的范围有什么不同？','<p>FAST ’25 的 Mooncake 论文描述 Kimi 的完整推理系统。全局调度器 Conductor 结合缓存位置、负载和延迟目标选择预填充与解码实例。开源的 Transfer Engine 和 Store 也可以单独接入 vLLM、SGLang 等引擎，接入 Store 并不会自动复制论文中的整套调度策略。</p>',link(moonPaper+'#page=3','FAST ’25 · 图 2')+'　'+link(moonDocs+'design/architecture.html','开源组件与边界')),
-link(qa,'DeepInfer')+'　'+link(moonStore,'Mooncake Store')+'　'+link(moonDocs+'design/architecture.html','Transfer Engine'));
-item('compare','都能按键读写，差别在数据放置与故障处理',
-grid(['问题','3FS vnext · KV 路径','Mooncake Store · 开源实现'],[
-['资源来自哪里？','DeepSeek 为历史 KV 单独部署约 100 PiB 的 SSD 池，计算节点缩容不直接缩小存储池。','可把多台机器注册的内存组成共享池，存储节点可独立扩缩，也可以配置 SSD 卸载。'],
-['谁维护位置？','推理侧匹配前缀。3FS 客户端计算路由，复制链保存块状态，节点用 RocksDB 定位本地数据。','Master 管理对象位置、空间分配和副本。客户端按位置发起传输，Master 不需要转发对象内容。'],
-['一份数据不可用时？','在块状态可读的前提下，EC 可用足够的健康片恢复数据。缓存按概率修复，空间紧张时按 LRU 淘汰。','可配置多份完整副本。有其他可读副本时可从其他位置取回。只有一份内存副本且未卸载时，节点流失可能造成未命中。'],
-['选型先测什么？','大容量历史缓存的每有效 TiB 成本、随机读尾延迟、故障时的读放大。','热点能否驻留、跨节点拉取延迟、内存池波动与卸载命中后的回读成本。']
+
+out+='<div class="bridge"><span>同样把 KV 存到 3FS，谁把 Key 变成可读的位置？这取决于上层用的是文件接口，还是专用块接口。</span><a href="#moon">两条路径对比 ↓</a></div>';
+part('moon',7,'同一套 3FS，Mooncake 适配器和专用 KV 客户端差在哪？',3);
+const moonAdapter='https://kvcache-ai.github.io/Mooncake/getting_started/plugin-usage/3FS-USRBIO-Plugin.html';
+const moonCode='https://github.com/kvcache-ai/Mooncake/blob/a60091c9bf1ac397e0460c08206284f579566d5f/mooncake-store/';
+const moonDesc=moonCode+'include/replica.h#L456-L463',moonQuery=moonCode+'src/master_service.cpp#L5083-L5116',moonAllocate=moonCode+'src/master_service.cpp#L5484-L5496',moonFile=moonCode+'src/storage/distributed/distributed_storage_backend.cpp',moonFree=moonCode+'src/storage/dfs_manager.cpp#L182-L204';
+const nativeMap=kvSource+'KvCacheChainMapping.h#L190-L238',nativeRead=kvSource+'KvCacheRead.cc#L298-L385';
+out+='<div class="chapter-lead"><strong>使用 HF3FS USRBIO 适配器时，Mooncake Master 记录每个 Key 对应的 DFS 副本位于哪个文件、哪个区间。</strong> 多个 Key 可以共用一个分片文件。3FS 原生 KV Cache Client 则直接用键定位块，省掉上层的文件区间映射。</div>';
+item('compare','三个 Key 可以共用一个文件，Master 仍要区分三段数据',
+'<div class="board" id="moon-combine"><div class="row"><h4>选一个 Key，看两条路径如何读回同一个对象</h4><div class="pick" role="group" aria-label="选择 KV 对象"><button data-kvslot="0">K1</button><button data-kvslot="1">K2</button><button data-kvslot="2">K3</button></div></div>'+
+'<div class="mc-grid" aria-live="polite"><div class="mc-col"><h4>Mooncake Store ＋ HF3FS 适配器</h4><small>Master 维护对象到文件区间的映射</small><div class="mc-box"><b>① 向 Master 查询副本</b><span id="mc-search"></span></div><div class="mc-arr">↓　返回 DFS 副本描述符</div>'+
+'<div class="mc-box"><b>② 共享分片文件 F0</b><div id="mc-file" class="mc-file"></div><span id="mc-offset"></span></div>'+
+'<div class="mc-arr">↓　打开或复用 F0 的文件描述符</div><div class="mc-box"><b>③ 适配器用 USRBIO 读文件区间</b><span id="mc-io"></span><br>3FS 按文件布局把偏移换算成块，再访问存储节点。</div></div>'+
+'<div class="mc-col"><h4>3FS 原生 KV Cache Client</h4><small>客户端按键选链，块服务器维护本地索引</small><div class="mc-box"><b>① 向专用客户端提交缓存键</b><span id="mc-key"></span></div><div class="mc-arr">↓　利用缓存的路由信息计算目标链</div>'+
+'<div class="mc-box"><b>② 直接经 Chunk API 访问目标链</b><div id="mc-chains" class="mc-file"></div><span id="mc-route"></span></div>'+
+'<div class="mc-arr">↓　按块状态走副本或 EC 读取</div><div class="mc-box"><b>③ 存储节点查 RocksDB</b>本地索引仍会定位到磁盘文件和偏移。上层不需要保存共享文件 F0 的区间表。</div></div></div>'+
+'<small>示意假设三个对象各为 128 KiB，按相同长度对齐，分别有一份 DFS 副本。F0、文件偏移和右侧链号都是算例，两个 Key 也可能映射到同一条链。图中步骤是逻辑依赖，不代表固定的 RPC 次数。</small></div>'+
+note('<b>Master 返回位置信息，客户端直接经 3FS 读取 KV 数据。</b> 按 Key 保存元数据，不等于每个 Key 建一个文件、每次读都重新 open，或每个数据包都经过 Master。')+
+extra('展开源码字段 · Master 实际记录什么？',
+grid(['DistributedFSDescriptor','示例 K2','作用'],[['file_path','F0（路径简写）','共享文件路径，可以被多个对象引用'],['shard_idx','0','分片文件编号，客户端可按编号复用文件句柄'],['offset','131,072 B','该副本在文件内的起始位置'],['object_size','131,072 B','对象有效长度'],['aligned_size','131,072 B','对齐后的分配长度，实际可能大于有效长度']])+
+'<p>示例固定解释 K2。Master 按租户和 Key 管理对象，DFS 描述符是该对象副本信息的一部分。USRBIO 拿到文件句柄后，按指定偏移读写。服务重启后如何恢复这些记录属于另一个问题，不能从字段定义推断持久性。</p>',
+link(moonDesc,'描述符定义')+'　'+link(moonQuery,'查询副本')+'　'+link(moonFile+'#L294-L320','文件句柄复用')+'　'+link(moonCode+'src/storage/distributed/hf3fs_adapter.cpp#L230-L285','USRBIO 读路径')),
+link(moonAdapter,'官方适配器说明')+'　'+link(nativeMap,'3FS 选链')+'　'+ref(10,'3FS §6.2'));
+item('compare','真正多出来的工作是分配、查询和回收文件区间',
+grid(['生命周期','Mooncake HF3FS USRBIO 适配器','3FS 专用 KV 客户端'],[
+['写入新 Key','Master 启动时创建并预分配共享分片文件。写入时为 DFS 副本分配文件区间，客户端按描述符写入。','应用选择缓存表，提交 BlobKey 和数据。客户端按路由选择链，由块服务管理底层分配与索引。'],
+['读取已有 Key','Master 维护对象的可读副本位置。拿到 DFS 副本描述符后，客户端按文件偏移访问 3FS。','根据键与路由计算目标链，读取所需块状态与内容。无需查询 Mooncake Master 或普通文件目录。'],
+['删除或淘汰','释放 DFS 副本时，Master 侧分配器按 Key 和描述符回收分配。共享文件可继续承载其他对象。','论文的 KV 缓存池按本机 LRU 淘汰。存储端删除索引并打孔释放本地空间。'],
+['仍需要哪些元数据？','Mooncake 的对象和副本信息，加上 3FS 的文件布局、路由与本地块索引。','上层前缀匹配、3FS 路由、块状态和本地索引仍然存在。省去的是 Mooncake 管理的逐 Key 文件区间。']
 ],'matrix')+
-'<div class="mc-grid"><div class="panel mc-fig"><b>3FS 论文 · 缓存存储指标</b><strong>10.8 TiB/s　·　14.7 ms</strong><p>分别为缓存池读峰值和单次请求读齐 KV 的中位耗时。</p></div><div class="panel mc-fig"><b>Mooncake 论文 · Kimi 系统指标</b><strong>+115%　·　+107%</strong><p>与 Kimi 之前的系统相比，A800、H800 集群能处理的请求数分别增加了这些比例。</p></div></div>'+
-note('这些数字没有共同基线。若要比较，请固定模型、请求轨迹、GPU 数量和缓存成本预算，在相同首 token 与逐 token 延迟目标下比较每秒完成的请求数。'),
-ref(11,'3FS §6.2')+'　'+link(moonPaper+'#page=2','Mooncake FAST ’25')+'　'+link(moonStore,'副本管理')+'　'+link(moonDocs+'design/store/ssd-offload.html','SSD 卸载'));
-item('compare','两者也可以组合，Mooncake 管对象，3FS 存文件',
-'<div class="board" id="moon-combine"><h4>Mooncake 官方 HF3FS 适配器　·　实验性</h4>'+
-lane('<b>Mooncake Master</b>为对象分配共享分片文件中的一段空间','<b>Mooncake 客户端</b>按副本描述符找到文件区间，通过 USRBIO 读写','<b>3FS 文件路径</b>把文件偏移映射到块，再访问存储节点','newpath')+
-'<p>这条集成路径由 Mooncake 维护对象键与文件区间的关系，底层调用 3FS 的 <b>USRBIO</b>。前面介绍的 vnext 专用 KV 客户端则直接按键访问块服务。</p>'+
-'<small>官方将此适配器标为实验性，尚未达到生产就绪状态。不能把 Mooncake Store 的一般高可用或持久性保证直接套用到这个组合，也不能据此推断 Kimi 或 DeepSeek 已这样部署。</small></div>'+
-'<div class="conclude"><h3>先找出哪一段在限制系统</h3><p>多种 AI 作业要共享文件、保存检查点和大容量历史 KV，重点评估 3FS 的布局与恢复。推理服务需要把分散在不同节点的热点 KV 快速送到 GPU，重点评估 Mooncake 的对象池和传输引擎。若考虑组合，先验证适配器的恢复语义和故障时的尾延迟。</p></div>',
-link(moonAdapter,'Mooncake · HF3FS USRBIO 适配器'));
-$('#story').innerHTML=out+'</section><footer><b>原始资料</b>　'+link(pdf,'DeepSeek 3FS 系统论文')+'　'+link(old,'main 设计文档')+'　'+link(repo,'vnext 仓库')+'<br><b>延伸资料</b>　'+link(qa,'DeepInfer 部署问答')+'　'+link(model,'V4.1-Flash 模型说明')+'　'+link(wechat,'微信文章《DeepSeek 3FS最新论文：100 PiB KV Cache的生产存储架构》')+'<br><b>对比资料</b>　'+link(moonPaper,'Mooncake FAST ’25')+'　'+link(moonStore,'Mooncake Store')+'　'+link(moonAdapter,'HF3FS 适配器')+'<br>图 1–8 均取自论文原图，点击可放大。其他图示依据标注章节绘制，容量和成本比例为算例。</footer>';
+pair('<b>已经使用 Mooncake Store</b>希望继续使用它的对象 API 和副本管理，同时让 3FS 承载 DFS 副本，可以评估适配器。官方将该实现列为实验性，尚未达到生产就绪状态。','<b>推理系统直接接入 3FS</b>如果已经管理前缀匹配，且只需要按键读写 3FS 缓存块，原生客户端可以少维护一层文件区间映射。它不会自动接管推理系统的前缀匹配与请求调度。')+
+'<div class="conclude"><h3>少一层映射，能快多少？</h3><p>目前没有这两条路径同负载的直接对照数据。用同一批 Key、相同对象大小和并发度测试，分别记录每百万对象的元数据占用、位置查询 P99、整批读取 P99 和持续淘汰时的吞吐。还应验证 Master 重启后能否恢复映射与回收空间。</p></div>',
+link(moonAllocate,'Master 分配')+'　'+link(moonFree,'回收与访问记录')+'　'+link(nativeRead,'原生 KV 读取')+'　'+link(moonAdapter,'实验性限制'));
+$('#story').innerHTML=out+'</section><footer><b>原始资料</b>　'+link(pdf,'DeepSeek 3FS 系统论文')+'　'+link(old,'main 设计文档')+'　'+link(repo,'vnext 仓库')+'<br><b>延伸资料</b>　'+link(qa,'DeepInfer 部署问答')+'　'+link(model,'V4.1-Flash 模型说明')+'　'+link(wechat,'微信文章《DeepSeek 3FS最新论文：100 PiB KV Cache的生产存储架构》')+'<br><b>对比资料</b>　'+link(moonDesc,'Mooncake 副本描述符')+'　'+link(nativeMap,'3FS KV 选链')+'　'+link(moonAdapter,'HF3FS 适配器')+'<br>图 1–8 均取自论文原图，点击可放大。其他图示依据标注章节绘制，容量和成本比例为算例。</footer>';
 
 $('#punch').onclick=()=>{const slot=$('#cold-slot'),empty=slot.classList.toggle('free');slot.textContent=empty?'空洞':'C';$('#punch').textContent=empty?'重置示例':'淘汰 C';$('#punch-result').textContent=empty?'索引 A B D E　·　占用 4 格。C 已释放，D、E 偏移和文件长度保持不变。':'索引 A B C D E　·　占用 5 格。C 最久未访问，下一次回收会选中它。'};
 for(const [id,n] of [['single-client',2],['graysort',6],['checkpoint',3],['cache-perf',7]])document.querySelector('[data-fig="'+n+'"]').closest('article').id=id;
@@ -853,6 +861,19 @@ function poolDemo(mode){
 document.querySelectorAll('[data-pool]').forEach(b=>b.onclick=()=>poolDemo(b.dataset.pool));poolDemo('busy');
 $('.gpu-explain').closest('article').id='gpu-path';
 
+
+function showKeySlot(n){
+ const k='K'+(n+1),start=n*128,chains=[7,2,9];
+ document.querySelectorAll('[data-kvslot]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.kvslot)===n)));
+ $('#mc-search').textContent='用租户和 '+k+' 找到可读副本，选中其中的 DFS 副本。';
+ $('#mc-file').innerHTML=chains.map((_,i)=>'<span class="'+(n===i?'selected':'')+'">K'+(i+1)+'<em>'+i*128+' KiB 起</em></span>').join('');
+ $('#mc-offset').textContent=k+' 在 F0 的 '+start+' KiB 处开始，占用 128 KiB。';
+ $('#mc-io').textContent='读取 F0，从 '+start+' KiB 开始，长度 128 KiB。';
+ $('#mc-key').textContent='在指定表内，用 '+k+' 表示已由推理系统确定的缓存键。';
+ $('#mc-chains').innerHTML=chains.map((c,i)=>'<span class="'+(n===i?'selected':'')+'">K'+(i+1)+'<em>链 '+c+'</em></span>').join('');
+ $('#mc-route').textContent=k+' 映射到链 '+chains[n]+'，无需指定文件名与文件偏移。';
+}
+document.querySelectorAll('[data-kvslot]').forEach(b=>b.onclick=()=>showKeySlot(Number(b.dataset.kvslot)));showKeySlot(1);
 const cvFlows=[
  [
  ['当前双副本','每份副本都包含完整 C0','A 或 B → 客户端','A、B 各保存一份相同的 512 KiB 数据。下排是另一组可用的 EC 存储目标，此时尚未保存 C0。写满且一段时间未覆盖的块才会成为后台转换候选。论文以 30 分钟为例。'],
@@ -884,7 +905,7 @@ for(let i=0;i<4;i++){const b=document.createElement('button');b.onclick=()=>{cvS
 document.querySelectorAll('[data-convert]').forEach(b=>b.onclick=()=>{cvDir=Number(b.dataset.convert);cvStep=0;cvDraw()});
 $('#cv-prev').onclick=()=>{cvStep=Math.max(0,cvStep-1);cvDraw()};$('#cv-next').onclick=()=>{if(cvStep===3){cvDir=1-cvDir;cvStep=0}else cvStep++;cvDraw()};cvDraw();
 
-const chapterTitles=['术语速查','3FS 基础架构','2025 开源版与 vnext','读写需求与接口选型','文件接口实测','推理与 KV Cache','可靠性与布局转换','与 Mooncake 对比'];
+const chapterTitles=['术语速查','3FS 基础架构','2025 开源版与 vnext','读写需求与接口选型','文件接口实测','推理与 KV Cache','可靠性与布局转换','Mooncake 适配器与原生 KV 客户端'];
 const chapters=[$('#terms'),...document.querySelectorAll('#story > section')];
 const folds=[];
 function foldButton(parent,id,label){
