@@ -47,7 +47,7 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 @media print{.gpu-routes{break-inside:avoid}}
 .chapter-lead{font-size:clamp(16px,1.45vw,19px);line-height:1.8;color:#294561;margin:0 0 22px;max-width:55em}.chapter-lead strong{color:#1249a3}.bridge{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;background:#e7effb;border-radius:10px;margin-top:8px;color:#203f66}.bridge span{flex:1 1 460px}.bridge a{font-weight:bold;white-space:nowrap}.chapter-lead+.two{align-items:stretch;margin:0 0 22px}.chapter-lead+.two .panel{justify-content:start;border-top:3px solid #2561c7}.chapter-lead+.two>.col:last-child .panel{border-top-color:#087d70}.chapter-lead+.two>.col:last-child .panel h2{color:#066859}.chapter-lead+.two h2{font-size:19px;margin:0}.chapter-lead+.two p{font-size:16px}.takeaway{margin-bottom:18px;color:#405e7e}.takeaway a{font-weight:bold}
 .board{grid-template-columns:minmax(0,1fr)}.board>*,details.extra{min-width:0}
-#meta-layers,#read-compare,#meta-risk{scroll-margin-top:8px}
+#meta-layers,#read-compare,#meta-risk{scroll-margin-top:80px}
 .meta-matrix th:nth-child(4){background:#d6f1e8}.meta-matrix td:last-child{background:#f0faf7}.meta-matrix tr:first-child td:last-child{background:#fff0d5;color:#824410;font-weight:bold}
 .read-steps{text-align:center}.read-steps .step{background:white;border-radius:7px;padding:11px 7px;font-size:15px;line-height:1.55}.read-steps .down{display:block;font-size:14px;color:#46647d;padding:6px 0}.read-steps .down:before{content:"↓　"}.read-steps h4{margin-bottom:13px}.read-steps .payload{color:#17499b;font-weight:bold}.read-steps>div+div .payload{color:#066650}.stripe-row{display:flex;gap:4px;justify-content:center;margin-top:8px}.stripe-row span{flex:1;background:#d9e9ff;color:#144695;font-size:14px;border-radius:4px;padding:6px 0}.stripe-row .par{background:#c2ebdf;color:#005848}
 .risk-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}.risk-grid button{display:grid;gap:5px;border-radius:7px;padding:7px 3px;background:#eff3f8;border:1px solid #cfdbeb}.risk-grid b{font-size:15px}.risk-grid span{font-size:14px;display:block;border-radius:4px;background:#d6e6ff;color:#12438a;padding:5px 0}.risk-grid .has-meta{background:#c7efe3;color:#075743}.risk-grid .absent{color:#72869e;background:transparent}.risk-grid button[aria-pressed=true]{border-color:#b54632;background:#fff0eb;color:#952a19}.risk-grid button[aria-pressed=true] span:not(.absent){text-decoration:line-through;background:#f8cdc5;color:#882618}.risk-grid button:hover{border-color:#355a8f;text-decoration:none}.risk-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.risk-stats b{display:block;border-radius:7px;background:#e1f6ed;color:#075e4a;padding:10px 12px;font-size:15px}.risk-stats b.fail,.note.fail{background:#fff0e7;color:#8c3418;border-color:#ba572b}
@@ -226,7 +226,7 @@ split('<div class="panel"><h3>读取上下文长度 · P90</h3><div>'+bar('Flash
 '<div class="panel"><h3>缓存块复用间隔 · P99</h3><div>'+bar('Flash API',1553/80712*100,'26 分',true)+bar('Pro API',2323/80712*100,'39 分',true)+bar('Flash 聊天',100,'22.4 小时',true)+bar('Pro 聊天',45966/80712*100,'12.8 小时',true)+'</div><small>观测 4 天，按秒换算</small></div>','two')+note('上下文长度决定要读多少，复用间隔决定要留多久。'),
 '论文披露，DeepSeek 每天服务超过 100 万亿个 token。这个数字衡量总体服务规模，不能直接换算成缓存读取流量。左侧 P90 表示约九成请求在该长度以内，剩下的一成仍然很长。右侧看缓存块两次使用的时间间隔，Flash 聊天的第 99 百分位约为 22.4 小时。两个样本窗口不同，不能把两个分位数拼成同一个请求。');
 
-pages.push({"notes":"旧版为 KV Cache 维护普通文件。新版让客户端直接用前缀哈希和缓存类型寻找块，服务端复用 RocksDB 索引、空间分配与批量请求。V4 的 CSA/HCA 是一种压缩注意力缓存，图上的块大小仅适用于这个例子。V4 采用 10+2 EC，V4.1-Flash 则用 4+2，兼顾冗余和分片后的 SSD 读写大小。缓存块可重算，但集中失效会突然增加 GPU 的负担。"});
+pages.push({"notes":"入口先确定可复用的 token 长度，匹配依赖相同的 token 前缀。以 3FS 的专用接口为例，应用用 open_table 选择缓存表，用 BlobKey 标识对象，在已注册的 RDMA 缓冲区上批量读写。块服务器复用既有的批量 RPC 和位图分配器。RocksDB 用 2 字节类型前缀区分文件块和缓存块，缓存索引包含链 ID 与 128 位前缀哈希，索引值指向节点本地的文件和偏移。"});
 add('300 节点缓存池读齐单次请求所需 KV，中位耗时 14.7 ms',80,'§6.2 · 独立 KV Cache 集群',11,
 split(fig(7,'一天内的集群带宽与单请求延迟'),num('14.7 ms','读完一条请求所需全部 KV 的中位耗时')+'<div><h4>读取 · TiB/s</h4>'+bar('日均',6.3/10.8*100,'6.3')+bar('峰值',100,'10.8')+'</div><div><h4>写入 · GiB/s</h4>'+bar('日均',530/858*100,'530',true)+bar('峰值',100,'858',true)+'</div><small>两组条形图各自按峰值缩放，读写单位不同。</small>')+
 inference('缓存池既要服务持续的大量读取，也要写入新缓存。图 7 同时给出了系统吞吐和用户请求粒度的读取延迟。','14.7 ms 是缓存读取的中位数，不能代表 P99、GPU 回灌时间或用户等到首个 token 的全部时间。'),
@@ -389,7 +389,7 @@ out+='<div id="interfaces"><div class="row"><div class="pick" aria-label="高亮
 <text x="1170" y="810" text-anchor="end" font-size="15" font-weight="400" fill="#49617e">3FS  §3.2 / §3.3 / §6.2</text>
 </g>
 </svg>
-`+'</div><div class="row"><small>依据 '+ref(4,'论文架构')+'、'+link(old+'#asynchronous-zero-copy-api','文件接口')+' 和 '+link(kvSource+'lib/README.md','KV 客户端接口')+' 绘制</small><small><a href="#io-path">文件读写细节 ↓</a>　<a href="#api-compare">块接口对比 ↓</a></small></div></div>';
+`+'</div><div class="row"><small>依据 '+ref(4,'论文架构')+'、'+link(old+'#asynchronous-zero-copy-api','文件接口')+' 和 '+link(kvSource+'lib/README.md','KV 客户端接口')+' 绘制</small><small><a href="#io-path">文件读写细节 ↓</a>　<a href="#kv-reason">文件与按键访问对比 ↓</a></small></div></div>';
 part('delta',2,'从 2025 年开源版到 vnext，新增了什么？',2);
 out+='<div class="chapter-lead"><strong>专用客户端改变推理服务如何找到数据，纠删码改变数据怎样存放。</strong> 例如，检查点仍通过文件接口访问，底层却可以用纠删码节省空间。</div>';
 out+=flow('2024　'+link('https://arxiv.org/abs/2408.14158','Fire-Flyer 平台论文'),'-2025.02　'+link(firstRead,'3FS 首次开源'),'+2026.12.18　'+link(pdf,'3FS 系统论文'));
@@ -434,9 +434,10 @@ out+='<div class="chapter-lead"><strong>大文件也可以批量随机读。</st
 '<div class="board" id="kv-reason"><h4>同样一批 KV 块，两条路径怎样定位数据</h4>'+
 '<div class="kv-route"><b>旧版 · 文件</b><span>缓存键</span><i>→</i><span>找到对应文件和偏移</span><i>→</i><span>用 fd 和偏移读文件</span><i>→</i><span>块服务</span></div>'+
 '<div class="kv-route direct"><b>vnext · 专用客户端</b><span>缓存键</span><i>→</i><span>按键批量提交块请求</span><i>→</i><span>块服务</span></div>'+
+'<p><b>USRBIO</b> 批量提交已打开文件的描述符、偏移和长度。<b>Chunk API</b> 在存储端接收块请求。文件客户端会把文件偏移换算成块，KV 专用客户端按键发起块请求。<a href="#interfaces">回看接口总图 ↑</a></p>'+
 extra('文件方案的两种取舍 · 独立文件或合并存放',pair('<b>假设每块单独存成文件</b>用键生成文件名很方便。新块写入、冷块淘汰时却要频繁创建和删除目录项。','<b>假设把多块合进大文件</b>文件数量减少了。缓存层又得维护键到偏移的索引，还要追踪哪些区间可以回收。')+'<small>两种布局用于解释设计取舍。论文未披露旧版具体布局，也未证明元数据是旧版瓶颈。</small>')+
 
-'<p><b>vnext 把定位交给块服务。</b>　客户端按键选择目标链，存储节点用本地 RocksDB 找到数据位置。冷块可按 LRU 直接回收。文件目录和 inode 不再参与这条路径，底层的索引、批量 RPC 和空间分配仍可复用。</p>'+
+
 '<small>'+link(repo+'#readme','官方新旧路径说明')+'　'+ref(10,'§6.2 · 低开销索引与回收')+'</small></div>'+
 
 '<div class="bridge"><span>保留文件名和目录语义的任务，仍要在 POSIX 与 USRBIO 之间选择。下面看同一客户端上的对照实验。</span><a href="#prod">文件实测 ↓</a></div>';
@@ -507,42 +508,27 @@ item('ext','隔了几个小时，下一次请求还要回到原来的机器吗�
 '<div class="pools" aria-live="polite">'+['local','shared'].map((k,j)=>'<div class="pool-side '+k+'"><h4>'+(j?'独立共享 · K 已写入 3FS':'仅本机缓存 · K 只在 A 的内存')+'</h4><div class="pool-nodes"><div class="pool-a"><b></b><span></span></div><div class="pool-b"><b>B · 空闲</b><span>'+(j?'可访问共享池':'本机没有 K')+'</span></div></div><div class="pool-path"></div><p></p></div>').join('')+'</div>'+
 '<small>对照示例只改变计算节点 A 的状态。左侧假设没有其他副本或迁移，右侧假设 K 已持久化、仍未淘汰且存储服务可用。图示说明调度选择，未测量延迟。</small></div></div>'+
 note('<b>约 100 PiB 是 DeepSeek 部署的共享池容量。</b> 这个数值不能从 P99 复用间隔直接算出，还要知道每秒新增多少不同的块、每块多大、希望保留多久。共享让调度更灵活，代价是读取落盘块要经过网络和 SSD。')+
-'<p>如果选 B 接手，下一步就要解决数据传输问题。推理入口先查可复用的长度，再由 B 取回实际的 KV 数据。</p>'+
-'<div class="board"><h4>共享池路径 · V4.1-Flash 如何把历史块送到执行节点</h4>'+
-lane('<b>① 先确定命中长度</b>入口匹配前缀哈希<br>只查元数据，再做路由','<b>② 异步取回数据</b>独立进程从 3FS 读取<br>放到主机共享内存','<b>③ 分层送进显存</b>网卡通过 GDR 搬运<br>尽量与逐层计算重叠','newpath')+
-'<small>命中长度需要在路由前确定。后续取数可异步进行。语义相近的两段文字未必有相同的 token 前缀。<a href="#gpu-path">查看 GPU 搬运路径 ↓</a></small></div>'+
-'<h4>同一次推理，三类缓存分别放在哪里</h4>'+
+extra('V4.1-Flash 的三类缓存分别存在哪里？',
 grid(['V4.1-Flash 的缓存','位置','用途'],[['在途的块及状态','GPU 显存 HBM','供当前推理使用'],['滑动窗口缓存 SWA','主机内存 DRAM','保留近期状态，缺失时可重算窗口'],['已分页的历史块','共享 3FS SSD 池','跨计算节点复用，冗余由 3FS 提供']])+
-'<p>据 DeepInfer 部署问答，计算节点故障率比存储节点高一个数量级以上。独立 SSD 池能保护已经落盘的缓存，仍在显存或主机内存中的状态另当别论。DeepInfer 文档说明缓存管理与负载均衡组件尚未全部开源。仅部署 3FS 无法保证复现同样的命中率，仍需验证前缀分布、调度和模型版本变化。</p>',link(qa,'DeepInfer · V4.1-Flash 部署问答')+'　'+ref(3,'3FS §2'));
-item('mix','USRBIO 提交文件请求，Chunk API 接收块请求',
-'<p>存储池可以共享，客户端还得知道读哪个块。文件应用给出文件描述符和偏移，推理应用已经有前缀键，可以直接走专用客户端。</p>'+
-'<div class="board" id="api-paths"><h4>文件应用　·　我要读这个文件的前 512 KiB</h4>'+
-lane('<b>先用 FUSE 打开文件</b>取得文件描述符 fd','<b>USRBIO</b>通过 Ior 提交 fd、偏移和长度<br>用 Iov 接收数据','<b>3FS 守护进程</b>按文件布局把偏移<br>转换为数据块请求')+
-'<h4>推理应用　·　我要读这段上下文对应的 KV 块</h4>'+
-lane('<b>已有缓存键</b>前缀哈希与缓存类型','<b>KV Cache 专用客户端</b>根据键构造块请求<br>无需打开普通文件','<b>直接发往存储节点</b>无需先走 USRBIO<br>或文件偏移映射','newpath')+
-'<div class="band"><b>两条路径在存储服务汇合</b>　→　Chunk API 接收块请求　→　节点查索引并读写 SSD</div></div>'+
-note('两条路径在不同层次起步。即使文件应用选择了 USRBIO，文件客户端仍要把文件请求转换为块请求。')+
-'<small><a href="#io-path">回看 FUSE 与 USRBIO 的内存路径 ↑</a>　两条路径都能使用批量 RPC 和 RDMA。是否经过普通文件层，才是这里的区别。</small>',link(old+'#asynchronous-zero-copy-api','main 文件接口')+'　'+link(repo+'#readme','vnext 说明')+'　'+ref(10,'§6.2'));
-item('new','新版缓存客户端跳过文件目录，仍需要路由和块索引',
-'<div class="board"><h4>main　·　旧路径</h4>'+lane('缓存文件名','目录查找、打开文件<br>取得文件布局','换算偏移和块编号')+
-'<h4>vnext　·　专用客户端</h4>'+lane('把相同前缀分组<br>生成前缀哈希','组合 128 位前缀哈希<br>与缓存类型','直接调用 chunk API<br>批量读写','newpath')+
-'<div class="band">共用存储服务　·　批量 RPC　/　磁盘空间分配　/　回收</div>'+
-pair('<b>本地索引定位磁盘位置</b>RocksDB 用 2 字节类型前缀区分文件块与缓存块。缓存索引还包含链 ID 和 128 位前缀哈希。索引值指向本地文件和偏移。','<b>模型决定块大小</b>以 V4 的 CSA/HCA 为例，每 128 个 token 组成一块。Flash 约 440 KiB，Pro 约 630 KiB。')+
-'<small>应用用 open_table 选择缓存表，用 BlobKey 标识对象，可在已注册的 RDMA 缓冲区中批量读写。存储端与文件路径共用位图分配器和批量 RPC。</small></div>',link(kvSource+'lib/README.md','客户端代码说明')+'　'+ref(10,'§6.2'),pages[12].notes);
-
-out+='<div class="board" id="meta-layers"><h3>KV Cache 跳过文件目录，保留块状态和集群路由</h3>'+
-'<p>文件从路径找到块，推理服务从前缀键找到块。两条路径都需要知道块由谁管理、数据如何存放、最终从哪块盘读取。</p>'+
+'<p>据 DeepInfer 部署问答，计算节点故障率比存储节点高一个数量级以上。独立 SSD 池能保护已经落盘的缓存，仍在显存或主机内存中的状态另当别论。DeepInfer 文档说明缓存管理与负载均衡组件尚未全部开源。仅部署 3FS 无法保证复现同样的命中率，仍需验证前缀分布、调度和模型版本变化。</p>'),link(qa,'DeepInfer · V4.1-Flash 部署问答')+'　'+ref(3,'3FS §2'));
+item('new','节点 B 接手后，怎样读回前缀 K 对应的块？',
+'<div id="api-paths"><p>推理入口先匹配前缀哈希，确定命中长度，再把请求分给 B。此时只查了前缀信息，KV 数据还在共享池里。</p></div>'+
+lane('<b>① B 上的 KV 客户端</b>根据缓存键和路由选链<br>通过 Chunk API 批量请求','<b>② 复制链上的块状态</b>读取 MetaChunk<br>确定副本或 EC 布局','<b>③ 存储节点</b>查 RocksDB 定位数据或分片<br>把所需内容传回 B','newpath')+
+'<p>整个过程跳过文件目录和 inode。B 的取数进程把 KV 收到主机共享内存，<a href="#gpu-path">从共享内存到显存的搬运</a>由推理引擎安排。</p>'+
+extra('展开对照 · 前缀、路由、块状态和磁盘位置分别由谁管理？',
+'<div id="meta-layers">'+
 grid(['元数据层次','谁维护 · 存在哪里','普通文件读','KV Cache 专用读'],[
 ['文件命名空间','Meta Service · FoundationDB','打开文件时查目录、inode 和文件布局','跳过文件路径、inode 和普通文件 open'],
-['集群路由','Cluster Manager · 由客户端缓存路由','按复制链与版本找到可用节点','仍需路由，由表配置和缓存键定位复制链'],
-['逻辑块状态','复制链上的存储服务 · KV 对象使用 MetaChunk','确认当前用副本还是 EC','仍读 MetaChunk，获得存储类型、长度等信息'],
-['磁盘位置','各存储节点 · 本地 RocksDB','把文件块标识映射到本地文件和偏移','仍查本地索引，定位缓存数据或分片'],
-['业务前缀匹配','推理系统 · Entrypoint 与 kvcache-store','不涉及','匹配前缀哈希，确定可复用的长度']
+['业务前缀匹配','推理系统 · Entrypoint 与 kvcache-store','不涉及','匹配前缀哈希，确定可复用的长度'],
+['集群路由','Cluster Manager · 客户端缓存路由','按复制链与版本找到可用节点','由表配置和缓存键定位复制链'],
+['逻辑块状态','复制链上的存储服务 · KV 对象使用 MetaChunk','确认当前用副本还是 EC','获得存储类型、长度等信息'],
+['磁盘位置','各存储节点 · 本地 RocksDB','把文件块标识映射到本地文件和偏移','定位缓存数据或分片']
 ],'meta-matrix')+
-'<small>表格按职责分层，不代表每一行都要发一次网络请求。前缀匹配发生在推理侧，路由可以缓存，本地索引由存储节点自己查。</small>'+
-'<div class="row"><a href="#read-compare">块状态怎样决定读取路径 ↓</a><a href="#meta-risk">元数据副本丢失会怎样 ↓</a></div>'+
-'<small>'+link(kvSource+'KvCacheBlobMeta.h','MetaChunk 定义')+'　'+link(kvSource+'KvCacheRead.cc#L298-L385','KV 客户端读流程')+'　'+link(qa,'推理侧前缀匹配')+'</small></div>';
-out+='<div class="board"><h4>V4.1-Flash 只保存压缩块，最近窗口可按需重算</h4>'+
+'<small>图中是逻辑依赖，各步骤可以合并或并行。客户端可同时探测块状态和副本数据。</small><div class="row"><a href="#read-compare">两种布局如何读取 ↓</a><a href="#meta-risk">元数据副本丢失的影响 ↓</a></div></div>',
+link(kvSource+'KvCacheBlobMeta.h','MetaChunk 定义')+'　'+link(kvSource+'KvCacheRead.cc#L298-L385','KV 读取源码')+'　'+link(qa,'部署问答')),
+link(kvSource+'lib/README.md','专用客户端')+'　'+ref(10,'§6.2'),pages[12].notes);
+
+out+='<div class="board"><h4>每次要搬多少数据，取决于模型怎样组织 KV 块</h4><p>下表按每 128 个 token 对应的压缩块比较。V4.1-Flash 只把压缩块写入 3FS，最近窗口保留在主机内存。</p>'+
 grid(['模型','压缩注意力块','最近窗口与尾部数据','缓存冗余'],[
 ['V4-Flash','约 440 KiB','另存约 5.64 MiB','10+2 EC'],['V4-Pro','约 630 KiB','另存约 8.59 MiB','10+2 EC'],['V4.1-Flash','112 KiB','SWA 不落盘，缺失时重放最近窗口','4+2 EC']])+
 '<small>前两行的第二类块包含 SWA 与未压缩的 CSA 尾部。各列描述不同块的大小，不能直接相加推算每个 token 的平均占用。</small>'+
