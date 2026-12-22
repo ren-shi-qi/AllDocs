@@ -69,6 +69,22 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 #toc{padding:26px 0 0}#toc h2{font-size:24px;margin:0}#toc .row,.chapter-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:14px}.toc-list>div{border:1px solid #d3e0ee;background:white;display:flex;border-radius:9px;align-items:center;padding:8px 12px;gap:10px}.toc-list a{display:flex;gap:12px;align-items:center;flex:1;min-width:0;font-size:16px;font-weight:600;color:#193b65}.toc-list a:hover{color:var(--b)}.toc-list a b{font-size:13px;color:var(--b)}.toc-list small{white-space:nowrap;font-size:13px}.fold{cursor:pointer;border:1px solid #c5d6ec;border-radius:7px;padding:6px 12px;color:#154f9c;background:white;font-family:inherit;font-size:14px;white-space:nowrap}.fold:hover,.fold[aria-expanded=false]{background:#e5efff;color:#174caa}.fold:focus-visible{outline:3px solid #079480}.chapter-bar{margin-bottom:8px}.chapter-bar>div:last-child{display:flex;gap:14px;align-items:center;font-size:14px}.chapter-body[hidden]{display:none!important}.chapter-folded{padding:17px 0 6px;border-bottom:1px solid #d6e1ec}.chapter-folded h2{font-size:21px;margin:0 0 8px;color:#526784}#terms .row{flex-wrap:wrap;gap:8px}#prod .moreio{margin:9px 0}#prod .moreio>summary{font-size:16px}#prod .moreio>div{display:block}#prod .moreio article{padding:14px 0}#prod .moreio>summary::marker{color:#135dba}
 @media(max-width:780px){.toc-list{grid-template-columns:1fr}.toc-list>div{gap:6px;padding:8px}.toc-list a{font-size:14px;gap:7px}.fold{font-size:13px;padding:6px 9px}.toc-list small{font-size:12px}nav div{overflow-x:auto}nav a{flex-shrink:0}#toc .row{gap:8px}}
 @media print{.fold,.chapter-bar a,#toc{display:none!important}}
+
+#fig-guide{display:grid;grid-template-columns:1.02fr 1fr;gap:22px;align-items:center}
+#fig-guide figure{padding:13px;margin:0;min-width:0}
+#fig-guide [data-fig]{position:relative;padding:0;border:none;background:white}
+#fig-guide img{max-height:none;height:auto}
+#fig-guide [data-fig]::after{content:"";pointer-events:none;position:absolute;inset:var(--area);border:3px solid var(--accent);border-radius:7px;background:var(--tint);box-shadow:0 0 0 1px white}
+#fig-guide[data-zone=posix]{--area:10.4% 51% 76% .6%}
+#fig-guide[data-zone=usrbio]{--area:10.4% .6% 76% 51%}
+#fig-guide[data-zone=meta]{--area:37% 58.3% 1% .7%}
+#fig-guide[data-zone=data]{--area:37% .6% 1% 41.4%}
+#fig-guide,.fig-key{--accent:#1657bc;--tint:rgba(37,106,230,.075)}
+#fig-guide[data-zone=meta],#fig-guide[data-zone=data],.fig-key[data-area=meta],.fig-key[data-area=data]{--accent:#007964;--tint:rgba(0,144,111,.075)}
+.fig-keys{display:grid;gap:7px;min-width:0}.fig-keys h4{font-size:17px;margin:4px 0}.fig-key{display:block;text-align:left;border-radius:9px;border:1px solid #d0ddea;background:white;padding:10px 13px;font:inherit;font-size:15px;line-height:1.55;color:#203750;cursor:pointer;width:100%}.fig-key b{display:block;color:var(--accent);font-size:15px;margin-bottom:3px}.fig-key[aria-pressed=true],.fig-key:hover{border-color:var(--accent);background:var(--tint);box-shadow:inset 3px 0 var(--accent)}.fig-keys h4:nth-of-type(2){margin-top:10px}
+@media(max-width:850px){#fig-guide{grid-template-columns:1fr;gap:10px}#fig-guide figure{max-width:530px;margin:auto;padding:7px}.fig-key{font-size:14px}.fig-key b{font-size:14px}#fig-guide [data-fig]::after{border-width:2px}}
+@media print{#fig-guide [data-fig]::after{display:none}}
+
 </style>
 <header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语速查</a><a href="#base">3FS 架构</a><a href="#delta">版本对照</a><a href="#scenes">应用选型</a><a href="#prod">文件实测</a><a href="#kv">推理缓存</a><a href="#reliability">可靠性</a></div></nav></header>
 <div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>从共享文件系统到推理缓存</h2><p>3FS 把多台服务器的磁盘和带宽汇集起来。预处理保留文件兼容性，训练应对集中写入，推理靠共享缓存减少重复计算。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
@@ -152,7 +168,7 @@ const inference=(finding,boundary)=>'<div class="inference"><b>能说明</b><spa
 const stats=(...pairs)=>'<div class="stats3">'+pairs.map(([n,t])=>'<div><b>'+n+'</b><small>'+t+'</small></div>').join('')+'</div>';
 pages.push({"notes":"先想象两幅画面。训练任务要同时保存一批模型状态，另一边，用户隔了一个周末继续上次的对话。前者在意几秒内能写多少，后者在意几天后还能复用多少。1 EiB 约等于 1,024 PiB，图中浅蓝色部分是推理缓存。今天先看 3FS 的工作方式，再看 12 月 18 日论文披露的生产数据。"});
 pages.push({"notes":"用一次训练重启解释存算分离。如果检查点只留在 A 的本地盘，换到 B 就得考虑搬迁。现在 A 把它写入共享路径，B 从同一路径读回。预处理也可以把中间文件交给下一阶段。在线推理则保存已经计算过的注意力键和值，即 KV Cache。三者复用同一套设计，实际部署可以分开，推理缓存就有专用实例。"});
-pages.push({"notes":"顺着左图从上往下看。应用通过文件接口或批量数据接口访问用户态客户端。管理服务在图外维护成员和链表。打开文件时，元数据服务告诉客户端布局所需的信息。客户端据此计算每个 chunk 属于哪个节点组。图中右下角的多个存储节点可以并行传输文件内容，元数据服务无需转发大块数据。"});
+pages.push({"notes":"用同一次读取串起上下两部分。应用通过 FUSE 打开文件，用户态客户端走左下查布局。应用随后从左上提交普通读，或从右上提交批量读。两者最终都通过右下的数据路径取回内容。管理服务在图外维护成员和链表。打开文件时，元数据服务告诉客户端布局所需的信息。客户端据此计算每个 chunk 属于哪个节点组。图中右下角的多个存储节点可以并行传输文件内容，元数据服务无需转发大块数据。"});
 pages.push({"notes":"假设三个节点都持有 v1。写入 v2 时，数据从 A 传到 B，再到 C。副本通过写时复制保留旧版本，每个块至多有一个待提交版本。经典 CRAQ 遇到未确认版本时会询问链尾。论文中的 3FS 做了简化，默认返回重试。这里讲的是块级复制路径，一次跨多个块的大写入不能由此推断为原子操作。"});
 pages.push({"notes":"3FS 在 2025 年就已公开。12 月 18 日这次更新中，官方仓库明确列出的新增能力是纠删码和 KV Cache 客户端。后面讲到的 FUSE 和数据布局是论文解释的基础设计。第 5 节测的是 240 台存储节点，后面第 6 节的推理缓存是另一套 300 节点实例，不能把两组带宽当作升级前后对照。"});
 add('训练集群要扛住几秒钟的集中写入，按日均带宽规划会低估需求',75,'§5.2 · 训练与评测集群',9,
@@ -195,6 +211,7 @@ const chains=['ABC','EAD','FGA','BDF','GEB','DCG','CFE'];
 const kvSource='https://github.com/deepseek-ai/3FS/blob/vnext/src/client/kvcache/';
 const old='https://github.com/deepseek-ai/3FS/blob/main/docs/design_notes.md',link=(url,t)=>'<a href="'+url+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 const firstRepo='https://github.com/deepseek-ai/3FS/blob/815e55e4c070653f320d3a45cf32d71d3b1778f3/',firstRead=firstRepo+'README.md',firstDesign=firstRepo+'docs/design_notes.md';
+const guideKey=(area,label,desc)=>'<button class="fig-key" data-area="'+area+'" aria-pressed="'+(area==='posix')+'"><b>'+label+'</b>'+desc+'</button>';
 const tags={old:'已有设计 · main',new:'新增能力 · vnext',data:'论文实测',lab:'机制示意',mix:'版本对照',ext:'配套系统 · DeepInfer',paper:'论文设计',calc:'机制算例 · 非实测'};
 const qa='https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md',model='https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash',wechat='https://mp.weixin.qq.com/s/qCCNy2pHe9TBT4-PeoTBdQ';
 const extra=(title,body,src='')=>'<details class="extra"><summary>'+title+'</summary><div class="body">'+body+(src?'<small>'+src+'</small>':'')+'</div></details>';
@@ -216,9 +233,18 @@ out+=note('3FS 优先保障高带宽、强一致性和跨平台兼容。数据�
 
 
 
-item('old','从文件名到磁盘，客户端先查布局，再并行读取',
-
-split(fig(1,'系统架构总览，右下角的 EC 属于新版'),'<div><h4>①　管理服务维护路由</h4><p>节点状态和复制链列表下发给客户端。管理服务未在左图单独画出。</p></div><div><h4>②　打开文件，获取布局</h4><p>元数据服务通过 FoundationDB 管理目录和文件属性。客户端根据布局和偏移计算目标节点。</p></div><div><h4>③　数据直接走 RDMA</h4><p>文件切成固定大小的块，分散到多条链。客户端并行向存储节点发请求，大块数据无需经过元数据服务。</p></div>','two')+
+item('paper','图 1 上半部是两种文件接口，下半部是两条访问路径',
+'<p>两种接口都通向中间的 <b>3FS Userspace Client（用户态客户端）</b>。例如用 USRBIO 读文件，先通过左上打开文件，客户端向左下查询布局。再从右上提交批量读，客户端从右下取回数据。</p>'+
+'<div id="fig-guide" data-zone="posix">'+fig(1,'点击说明高亮对应区域，点击原图放大')+
+'<div class="fig-keys"><h4>上半图 · 应用怎么把请求交给客户端？</h4>'+
+guideKey('posix','左上　FUSE-Based POSIX API','普通文件接口。应用通过 FUSE 打开文件，也能直接用 read、write 读写内容。')+
+guideKey('usrbio','右上　Data-Decoupled API（USRBIO）','先通过左侧 FUSE 打开文件，再用共享内存批量提交数据请求。此时文件内容无需经过内核 FUSE 转发。')+
+'<h4>下半图 · 用户态客户端向谁发请求？</h4>'+
+guideKey('meta','左下　Metadata Path → Metadata Service','打开文件时，向元数据服务查询文件名、属性和布局。下方的 FoundationDB 保存这些记录。')+
+guideKey('data','右下　Data Path → Chunk Server','客户端根据布局和偏移定位块。图中链表第 2 行列出 A、B、D 三个节点。客户端通过 RDMA 与存储节点传输文件内容。')+
+'</div></div>'+
+note('<b>图 1 没有单独画出 KV Cache Client。</b> 右上角的 USRBIO 访问文件，vnext 新增的 KV 专用客户端按缓存键直接调用 Chunk API。右下角的 EC 是存储端的冗余方式。<a href="#interfaces">查看三种入口的总图 ↓</a>')+
+'<p><b>接着看右下角的 Chain Table（链表）。</b> 原图用 A、B、D 表示同一条链的成员。下面换成更简单的双副本示例，看看一份文件如何分到两条链上。</p>'+
 '<div class="board"><h4>四个块分到两条链，每条链保留两份副本</h4><small>简化示例 · 文件分成 4 个等长块，两条双副本链交替承载</small><div class="chipline"><span>块 0 · 链 ①</span><span>块 1 · 链 ②</span><span>块 2 · 链 ①</span><span>块 3 · 链 ②</span></div>'+
 pair('<b>复制链 ①　A → B</b><div class="twins"><span>节点 A<strong>块 0 · 块 2</strong></span><span>节点 B<strong>块 0 · 块 2</strong></span></div><small>本次从 A 读块 0，从 B 读块 2。</small>','<b>复制链 ②　C → D</b><div class="twins"><span>节点 C<strong>块 1 · 块 3</strong></span><span>节点 D<strong>块 1 · 块 3</strong></span></div><small>本次从 C 读块 1，从 D 读块 3。</small>')+
 '<small>两条链承载不同的块，同一条链里的两台机器保存相同的块。4 个逻辑块一共存了 8 份。<a href="#coding">查看块 0 转为 EC 后的读法 ↓</a></small>'+
@@ -766,5 +792,18 @@ window.addEventListener('hashchange',followHash);if(location.hash)followHash();
 let restorePrint=[];
 window.addEventListener('beforeprint',()=>{restorePrint=folds.filter(f=>f.content.hidden).map(f=>()=>f.set(false));folds.forEach(f=>f.set(true));document.querySelectorAll('.moreio:not([open])').forEach(el=>{restorePrint.push(()=>el.open=false);el.open=true})});
 window.addEventListener('afterprint',()=>restorePrint.forEach(fn=>fn()));
+
+$('#fig-guide').closest('article').id='figure-one';
+const guideButtons=[...document.querySelectorAll('#fig-guide .fig-key')];
+function focusArea(key){
+ $('#fig-guide').dataset.zone=key.dataset.area;
+ guideButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===key)));
+}
+for(const key of guideButtons){
+ key.onpointerenter=e=>{if(e.pointerType==='mouse')focusArea(key)};
+ key.onfocus=()=>focusArea(key);
+ key.onclick=()=>{focusArea(key);if(matchMedia('(max-width:850px)').matches&&$('#fig-guide figure').getBoundingClientRect().top<50)$('#fig-guide figure').scrollIntoView({block:'center'})}
+}
+
 const nav=[...document.querySelectorAll('nav a')];function sync(){let i=nav.findLastIndex(a=>$(a.hash).getBoundingClientRect().top<120);nav.forEach((a,j)=>a.classList.toggle('active',j===i))}window.addEventListener('scroll',sync,{passive:true});sync();
 </script></html>
