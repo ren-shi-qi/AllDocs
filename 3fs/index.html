@@ -310,6 +310,49 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 @media print{#appendix details:not([open]){display:none!important}#appendix .aid-section,#appendix .return,#close-refs{display:none!important}}
 #key-example{display:grid;grid-template-columns:1fr 1.4fr 1.2fr;margin:14px 0 5px;padding:14px 0;background:#eff9f6;border:1px solid #c4e5db;border-radius:10px}
 #key-example{scroll-margin-top:15px}
+#hash-v1{margin:15px 0 10px;border:1px solid #d1dfec;border-radius:12px;padding:16px 18px;background:#fff;color:#183659;scroll-margin-top:15px}
+#hash-v1 .row{gap:9px;flex-wrap:wrap}
+#hash-v1 h4{font-size:19px;margin:0}
+#hash-v1 p{max-width:none;font-size:15px;line-height:1.6;margin:9px 0}
+#hash-v1 .pick button{padding:6px 13px}
+#hash-v1 code{font:600 15px/1.5 Consolas,monospace;color:#113e77}
+.hash-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.hash-steps>div{background:#f1f5fc;border-radius:7px;padding:10px 13px;display:grid;gap:3px}
+.hash-steps b{font-size:15px;color:#1a5098}
+.hash-steps span{color:#415a75;font:14px/1.5 Consolas,monospace}
+.hash-steps>div:last-child{background:#e2f5ee}
+#hash-v1 .hash-steps>div:last-child>*{color:#006753}
+.hash-slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.hash-slots>div{background:#f1f4f7;color:#53677d;border:1px solid transparent;border-radius:6px;display:grid;text-align:center;padding:5px 1px;gap:1px;font-size:13px}
+.hash-slots>div.candidate{background:#edf4ff;color:#18488d;border-color:#c8ddfc}
+.hash-slots>div.selected{background:#006c59;color:white;border-color:#006c59}
+.hash-slots b{font:700 15px/1.45 Arial;color:inherit}
+#hash-result{display:block;color:#065e50;font-weight:600;font-size:15px;line-height:1.55;margin-top:10px}
+#hash-v1 small{margin:6px 0 0;line-height:1.65;font-size:14px}
+#hash-v1 small a{white-space:nowrap}
+@media(max-width:900px){
+ .hash-steps{grid-template-columns:1fr;gap:6px}
+ .hash-steps>div{grid-template-columns:1fr 1.25fr 1.5fr;align-items:center}
+}
+@media(max-width:700px){
+ #hash-v1{padding:12px}
+ #hash-v1 h4{font-size:17px}
+ .hash-steps>div{grid-template-columns:1fr 1fr;gap:2px;padding:9px}
+ .hash-steps span{grid-column:1/-1}
+ .hash-slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:470px){
+ .hash-steps>div{grid-template-columns:auto 1fr;padding:7px 9px}
+ #hash-v1 .hash-steps code{text-align:right;font-size:13px}
+ .hash-steps b,.hash-steps span{font-size:13px}
+ #hash-v1 .pick button{padding:6px 10px}
+ #hash-v1 p,#hash-result{font-size:14px}
+ .hash-slots>div,.hash-slots b{font-size:12px}
+}
+@media(max-width:360px){
+ .hash-steps>div{grid-template-columns:1fr}
+ #hash-v1 .hash-steps code{text-align:left}
+}
 #ec-settings,#kv-key-code{scroll-margin-top:130px}
 .mode-note a{display:inline-block}
 #key-example>div{padding:0 17px;font-size:15px;line-height:1.58;color:#304e64}
@@ -721,7 +764,24 @@ out+=`<div class="key-example" id="key-example">
 <div><b>缓存键选块</b><span>第 2 块只存第 129–256 个 token 的压缩 KV。为了区分上文，缓存键 K2 包含前 256 个 token 的前缀哈希和 KV 类型。</span></div>
 <div><b>客户端找位置</b><span>在 <code>demo</code> 表里读 K2，客户端按表配置和缓存键定位复制链。应用无需知道文件偏移。</span></div>
 </div>`;
-out+='<div class="study"><small>每块 128 个 token。表名与 K2 为示意。'+ref(10,'论文 §6.2')+'　<a href="#kv-key-code">查看缓存键在代码中的表示 ↘</a></small><a href="#figure-one">论文图 1 与版本沿革 ↘</a></div></div>';
+out+='<div class="study"><small>每块 128 个 token。表名与 K2 为示意。'+ref(10,'论文 §6.2')+'　<a href="#kv-key-code">查看缓存键在代码中的表示 ↘</a></small><a href="#figure-one">论文图 1 与版本沿革 ↘</a></div>';
+out+=`<div id="hash-v1">
+<div class="row"><h4>hash_v1 · 从缓存键找到 KvMetaChunk</h4>
+<div class="pick" role="group" aria-label="切换同一棵树上的对象键">
+${['K1','K2','K3','K4'].map(k=>'<button data-hash-key="'+k+'" aria-pressed="'+(k==='K2')+'">'+k+'</button>').join('')}
+</div></div>
+<p><b>根键决定起点，对象键决定偏移。</b> 读写双方在本地算出同一条复制链，无需逐条访问候选链。</p>
+<p>假设缓存表 <code>demo</code> 对应的复制链表有 <b>N = 8</b> 条链，每棵树可用 <b>M = 4</b> 条。固定根键 <code>root0</code>，切换对象键看位置变化。</p>
+<div class="hash-steps">
+ <div><b>① 起点 base</b><code>H(root) % N</code><span id="hash-base"></span></div>
+ <div><b>② 偏移 offset</b><code>H(key) % M</code><span id="hash-offset"></span></div>
+ <div><b>③ 下标 i</b><code>(base + offset) % N</code><span id="hash-index"></span></div>
+</div>
+<div id="hash-slots" class="hash-slots" aria-label="复制链表，按下标从零开始排列"></div>
+<output id="hash-result" aria-live="polite"></output>
+<small>本例 H(x) = Hash64("demo:" + x)，使用 SpookyHashV2，种子为 0。% 表示取余，到表尾后从下标 0 继续。</small>
+<small>hash_v1 是开源客户端的默认选链规则。示例键按实际算法计算，链 ID 为示意。<a href="#kv-key-code">完整公式与源码 ↘</a></small>
+</div></div>`;
 endTopic();
 const mappingSrc=codeRoot+'src/fbs/mgmtd/CrEcMappingInfo.h#L8-L20';
 const ecCode=fileReadSrc;
@@ -1039,8 +1099,13 @@ grid(['层次','第 2 块的例子','负责什么'],[
 ['客户端 · 定位复制链','默认 hash_v1 用带表名前缀的根键与对象键计算链位置。','读到 KvMetaChunk 后，再按存储类型取完整副本或 EC 分片。']
 ],'config-grid')+
 '<p>K2 是讲解用的简写。论文说明缓存键的含义，公开接口接收字节串，未规定前缀哈希与 KV 类型在生产环境如何编码进这些字段。</p>'+
+'<p><b>hash_v1 计算复制链表的下标。</b> 令 H(x) = SpookyHashV2::Hash64(table + &quot;:&quot; + x, seed = 0)，N 是链表中的链数，M 是每棵树可用的链数（chains_per_tree）。</p>'+
+'<p><code>i = (H(root) % N + H(key) % M) % N</code><br><code>chainId = chains[i]</code></p>'+
+'<p>缓存表选定复制链表，客户端用集群管理服务下发的路由找到该链的可用节点。hash_v1 选链时用 root 和 key，depth 仍随请求提交。推理系统先用前缀哈希匹配上下文，3FS 再对键做哈希来定位复制链。<a href="#hash-v1">回到选链演示 ↑</a></p>'+
+'<small>'+link(kvReadSrc+'KvCacheClient.h#L924-L934','默认配置')+'　'+link(kvReadSrc+'KvCacheKey.h#L101-L109','拼接表名')+'　'+link(kvReadSrc+'KvCacheRead.cc#L299-L331','定位与读取')+'　'+link(codeRoot+'tests/kvcache/TestKvCacheChainMapping.cc#L41-L126','官方测试向量')+'</small>'+
 '<small>'+ref(10,'论文 §6.2')+'　'+link(kvReadSrc+'lib/KvCacheLib.cc#L769-L776','选择缓存表')+'　'+link(kvReadSrc+'lib/KvCacheLib.h#L20-L35','BlobKey')+'　'+link(kvReadSrc+'KvCacheKey.h#L50-L55','根键与深度')+'　'+link(kvReadSrc+'KvCacheChainMapping.h#L110-L137','默认选链规则')+'</small>'+
 lane('<b>① B 上的 KV 客户端</b>按表配置和缓存键选复制链<br>通过 Chunk API 批量请求','<b>② 复制链上的 KvMetaChunk</b>记录对象长度、版本和存储类型<br>副本和 EC 都有这条记录','<b>③ 存储节点返回数据</b>副本直接提供完整数据<br>EC 由多个节点并行提供分片','newpath')+
+'<p><b>KvMetaChunk 由谁维护？</b> KV 客户端在写入时创建或更新记录，复制链上的存储节点保存并复制它。客户端按实际序列化长度内联写入，默认上限为 4 KiB。这个上限只针对元数据，与示例中 112 KiB 的 KV 数据块大小无关。'+link(kvReadSrc+'KvCacheWrite.cc#L319-L330','写入记录')+'　'+link(kvReadSrc+'KvCacheClient.h#L566-L591','序列化长度')+'　'+link(kvReadSrc+'KvCacheClient.h#L1184-L1186','默认上限')+'</p>'+
 '<p>默认先查块状态，开启试读后可<a href="#read-compare">同批请求副本数据</a>。B 的取数进程把 KV 收到主机共享内存，<a href="#gds-detail">从主机到显存的搬运</a>由推理引擎安排。</p>'+
 extra('展开对照 · 前缀、路由、块状态和磁盘位置分别由谁管理？',
 '<div id="meta-layers">'+
@@ -1343,6 +1408,24 @@ $('#save-map').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mapSource],{type:'image/svg+xml;charset=utf-8'}));a.download='3fs-interfaces.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 showPath('all');
+// SpookyHashV2::Hash64 with seed 0 on the literal ASCII strings demo:root0 and demo:K1..K4.
+// Store exact integers so the low bits survive the modulo operations.
+const routeHashes={root0:1782490915630568254n,K1:7506926860574130320n,K2:15317229290642031971n,K3:7549401153393327985n,K4:3606653695937380370n};
+const routeChains=[10,20,30,40,50,60,70,80];
+function showChainHash(key){
+ const n=routeChains.length,m=4,base=Number(routeHashes.root0%BigInt(n)),offset=Number(routeHashes[key]%BigInt(m)),i=(base+offset)%n;
+ document.querySelectorAll('#hash-v1 [data-hash-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hashKey===key)));
+ $('#hash-base').textContent='H("root0") % '+n+' = '+base;
+ $('#hash-offset').textContent='H("'+key+'") % '+m+' = '+offset;
+ $('#hash-index').textContent='('+base+' + '+offset+') % '+n+' = '+i;
+ $('#hash-slots').innerHTML=routeChains.map((chain,j)=>{
+   const distance=(j-base+n)%n,cls=j===i?'selected':distance<m?'candidate':'';
+   return '<div class="'+cls+'"><span>下标 '+j+'</span><b>链 '+chain+'</b><span>'+(distance===0?'起点':distance<m?'偏移 '+distance:'—')+'</span></div>';
+ }).join('');
+ $('#hash-result').textContent=key+' 的下标为 '+i+'。本地查表得到 chains['+i+'] = '+routeChains[i]+'，客户端直接向复制链 '+routeChains[i]+' 请求 KvMetaChunk。';
+}
+document.querySelectorAll('#hash-v1 [data-hash-key]').forEach(b=>b.onclick=()=>showChainHash(b.dataset.hashKey));
+showChainHash('K2');
 const repairRate=$('#repair-rate');
 repairRate.oninput=()=>{
   const p=repairRate.valueAsNumber/100;

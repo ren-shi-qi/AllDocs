@@ -30,6 +30,18 @@
 
 [开源客户端](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/lib/README.md#usage)用 `open_table` 选择可复用的缓存表。每项读请求带一个 [BlobKey](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/lib/KvCacheLib.h#L20-L35)，包含对象键 `key`、根键 `root` 和树中深度 `depth`。公开接口未规定生产系统如何编码前缀哈希和 KV 类型。
 
+**客户端怎样找到 KvMetaChunk？** 开源客户端默认用 [hash_v1](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/KvCacheChainMapping.h#L110-L137) 在本地选复制链。缓存表选定复制链表，根键决定候选链的起点，对象键决定从起点走几步。
+
+```text
+H(x)    = SpookyHashV2::Hash64(table + ":" + x, seed = 0)
+i       = (H(root) % N + H(key) % M) % N
+chainId = chains[i]
+```
+
+N 为复制链表的链数，M 为每棵树可用的链数（`chains_per_tree`），`%` 表示取余。选链只用到表名、根键、对象键和配置，`depth` 不参与 hash_v1 的计算。
+
+演示用表名 `demo`、根键 `root0` 和对象键 `K2`。当 N = 8、M = 4 时，起点为 6，偏移为 3。下标依次经过 6 → 7 → 0 → 1，得到 `i = (6 + 3) % 8 = 1`。示例链表里 `chains[1] = 20`，客户端根据集群路由向复制链 20 请求 KvMetaChunk。这里使用示例字符串的实际哈希值，链 ID 是演示用的编号。
+
 ### 1.2　复制链、EC 链与双向转换
 
 **按部署方式可归纳为纯复制、复制与 EC 混用。** 2025 年开源版只用复制链。vnext 保留复制链，可增加 EC 链并建立映射。[官方部署示例](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/deploy/data_placement/README.md#add-erasure-coding-ec)展示了这两步。论文 §3.5 按块区分复制和 EC，未把这两种用法定义为集群级模式。
