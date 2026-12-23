@@ -69,7 +69,19 @@ N 为复制链表的链数，M 为每棵树可用的链数（`chains_per_tree`�
 
 - **空间变化**　双副本占 1,024 KiB，8+2 EC 占 640 KiB，节省 37.5%。若两种布局短时并存，合计 1,664 KiB，仅计数据和校验。
 - **两种例外**　启用 EC 后，允许整块直写时客户端可以直接编码。故障时的降级读可以补出缺片，无需将整个块转回复制。
-- **读取差异**在普通文件混合布局下，副本块可直接读 DataChunk，EC 块先用 MetaChunk 确定布局。KV 两种布局都有 KvMetaChunk。开源默认先查状态，也可配置同批试读副本数据。
+
+**四种存储布局**　只看非空块写入完成后的状态。复制链有两个节点，表中列出每个节点各自保存的记录。
+
+| 对象 | 布局 | 复制链的每个节点 | EC 链 |
+| --- | --- | --- | --- |
+| 普通文件 C0 | 双副本 | DataChunk（512 KiB） | 无 |
+| 普通文件 C0 | 8+2 EC | MetaChunk（分片布局） | 8 个数据片和 2 个校验片，各 64 KiB |
+| KV Cache K2 | 双副本 | KvMetaChunk（CR）和 KvDataChunk（112 KiB）各一条 | 无 |
+| KV Cache K2 | 4+2 EC | KvMetaChunk（EC） | 4 个数据片和 2 个校验片，各 28 KiB |
+
+普通文件转成 EC 时，数据已写入分片。复制链[原子移除 DataChunk 并写入 MetaChunk](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/storage/blob/Encode.cc#L502-L518)，布局记录只占用实际序列化内容所需的内联空间。
+
+KV 的两种布局都要用 KvMetaChunk 描述对象。副本布局的 [KvMetaChunk 和 KvDataChunk](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/KvCacheBlobMeta.h#L44-L51) 由不同的 Chunk ID 前缀区分（0x11 和 0x10）。元数据默认上限为 4 KiB。开源客户端默认先查状态，也可配置同批试读副本数据。[用 EC 覆盖已有 KV 副本](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/KvCacheWrite.cc#L619-L722)时，旧记录移除到新记录提交之间，该键可能暂时不可见。
 
 ### 1.3　从前缀匹配到生成回答
 

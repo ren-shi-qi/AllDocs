@@ -398,6 +398,53 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 #layouts .lay-top>b{font-size:14px;font-weight:500;color:#52667f}
 #layouts .lay-fig p,#layouts .lay-flip p{font-size:16px;line-height:1.65;margin:12px 0;max-width:none;color:var(--txt)}
 #layouts .lay-fig>small{font-size:14px;margin:10px 0 0}
+/* Four committed layouts. Every outlined box is one replication target. */
+#chunk-layouts{scroll-margin-top:12px;--meta-ink:#644292;--meta-bg:#f1eafb}
+#layouts #chunk-layouts em{background:var(--meta-ink)}
+#chunk-layouts .rec-line{display:flex;align-items:center;gap:8px 16px;justify-content:space-between;flex-wrap:wrap;margin:15px 0 8px;line-height:1.45;color:var(--txt);font-size:15px}
+#chunk-layouts .rec-line strong{color:var(--ink);font-size:17px}
+#chunk-layouts .rec-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+#chunk-layouts .rec-case{background:#f7f9fd;border:1px solid #d6dfed;border-radius:10px;min-width:0;padding:11px 13px;display:flex;flex-direction:column;gap:9px}
+#chunk-layouts .rec-case.is-ec{background:#f5faf9;border-color:#cbe3de}
+#chunk-layouts .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:14px;color:#415873}
+#chunk-layouts .rec-head b{font-size:16px;color:var(--cr)}
+#chunk-layouts .is-ec .rec-head b{color:var(--ec)}
+#chunk-layouts .rec-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+#chunk-layouts .rec-node{border:1px solid #c6d5e6;background:white;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:5px;min-width:0}
+#chunk-layouts .rec-node>span{font-size:13px;line-height:1.45;font-weight:600;color:#536881;text-align:center}
+#chunk-layouts .rec-block{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:3px;background:#e6f0ff;color:#154b97;border-radius:5px;font-size:14px;line-height:1.3;text-align:center;padding:7px 0}
+#chunk-layouts .rec-block.is-meta{background:var(--meta-bg);color:var(--meta-ink)}
+#chunk-layouts .rec-block b{color:inherit;font:700 16px/1.25 Consolas,monospace}
+#chunk-layouts .rec-summary{font-size:14px;text-align:center;color:#294564;line-height:1.55;margin:auto 0;border:1px dashed #bfd1e8;background:#fff;border-radius:6px;padding:6px}
+#chunk-layouts .rec-location{font-size:14px;font-weight:600;color:var(--ec);line-height:1.5;text-align:center}
+#chunk-layouts .rec-frags{display:flex;gap:4px;margin-top:5px}
+#chunk-layouts .rec-frags span{flex:1;background:#d7f1e8;color:#075e50;text-align:center;border-radius:4px;font:bold 14px/26px Arial}
+#chunk-layouts .rec-frags .is-parity{background:#ffe9c4;color:#874a08}
+#chunk-layouts .rec-notes{margin-top:14px;padding-top:12px;border-top:1px solid var(--rim);color:var(--txt);font-size:15px;line-height:1.65}
+#chunk-layouts .rec-notes b{color:var(--meta-ink)}
+#chunk-layouts .rec-notes code{font-size:14px}
+#chunk-layouts a{display:inline-block}
+@media(max-width:920px){
+ #chunk-layouts .rec-pair{gap:9px}
+ #chunk-layouts .rec-case{padding:9px}
+ #chunk-layouts .rec-duo{gap:6px}
+ #chunk-layouts .rec-block b{font-size:14px}
+}
+@media(max-width:795px){
+ #chunk-layouts .rec-pair{grid-template-columns:1fr}
+ #chunk-layouts .rec-line{gap:3px;margin-top:18px}
+ #chunk-layouts .rec-line span{width:100%}
+ #chunk-layouts .rec-line strong{font-size:16px}
+}
+@media(max-width:400px){
+ #chunk-layouts .rec-block b{font-size:12px}
+ #chunk-layouts .rec-case{padding:7px}
+ #chunk-layouts .rec-node{padding:4px}
+ #chunk-layouts .rec-duo{gap:4px}
+ #chunk-layouts .rec-block{font-size:12px}
+ #chunk-layouts .rec-frags{gap:2px}
+ #chunk-layouts .rec-frags span{font-size:12px}
+}
 .lay-file,.mirror-line,.lay-meta{display:grid;align-items:center;gap:10px;grid-template-columns:116px repeat(4,1fr)}
 .lay-file,.lay-meta{margin-top:15px}
 .lay-block,.mirror-node{display:flex;background:#e9f2ff;color:var(--cr);align-items:center;gap:9px;justify-content:center;border-radius:7px;padding:9px}
@@ -506,8 +553,8 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 <dd>应用通过 FUSE 打开文件后，用 Ior 批量提交读写请求，用 Iov 共享数据，减少拷贝。</dd>
 <dt><a href="#interfaces">Chunk API · 数据块访问接口</a></dt>
 <dd>存储服务按块接收读写请求。KV Cache 专用客户端可直接调用它，省去打开普通文件的步骤。</dd>
-<dt><a href="#read-compare">MetaChunk 与 KvMetaChunk · 块元数据</a></dt>
-<dd>普通文件用 MetaChunk 记录 EC 布局。KV 对象无论采用副本还是 EC，都在复制链上保存 KvMetaChunk，记录类型、长度和版本等信息。</dd>
+<dt><a href="#chunk-layouts">DataChunk 与 MetaChunk · 数据和布局</a></dt>
+<dd>普通文件的复制链用 DataChunk 存完整数据，转为 EC 后用 MetaChunk 记录分片布局。KV 的两种已提交布局都有 KvMetaChunk。非空 KV 用复制时，还会单独保存 KvDataChunk。</dd>
 </dl></div>
 <div class="panel"><h3>数据传输与 AI 负载</h3><dl>
 <dt><a href="#base">RDMA · 远程直接内存访问</a></dt>
@@ -822,7 +869,7 @@ ${Array.from(ecTargets,(t,i)=>'<div class="'+(i>=8?'pc':'dc')+'"><b>'+t+'</b><sp
 <div class="lay-math"><span>双副本　2 × 512 = <b>1,024 KiB</b></span><i>→</i><span>8+2 EC　10 × 64 = <b>640 KiB</b></span><strong>节省 37.5%</strong></div>
 <small>只算 C0 的数据与校验。8+2 需要十个分片位置，图中用 C 至 L 表示。A、B 与这些位置是否共用物理机器由部署决定。分片次序是示意，实际可轮转。</small>
 </div>`;
-out+='<div class="study"><small>'+link(old+'#data-placement','复制链与存储目标')+'　'+ref(6,'论文 §3.5 · 链表')+'　'+ref(7,'编码与读取')+'</small><a href="#craq">三副本逐步提交 ↘</a><a href="#read-compare">普通文件与 KV 的元数据差异 ↘</a></div>';
+out+='<div class="study"><small>'+link(old+'#data-placement','复制链与存储目标')+'　'+ref(6,'论文 §3.5 · 链表')+'　'+ref(7,'编码与读取')+'</small><a href="#craq">三副本逐步提交 ↘</a><a href="#chunk-layouts">普通文件与 KV 的四种布局 ↓</a></div>';
 out+=`<div id="convert" class="lay-flip">
 <div class="lay-top"><h4><em>03</em>布局转换 · 提交前后从哪里读？</h4><b>C0 的块号和文件偏移不变</b></div>
 <div class="route-lines">
@@ -841,7 +888,32 @@ out+='<div class="cv-box" id="switch-demo"><div class="row"><h4>转换演示 · 
 '<div class="cv-legend" id="cv-status" aria-live="polite"></div></div></div>';
 out+='<p class="minor"><b>不必每次都先写两份。</b> 在允许直接写 EC 的配置下，一次完整覆盖 C0 时，客户端可以直接编码并写入分片。块未写满或频繁局部修改时保留副本。降级读只补本次所需的数据，不触发布局回转。</p>';
 out+='<div class="study"><small>'+ref(7,'论文 §3.5')+'　'+link(mappingSrc,'链表映射')+'　'+link(ecCode+'BatchWrite.cc#L115-L140','直写条件')+'　'+link(ecCode+'Encode.cc#L402-L530','分片定位与提交')+'　'+link(ecCode+'write.cc#L222-L290','副本写回')+'</small><a href="#ec-decision">模拟几种写入 ↘</a><a href="#conversion-notes">并发与回收细节 ↘</a></div>';
-out+='<p class="minor">下一节转到 KV 缓存。它和普通文件有一个区别，副本和 EC 两种布局都保留 KvMetaChunk，开源客户端默认先查它再取数。</p>';
+// Nonempty objects, committed state only. Render the two records separately on each KV replica.
+function recordCase(kv,ec){
+ const nodes=kv?['U','V']:['A','B'],size=kv?112:512,k=kv?4:8;
+ const tile=(kind,label,meta)=>'<div class="rec-block'+(meta?' is-meta':'')+'"><b>'+kind+'</b><span>'+label+'</span></div>';
+ const layout=kv?tile('KvMetaChunk','类型 · '+(ec?'EC':'CR'),true):ec?tile('MetaChunk','8+2 分片布局',true):'';
+ const full=ec?'':tile(kv?'KvDataChunk':'DataChunk',size+' KiB',false);
+ const copies=nodes.map(n=>'<div class="rec-node"><span>节点 '+n+'</span>'+layout+full+'</div>').join('');
+ const fragments=Array.from({length:k+2},(_,j)=>j<k?'<span>D'+(j+1)+'</span>':'<span class="is-parity">P'+(j+1-k)+'</span>').join('');
+ const below=ec?'<div class="rec-location">↓ 依据布局定位 EC 链 · 每片 '+size/k+' KiB<div class="rec-frags">'+fragments+'</div></div>':
+  '<div class="rec-summary">'+(kv?'同一节点有两条记录，分别保存块状态和完整 KV。':'每个节点各存一份完整数据，无独立的 MetaChunk。')+'</div>';
+ return '<div class="rec-case'+(ec?' is-ec':'')+'" role="group" aria-label="'+(kv?'KV 缓存':'普通文件')+(ec?'纠删码布局':'双副本布局')+'">'+
+  '<div class="rec-head"><b>'+(ec?k+'+2 EC':'双副本 · CR')+'</b><span>复制链 '+(kv?'20':'R0')+' · '+nodes.join(' → ')+'</span></div>'+
+  '<div class="rec-duo">'+copies+'</div>'+below+'</div>';
+}
+out+=`<div id="chunk-layouts" class="lay-fig" role="group" aria-labelledby="record-title">
+ <div class="lay-top"><h4 id="record-title"><em>04</em>普通文件与 KV Cache · 复制链上存什么？</h4><b>写入完成后的布局 · 非空块</b></div>
+ <div class="rec-line"><strong>普通文件 · C0 · 512 KiB</strong><span>转成 EC 后，复制链用布局记录替代完整数据。</span></div>
+ <div class="rec-pair">${recordCase(false,false)}${recordCase(false,true)}</div>
+ <div class="rec-line"><strong>KV Cache · K2 · 112 KiB</strong><span>两种布局都有 KvMetaChunk，只有副本布局有 KvDataChunk。</span></div>
+ <div class="rec-pair">${recordCase(true,false)}${recordCase(true,true)}</div>
+ <div class="rec-notes"><div><b>普通文件</b>　先写齐分片，再原子提交布局变化。512 KiB 的内容由分片承载，MetaChunk 按实际长度内联写入，无需预留 512 KiB。</div>
+ <div><b>KV Cache</b>　同一个 K2 用不同的 ID 前缀区分两条记录。<code>0x11</code> 对应 KvMetaChunk，<code>0x10</code> 对应 KvDataChunk。元数据默认上限为 4 KiB，按实际长度写入。</div></div>
+ <small>两行各自假设一条双副本链。方框表示独立记录，大小不代表容量。D 为数据片，P 为校验片。省略文件目录、节点本地索引和临时回收记录。</small>
+</div>`;
+out+='<div class="study"><small>'+link(ecCode+'Encode.cc#L502-L518','文件提交')+'　'+link(ecCode+'StorageClientBlobImpl.h#L422-L453','内联写入')+'　'+link(kvReadSrc+'KvCacheBlobMeta.h#L44-L51','KV 类型')+'　'+link(kvReadSrc+'KvCacheWrite.cc#L296-L362','KV 副本写入')+'　'+link(kvReadSrc+'KvCacheWrite.cc#L619-L722','KV 分片写入')+'</small><a href="#hash-v1">K2 如何定位链 20 ↑</a><a href="#read-compare">对照四种布局的读取过程 ↘</a></div>';
+out+='<p class="minor">下一节沿着 K2 的 EC 读路径走一遍。客户端先找到复制链上的 KvMetaChunk，再从 EC 链取回压缩 KV。</p>';
 endTopic();
 topic('api-compare','1.3','从前缀匹配到生成回答','一次追问，谁查前缀，谁把 KV 送进显存？');
 out+='<p class="chapter-lead"><strong>入口先算命中长度，调度器再选计算节点。</strong> 即使上次由 A 生成，这次也能让 B 从共享池取回历史 KV。下面按 DeepInfer 的 V4.1-Flash 部署拆解一次请求。</p>';
@@ -1028,7 +1100,7 @@ grid(['写入时刻','A · 链头','B · 中间','C · 链尾','默认强一致�
 ])+note('每个块最多保留一个待定版本。写时复制保留原版本，默认读遇到待定版本会稍后重试。这里描述的是单块，不保证跨块写入原子性。'),link(old+'#data-replication','main · CRAQ')+'　'+ref(7,'§3.5'),pages[3].notes);
 out+='</div>';
 out+='<div class="board" id="read-compare"><h3>读副本时，元数据和数据会一起回来吗？</h3>'+
-'<p><b>KV 副本可以同批读，默认分开读。</b> KV 的两种布局都有 KvMetaChunk。普通文件的 EC 块用 MetaChunk 记录布局，副本块直接存 DataChunk。</p>'+
+'<p><b>KV 副本可以同批读，默认分开读。</b> KvMetaChunk 和 KvDataChunk 位于同一条链，可以在同一批请求里分别读取。<a href="#chunk-layouts">回看四种存储布局 ↑</a></p>'+
 '<div class="pick" role="group" aria-label="选择读路径"><button data-readmode="kv">KV · 默认读取</button><button data-readmode="probe">KV · 同批试读</button><button data-readmode="file">普通文件</button></div>'+
 '<div aria-live="polite"><div id="read-mode"></div><div class="readpath read-steps" id="read-flow"></div><p id="read-note"></p></div>'+
 '<small>以非空对象、整块读取和 8+2 EC 为例。读齐 8 个数据片就能拼回数据，缺少数据片时才需要校验片解码。图中按逻辑步骤分批，实际网络往返次数还受调度和重试影响。</small>'+
@@ -1036,6 +1108,7 @@ extra('源码细节 · 何时能一起读？查不到元数据会怎样？',
 '<p><b>KV 默认先查状态。</b> 开源客户端的 <code>read_cr_buffer_size</code> 默认是 0，可按缓存表覆盖。设置为正值、有可用数据缓冲区且无需更新所有副本的访问时间时，取数请求可以同时试读副本。只检查元数据时不会试读。生产集群的具体配置未知。</p>'+
 '<p><b>两种布局共用一个记录格式。</b> KvMetaChunk 里的 storageType 区分 CR 和 EC，长度和版本用于校验。EC 还要用编码组信息定位分片。每次读取只按当前生效的布局取数。</p>'+
 '<p><b>查不到记录的含义不同。</b> 普通文件未查到 MetaChunk 时，可以使用同批读到的 DataChunk。KV 查询明确返回 KvMetaChunk 不存在时，客户端判定该键未命中。节点超时或读失败另走错误处理。</p>'+
+'<p><b>图里只画已提交的布局。</b> 开源客户端在用 EC 覆盖已有 KV 副本时，可以先移除旧的 KvDataChunk 和 KvMetaChunk，留下回收记录。分片写完再提交新的 KvMetaChunk。中间阶段这个键暂时不可见。'+link(kvReadSrc+'KvCacheWrite.cc#L619-L722','KV 覆盖写过程')+'</p>'+
 '<p>这里的块记录由复制链上的存储节点提供，普通文件的目录和 inode 由 Meta Service 管理。<a href="#meta-layers">查看各层元数据 ↓</a></p>',
 link(kvReadSrc+'KvCacheBlobMeta.h#L199-L222','KV 字段')+'　'+link(kvReadSrc+'KvCacheClient.h#L1176-L1182','默认值')+'　'+link(kvReadSrc+'KvCacheClient.cc#L554-L557','按缓存表配置')+'　'+link(kvReadSrc+'KvCacheRead.cc#L306-L385','读取分支')+'　'+link(kvReadSrc+'KvCacheRead.cc#L550-L598','同批提交')+'　'+link(kvReadSrc+'KvCacheRead.cc#L458-L478','副本补读')+'<br>'+link(fileReadSrc+'StorageClientBlobImpl.h#L1167-L1175','文件默认请求')+'　'+link(fileReadSrc+'CRRead.cc#L35-L51','文件同批查询')+'　'+link(fileReadSrc+'BatchRead.cc#L54-L96','文件读分支'))+'</div>';
 endAside();
