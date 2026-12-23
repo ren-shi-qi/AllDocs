@@ -168,13 +168,153 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 @media(max-width:850px){#io-needs table tr>*:nth-child(n){width:auto}}
 @media(max-width:780px){#toc-list{grid-template-columns:1fr}#toc-list>.toc-card{padding:10px 13px}#toc-list .jump{padding:7px 0}#toc-list .toc-title{padding-bottom:8px}.topic-bar{gap:8px;padding:10px}.topic-bar h3{font-size:17px}.topic-no{display:none}.chapter-bar .kicker{font-size:14px}#story .scene-summary{gap:9px}.topic-body>details.extra>summary{font-size:15px}}
 @media print{.topic-bar{break-after:avoid}#story>section{border-top:2px solid var(--tone)}}
+/* Main narrative and on-demand source material */
+#terms .row small{flex:1;text-align:right}
+#terms.chapter-folded{padding-top:10px}
+#terms.chapter-folded .row h2{margin:0;font-size:18px}
+#terms .row h2{font-size:22px}
+#toc .row h2 small{display:inline;margin-left:6px}
+#terms,#story>section,#appendix{scroll-margin-top:4px}
+#story .topic{margin:21px 0}
+#story article{padding:10px 0 15px;border:0}
+#story .study{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:13px 0 5px;font-size:14px}
+#story .study>a,#appendix a.return{font-weight:600}
+#story .study a{display:inline-block}
+#story .study small{margin:0}
+#story .kicker{font-size:15px}
+#story .chapter-lead{font-size:17px;margin:10px 0 15px}
+#story .topic-body>p{max-width:none}
+#story .topic-bar{margin-bottom:13px}
+#story .topic-bar h3{font-size:clamp(17px,2vw,22px)}
+#story .topic-body>article>h3{font-size:21px}
+#story .chapter-body>.bridge{font-size:16px}
+#story .topic-body>.board{margin:12px 0}
+#story .chapter-bar{margin-bottom:6px}
+#story .chapter-body>p{max-width:none}
+#story .summary-rows{display:grid;background:white;border:1px solid var(--l);border-radius:10px;overflow:hidden}
+#story .summary-rows>div{display:grid;grid-template-columns:158px 1fr 1fr;align-items:center;gap:16px;padding:15px 19px;font-size:15px;line-height:1.55}
+#story .summary-rows>div+div{border-top:1px solid var(--l)}
+#story .summary-rows b{color:#164c9a}
+#story .summary-rows div span+span{border-left:1px solid var(--l);padding-left:19px}
+#story .summary-rows .emline b{color:#047360}
+#story .summary-rows a{font-size:14px}
+#story .minor{font-size:14px;color:#445d75;margin:8px 0}
+.journey,.handoff{border:1px solid #cddcee;border-radius:13px;background:#fff;overflow:hidden;margin:16px 0;padding:21px}
+.journey .pick{flex-wrap:wrap;gap:6px}
+.journey .pick button{font-size:14px;padding:7px 12px}
+.j-head,.hand-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.j-head h4{font-size:19px;margin:0}
+.j-head small{margin:2px 0 0}
+.j-blocks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:17px 0 6px}
+.j-blocks div,.j-key span:before{border-radius:5px;background:var(--block);color:white}
+.j-blocks div{display:grid;text-align:center;align-items:center;min-height:39px;font-size:15px;font-weight:bold}
+.j-blocks .reuse,.j-key span:nth-child(1){--block:#096c60}
+.j-blocks .new,.j-key span:nth-child(2){--block:#f6e6c9;color:#764815}
+.j-blocks .repeat,.j-key span:nth-child(3){--block:repeating-linear-gradient(130deg,#08685c 0 7px,#2a9384 7px 12px)}
+.j-key{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;font-size:13px;color:#3a546e}
+.j-key span:before{content:"";display:inline-block;width:14px;height:12px;vertical-align:-1px;border-radius:3px;margin-right:6px}
+.j-result{background:#edf4ff;padding:10px 14px;color:#163e78;border-radius:7px;margin:13px 0;font-size:16px}
+.j-track{margin:0 0 12px}
+.j-event{--ink:#194d9c;--wash:#e9f1fe;display:grid;grid-template-columns:34px 153px minmax(0,1fr) 152px;gap:12px;align-items:center;padding:12px 0;position:relative}
+.j-event+.j-event{border-top:1px solid #e5ecf4}
+.j-event>b{position:relative;background:var(--ink);color:white;margin:auto;width:28px;height:28px;line-height:28px;text-align:center;font-size:15px;border-radius:50%;z-index:1}
+.j-event:not(:last-child):after{content:"";height:100%;position:absolute;left:16px;top:50%;border-left:2px solid #d3dfed}
+.j-event.storage{--ink:#046957;--wash:#e1f5ed}
+.j-event.transfer{--ink:#5d4097;--wash:#f1ebfe}
+.j-event.generate{--ink:#553898;--wash:#f1ebfe}
+.j-event.skipped{--ink:#5a6b7d;--wash:#f0f3f6;color:var(--ink)}
+.j-owner,.j-value{font-weight:700;color:var(--ink);line-height:1.45}
+.j-value{background:var(--wash);border-radius:7px;padding:8px;text-align:center;font-size:17px}
+.j-event small{display:block;font-size:13px;font-weight:400;margin:2px 0 0;color:#486178;line-height:1.45}
+.j-event p{font-size:14px;color:#3c556e;margin:3px 0 0;line-height:1.6}
+.j-event>div:nth-child(3){line-height:1.5}
+.journey>small{margin:8px 0 0}
+.hand-title{justify-content:start;gap:11px}
+.hand-title>b{color:#5d4097;background:#f1ebfe;border-radius:5px;font-size:14px;padding:4px 9px}
+.hand-title h3{font-size:21px;margin:0}
+.handoff>p{font-size:16px;margin:12px 0 16px;max-width:none}
+.hand-path{--ink:#134ca1;--wash:#e8f1ff;display:grid;grid-template-columns:1.32fr 1fr .84fr 1.34fr .84fr 1fr;gap:8px;align-items:center;margin:9px 0}
+.hand-path.bypass{--ink:#056855;--wash:#e1f6ef}
+.hand-path small{font-size:13px;line-height:1.4;margin:0}
+.hand-path strong,.hand-path i{color:var(--ink)}
+.hand-path span{font-size:15px;text-align:center;background:var(--wash);color:var(--ink);font-weight:bold;padding:11px 4px;border-radius:6px}
+.hand-path i{text-align:center;font-style:normal;line-height:1.5;font-size:13px}
+.hand-path i:after{content:"";background:var(--ink);display:block;height:10px;clip-path:polygon(0 41%,90% 41%,90% 0,100% 50%,90% 100%,90% 59%,0 59%)}
+.hand-caption{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid var(--l);padding-top:12px;margin-top:18px;font-size:15px}
+.hand-caption b{display:block;color:#154d98}
+.hand-caption div+div b{color:#056855}
+#appendix{padding:30px 0 10px;margin-top:40px;border-top:3px solid #6f869f}
+#appendix .aid-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:9px}
+#appendix h2{margin:0;font-size:28px}
+#appendix>p{font-size:15px;color:#486178;margin:12px 0}
+#appendix .aid-section{font-size:18px;margin:22px 0 8px;display:flex;gap:10px;align-items:center}
+#appendix .aid-section a{margin-left:auto;font-size:14px;white-space:nowrap}
+#appendix .aid-section b{color:#1954a0;font-size:15px}
+#appendix>details{margin:7px 0;padding:11px 16px}
+#appendix>details>summary{font-size:16px}
+#appendix>details[open]{border-color:#a7c2e5}
+#appendix>details>div{min-width:0}
+#appendix>details article{padding:14px 0}
+#appendix .return{display:inline-block;font-size:14px;margin:9px 0 0}
+#appendix .board{margin:10px 0}
+#appendix .chapter-lead{margin-bottom:12px;font-size:16px}
+#appendix .topic{margin:0}
+#appendix a{overflow-wrap:anywhere}
+#appendix .extra .extra{background:#f8fbff}
+@media(max-width:960px){
+ .j-event{grid-template-columns:34px 120px minmax(0,1fr) 124px;gap:9px}
+ .j-owner,.j-value,.j-event>div:nth-child(3){font-size:15px}
+ .j-value{padding:7px 4px}
+ .hand-path{grid-template-columns:1.2fr 1fr .8fr 1.25fr .8fr 1fr}
+ .hand-path span{font-size:14px}
+ #story .summary-rows>div{grid-template-columns:119px 1fr 1fr;gap:12px}
+}
+@media(max-width:750px){
+ .journey,.handoff{padding:13px}
+ .j-head h4,.hand-title h3{font-size:17px}
+ .j-blocks{gap:3px}
+ .j-blocks div{font-size:12px;min-height:32px}
+ .j-key{gap:3px 10px;font-size:12px}
+ .j-key span:before{width:9px;height:9px;margin-right:4px}
+ .j-result{font-size:14px;padding:9px}
+ .j-event{grid-template-columns:26px minmax(0,1fr) auto;gap:7px 9px}
+ .j-event>b{width:24px;height:24px;line-height:24px;font-size:13px;grid-area:1/1}
+ .j-event:not(:last-child):after{left:12px;top:28px}
+ .j-owner{grid-area:1/2}.j-value{grid-area:1/3;padding:5px 7px;min-width:82px;font-size:14px}
+ .j-event small{font-size:12px}
+ .j-event>div:nth-child(3){grid-area:2/2/3/4}
+ .journey .pick button{padding:6px 9px;font-size:13px}
+ .hand-path{grid-template-columns:1fr .9fr 1.33fr .9fr 1fr;gap:5px}
+ .hand-path>div{grid-column:1/-1;margin-top:7px}
+ .hand-path span,.hand-path i{font-size:12px;line-height:1.4}
+ .hand-path span{display:grid;align-items:center;min-height:62px}
+ .hand-caption{grid-template-columns:1fr;gap:10px;font-size:14px}
+ .handoff>p{font-size:14px}
+ #story .summary-rows>div{grid-template-columns:1fr;gap:6px;padding:12px 14px}
+ #story .summary-rows div span+span{border:0;padding:0}
+ #appendix>details{padding:10px}
+ #appendix>details>summary{font-size:15px}
+ #appendix .aid-section{font-size:16px}
+ #appendix .aid-title h2{font-size:23px}
+ #terms .row small{display:none}
+}
+@media print{#appendix:not(.printing-extra),.study,.hand-title>b{display:none!important}.j-event,.hand-path{break-inside:avoid}}
+#toc-list .term-link{display:none}
+#story .j-event>div:nth-child(3)>strong{color:#173759}
+#story .j-event.storage>div:nth-child(3)>strong{color:#056856}
+#story .j-event.transfer>div:nth-child(3)>strong,#story .j-event.generate>div:nth-child(3)>strong{color:#54328b}
+#story .j-event.skipped>div:nth-child(3)>strong{color:#5a6b7d}
+#story .handoff>p b{color:#53378b}
+#appendix #prefix-notes code{overflow-wrap:anywhere}
+@media(max-width:380px){#story .journey .pick{display:grid;grid-template-columns:1fr 1fr;width:100%}#story .j-event small{font-size:11px}.j-event .j-value{font-size:13px}.j-blocks div{font-size:11px}.hand-path>span:last-child{word-break:normal}}
+@media print{#appendix details:not([open]){display:none!important}#appendix .aid-section,#appendix .return,#close-refs{display:none!important}}
 </style>
-<header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语</a><a href="#base">01　原理</a><a href="#reliability">02　可靠性</a><a href="#performance">03　性能与选型</a></div></nav></header>
-<div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>原理、可靠性与性能选型</h2><p>沿着一个数据块，看三种接口如何访问两种存储布局。再模拟节点故障，最后用论文实测判断预处理、训练和推理该怎么选。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
+<header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语</a><a href="#base">01　原理</a><a href="#reliability">02　可靠性</a><a href="#performance">03　性能与选型</a><a href="#appendix">附录</a></div></nav></header>
+<div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>原理、可靠性与性能选型</h2><p>一次追问换了台 GPU，上一轮的缓存还能用吗？跟着请求走过入口、计算节点和 3FS，看看数据怎么读、故障怎么处理、接口怎么选。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
 <main>
-<section id="toc" aria-label="分享目录"><div class="row"><h2>分享路线 <small>约 20 分钟</small></h2><div><button class="fold" id="unfold">全部展开</button> <button class="fold" id="fold">全部折叠</button></div></div><div id="toc-list" class="toc-list"></div></section>
+<section id="toc" aria-label="分享目录"><div class="row"><h2>分享路线 <small>约 20 分钟</small></h2><div><button class="fold" id="unfold">展开正文</button> <button class="fold" id="fold">折叠正文</button></div></div><div id="toc-list" class="toc-list"></div></section>
 <section id="terms">
-<div class="row"><h2>术语速查</h2><small><a href="#base">从原理开始 ↓</a></small></div>
+<div class="row"><h2>术语速查</h2><small>3FS、FUSE、FoundationDB、Ior、Iov、SWA 等</small></div>
 <div class="three">
 <div class="panel"><h3>系统与文件访问</h3><dl>
 <dt><a href="#base">3FS · Fire-Flyer File System</a></dt>
@@ -225,6 +365,8 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 <small><strong>Ior 是一对队列</strong>，一条提交请求，一条返回结果状态。<strong>Iov 是一块共享内存</strong>，实际读写的字节放在这里。</small>
 </div>
 <details><summary>更多术语 · fd、RPC、IOPS、HBM、SWA、GDR、Incast、RocksDB 等</summary>
+<dt><a href="#api-compare">Entrypoint / CHECK</a></dt><dd>请求入口调用本机的缓存检查服务，先匹配前缀，算出可复用的长度。这里只查元数据。</dd>
+<dt><a href="#prefix-notes">Block KV / SWA</a></dt><dd>在 V4.1-Flash 中，跨层压缩的 KV 块存入 3FS。滑动窗口注意力（SWA）的近期状态另存于计算节点内存。</dd>
 <dl>
 <dt>fd · 文件描述符　 /　 offset · 偏移</dt><dd>fd 是程序打开文件后得到的编号，用来指定读哪个文件。偏移指定从哪里开始读，0 表示文件开头。</dd>
 <dt>守护进程　 /　 RPC · 远程过程调用</dt><dd>3FS 守护进程是运行在应用所在机器上的后台程序。它可以通过 RPC 请求另一台机器上的存储服务执行读写。</dd>
@@ -315,54 +457,11 @@ const grid=(heads,rows,cls='')=>'<div class="scroll"><table class="'+cls+'"><the
 const lane=(a,b,c,v='')=>'<div class="lane">'+[a,b,c].map(t=>'<div class="'+v+'">'+t+'</div>').join('<span>→</span>')+'</div>';
 const pair=(a,b)=>'<div class="cards"><div>'+a+'</div><div>'+b+'</div></div>';
 
-// 01  Architecture, interfaces and placement
-part('base',1,'原理','文件和缓存键如何映射到存储块？',8);
-out+='<div class="chapter-lead"><strong>3FS 是一个分布式文件系统。</strong> 多台计算服务器共享同一批磁盘。训练在 A 组 GPU 保存检查点，B 组 GPU 能从同一路径读回。一次读取可以同时用上多台存储服务器。</div>';
-topic('architecture','1.1','基本结构与版本演进','客户端如何从文件名找到各个块？');
-out+=note('3FS 优先保障高带宽、强一致性和跨平台兼容。数据集与检查点通常写好后反复读，任务运行时很少删除。单次小 I/O 的最低延迟和高频目录更新排在后面。')+
-'<div class="reading-links"><b>按图查找</b><a href="#figure-one">论文图 1</a><a href="#interfaces">三种接口</a><a href="#read-compare">两种链的读法</a><a href="#convert">副本与 EC 互转</a></div>';
-
-item('paper','图 1 上半部是两种文件接口，下半部是两条访问路径',
-'<p>两种接口都通向中间的 <b>3FS Userspace Client（用户态客户端）</b>。例如用 USRBIO 读文件，先通过左上打开文件，客户端向左下查询布局。再从右上提交批量读，客户端从右下取回数据。</p>'+
-'<div id="fig-guide" data-zone="posix">'+fig(1,'点击说明高亮对应区域，点击原图放大')+
-'<div class="fig-keys"><h4>上半图 · 应用怎么把请求交给客户端？</h4>'+
-guideKey('posix','左上　FUSE-Based POSIX API','普通文件接口。应用通过 FUSE 打开文件，也能直接用 read、write 读写内容。')+
-guideKey('usrbio','右上　Data-Decoupled API（USRBIO）','先通过左侧 FUSE 打开文件，再用共享内存批量提交数据请求。此时文件内容无需经过内核 FUSE 转发。')+
-'<h4>下半图 · 用户态客户端向谁发请求？</h4>'+
-guideKey('meta','左下　Metadata Path → Metadata Service','打开文件时，向元数据服务查询文件名、属性和布局。下方的 FoundationDB 保存这些记录。')+
-guideKey('data','右下　Data Path → Chunk Server','客户端根据布局和偏移定位块。图中链表第 2 行列出 A、B、D 三个节点。客户端通过 RDMA 与存储节点传输文件内容。')+
-'</div></div>'+
-note('<b>图 1 没有单独画出 KV Cache Client。</b> 右上角的 USRBIO 访问文件，vnext 新增的 KV 专用客户端按缓存键直接调用 Chunk API。右下角的 EC 是存储端的冗余方式。<a href="#interfaces">查看三种入口的总图 ↓</a>')+
-'<p><b>接着看右下角的 Chain Table（链表）。</b> 原图用 A、B、D 表示同一条链的成员。下面换成更简单的双副本示例，看看一份文件如何分到两条链上。</p>'+
-'<div class="board"><h4>四个块分到两条链，每条链保留两份副本</h4><small>简化示例 · 文件分成 4 个等长块，两条双副本链交替承载</small><div class="chipline"><span>块 0 · 链 ①</span><span>块 1 · 链 ②</span><span>块 2 · 链 ①</span><span>块 3 · 链 ②</span></div>'+
-pair('<b>复制链 ①　A → B</b><div class="twins"><span>节点 A<strong>块 0 · 块 2</strong></span><span>节点 B<strong>块 0 · 块 2</strong></span></div><small>本次从 A 读块 0，从 B 读块 2。</small>','<b>复制链 ②　C → D</b><div class="twins"><span>节点 C<strong>块 1 · 块 3</strong></span><span>节点 D<strong>块 1 · 块 3</strong></span></div><small>本次从 C 读块 1，从 D 读块 3。</small>')+
-'<small>两条链承载不同的块，同一条链里的两台机器保存相同的块。4 个逻辑块一共存了 8 份。<a href="#read-compare">比较两种布局的读法 ↓</a></small>'+
-'<div class="band">客户端按文件偏移放回缓冲区　·　0　1　2　3</div><small>分块让多台机器同时传输，副本让同一块有多个可选读源。示例假设没有并发覆盖写。</small></div>',link(old,'旧版设计文档')+'　'+ref(4,'论文图 1'),pages[2].notes);
-out+=extra('FoundationDB 管文件布局，RocksDB 管本地块位置',
-lane('<b>全局 · FoundationDB</b>父目录 ID ＋ 文件名<br>查到 inode 与文件布局','<b>客户端 · 本地计算</b>文件偏移 → 块号<br>按布局选择对应链','<b>存储节点 · RocksDB</b>块索引 → 本地文件和偏移<br>从 SSD 取出数据')+
-grid(['表 3 · 记录','查找键','返回的关键信息'],[['目录项','DENT ＋ 父目录 ID ＋ 名称','目标 inode ID 与类型'],['文件 inode','INOD ＋ inode ID','文件长度、块大小、链范围、打散种子'],['目录 inode','INOD ＋ inode ID','块大小、条带大小、链表、父目录 ID'],['符号链接','INOD ＋ inode ID','基本属性与目标路径']])+'<p>元数据服务借助 FoundationDB 的可串行化快照隔离（SSI）事务更新目录项和 inode。块大小默认 512 KiB，可配置为 64 KiB 至 64 MiB。文件创建后，块到链的映射保持不变，链上的可用成员可以变。客户端打开文件得到布局后，无需每读一个块就查询一次元数据服务。</p><p>节点在每块 SSD 上使用本地文件系统（如 XFS），按块大小预分配大文件。覆盖写以写时复制保留已提交版本，避免为块数据另写一份预写日志。</p>',ref(5,'§3.2 · 表 3')+'　'+ref(6,'§3.5'));
-out+=extra('用原子重命名避免发布半份结果',
-lane('Smallpond 写临时目录','所有结果都写完','目录原子重命名<br>下游看到完整结果')+
-'<p>搜索索引每天只改部分分区。不变的分区用硬链接复用，软链接指向最新快照，切换和回滚都不用复制整份索引。普通文件接口也让 DuckDB 能继续直接处理 CSV 和 Parquet。</p><p>这些需求解释了 3FS 为什么同时追求高带宽、一致性和跨平台兼容性。单个小请求的最低延迟和高频目录更新并非首要目标。</p>',ref(3,'§2–3 · 文件系统语义与设计目标'));
-out+=extra('只读打开的删除语义与文件大小的更新时机','<p>标准 POSIX 要求已打开的文件在删除后仍可经原描述符访问。3FS 对只读打开放宽了这一保证，写入打开仍跟踪会话。依赖边读边删的程序要单独验证。</p>'+
-lane('客户端合并大小和修改时间<br>默认每 5 秒上报','同一 inode 的更新<br>用汇合哈希选定同一元数据服务','合并、串行写入 FoundationDB<br>减少事务冲突')+
-'<p>批量更新意味着文件大小可能暂时滞后。需要精确值时，例如 fsync，元数据服务会向块服务器查询。</p>',ref(6,'§3.4')).replace('<details ','<details id="directory" ');
-out+='<div id="delta">';
-out+='<p class="chapter-lead"><strong>2025 年首版已有文件接口和复制链。</strong> vnext 增加按键读写 KV 的专用客户端，以及按块编码的 EC。两项变化作用在不同层，文件也能使用 EC。</p>';
-out+=flow('2024　'+link('https://arxiv.org/abs/2408.14158','Fire-Flyer 平台论文'),'-2025.02　'+link(firstRead,'3FS 首次开源'),'+2026.12.18　'+link(pdf,'3FS 系统论文'));
-item('mix','2025 年已能保存 KV，vnext 让客户端按键直接访问块服务',
-'<p>早期的 Fire-Flyer 论文介绍了整套 AI 计算平台。2025 年首次开源提交包含设计说明与基准测试，未见独立的 3FS 论文。以下用开源首版对照 vnext，新增项以官方更新说明为准。</p>'+
-grid(['能力','2025.02 · 首次开源','vnext · 系统论文与代码'],[
-['文件访问','FUSE 和异步零拷贝接口已有 Iov、Ior。','两种文件接口继续共用用户态客户端。'],
-['副本与故障处理','CRAQ、BIBD 均衡布局、心跳、链版本、增量恢复','继续使用链版本隔离失效节点，恢复节点先写后读。'],
-['数据冗余','以完整副本保存数据块','<b>新增 ①　纠删码（EC）</b><br>按块选择复制或编码，支持两种状态切换'],
-['推理缓存','README 已把 KV Cache 列为用途。新版说明确认旧路径把 KV 存为普通文件。','<b>新增 ②　专用 KV Cache Client</b><br>按缓存键调用 Chunk API，绕过文件目录查找。'],
-['缓存回收','首版已提到垃圾回收。','论文详述 LRU、打孔和概率式修复。披露时间不足以确定首次上线时间。']
-],'matrix'),link(firstDesign,'首版设计说明')+'　'+link(firstRepo+'src/lib/api/hf3fs_usrbio.h','首版 USRBIO')+'　'+link(repo+'#readme','vnext 更新说明'));
-out+='</div>';
-endTopic();
-topic('entry','1.2','三种接口与数据路径','POSIX、USRBIO 和 KV 客户端怎样访问块服务？');
-out+='<p class="chapter-lead">POSIX 和 USRBIO 先打开文件，再按偏移读写。<strong>KV Cache Client 按表和键取块。</strong> 三条路径最终都调用存储服务的 Chunk API。点击图上方的接口，追踪一次请求。</p>';
+// Main talk. The reference library follows all three parts.
+part('base',1,'原理','三种接口如何共用一个存储系统？',9);
+out+='<div class="chapter-lead"><strong>3FS 把多台服务器的磁盘和带宽汇成共享存储。</strong> 训练在 A 写下检查点，换到 B 仍能用原路径读取。推理也可以换机器，区别在于它用前缀键查找历史数据。</div>';
+topic('architecture','1.1','三种接口与基本结构','两条路径用文件偏移，一条用缓存键');
+out+='<div id="entry"><p class="chapter-lead">2025 年开源时已有 POSIX、USRBIO 和复制链。<strong>vnext 新增 KV 专用客户端与 EC</strong>，分别改变访问方式和冗余布局。可在图上方选择接口，逐条查看。</p>';
 out+='<div id="interfaces"><div class="row"><div class="pick" aria-label="高亮访问路径"><button data-path="all" aria-pressed="true">全部路径</button><button data-path="file" aria-pressed="false">普通文件</button><button data-path="usr" aria-pressed="false">USRBIO</button><button data-path="kv" aria-pressed="false">KV Cache</button></div><button id="save-map">下载总图 ↓</button></div><div class="note map-tip" aria-live="polite" id="map-tip"></div><small class="mobilehint">左右滑动查看各条路径和右侧控制服务。</small><div class="map-view" tabindex="0" aria-label="接口分层总图">'+`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" width="1200" height="830" role="img" aria-labelledby="map-title map-desc" lang="zh-CN"><title id="map-title">3FS 接口与数据路径总图</title><desc id="map-desc">POSIX 和 USRBIO 共享文件客户端。KV Cache 专用客户端绕过普通文件路径。三者最终通过块接口访问存储节点。</desc><g font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif">
 <rect x="0" y="0" width="1200" height="830" rx="0" fill="#fff" stroke="none"/>
@@ -475,7 +574,159 @@ out+='<div id="interfaces"><div class="row"><div class="pick" aria-label="高亮
 <text x="1170" y="810" text-anchor="end" font-size="15" font-weight="400" fill="#49617e">3FS  §3.2 / §3.3 / §6.2</text>
 </g>
 </svg>
-`+'</div><div class="row"><small>依据 '+ref(4,'论文架构')+'、'+link(old+'#asynchronous-zero-copy-api','文件接口')+' 和 '+link(kvSource+'lib/README.md','KV 客户端接口')+' 绘制</small><small><a href="#io-path">文件读写细节 ↓</a>　<a href="#api-compare">按键取数 ↓</a></small></div></div>';
+`+'</div><div class="row"><small>依据 '+ref(4,'论文架构')+'、'+link(old+'#asynchronous-zero-copy-api','文件接口')+' 和 '+link(kvSource+'lib/README.md','KV 客户端接口')+' 绘制</small><small><a href="#io-path">文件读写细节 ↘</a>　<a href="#api-compare">看一次完整的缓存读取 ↓</a></small></div></div>';
+out+='<div class="study"><small>上层接口接收应用请求，底层 Chunk API 按块服务。文件目录由元数据服务管理，实际数据直接在客户端与存储节点间传输。</small><a href="#figure-one">论文图 1 与版本沿革 ↘</a></div></div>';
+endTopic();
+topic('layouts','1.2','复制链与 EC 链','同一个块，保存完整副本还是切成分片？');
+out+='<p class="chapter-lead">同一文件的不同块可以选不同布局。<strong>一个块在同一时刻只有一种生效的数据布局。</strong> 下面用 512 KiB 满块算一遍。</p>'+
+ '<div class="board"><h4>对同一块 512 KiB 数据，算一次存储开销</h4><div class="row"><b>双副本　·　完整复制</b><b>1,024 KiB</b></div>'+blocks(8,'copy')+
+'<div class="row"><b>8 + 2 EC　·　8 份数据 ＋ 2 份校验</b><b>640 KiB　<em>节省 37.5%</em></b></div>'+blocks(2,'parity')+
+'<small>每格 64 KiB。深蓝是数据，浅蓝是副本，绿色是校验。未计入元数据和转码时的临时空间。</small></div>'+
+'<div class="summary-rows"><div><b>复制链 · CRAQ</b><span>每个目标各存一份完整数据。写入沿链传递，确认从链尾返回。</span><span>读一个可用副本即可。若遇到待提交的更新，默认稍后重试。</span></div>'+
+'<div class="emline"><b>EC 链 · 8+2</b><span>把 8 个数据片和 2 个校验片分开存放，原复制链保留布局记录。</span><span>先查布局再并行取片。健康时直接拼接数据，缺数据片时再解码。</span></div></div>';
+out+='<p class="minor">频繁局部修改时保留副本。启用 EC 后，存储端可为稳定满块后台编码，整块写入时客户端也可以直接编码。</p>';
+out+='<div class="study"><small>'+ref(7,'论文 §3.5')+'　'+link(old+'#data-replication','复制协议')+'</small><a href="#read-compare">副本与 EC 怎样查元数据 ↘</a><a href="#convert">看布局转换 ↘</a></div>';
+endTopic();
+topic('api-compare','1.3','从前缀匹配到生成回答','一次追问，谁查前缀，谁把 KV 送进显存？');
+out+='<p class="chapter-lead"><strong>入口先算命中长度，调度器再选计算节点。</strong> 即使上次由 A 生成，这次也能让 B 从共享池取回历史 KV。下面按 DeepInfer 的 V4.1-Flash 部署拆解一次请求。</p>';
+out+=`<div class="journey" id="api-paths">
+ <div class="j-head"><div><h4>一轮对话 · 1,280 个 token</h4><small>每块 128 个 token，假设上轮留有前 8 块</small></div>
+ <div class="pick" role="group" aria-label="选择本轮对话情景">
+ <button data-request="hit">延续对话</button><button data-request="edit">改写第 4 块</button><button data-request="swa">SWA 缺失</button><button data-request="miss">全新前缀</button>
+ </div></div>
+ <div id="j-blocks" class="j-blocks" aria-label="本次输入的十个块"></div>
+ <div class="j-key"><span>复用 Block KV</span><span>需要新算</span><span>另需重放 SWA</span></div>
+ <div class="j-result" aria-live="polite" id="j-result"></div>
+ <div class="j-track">
+ <div class="j-event"><b>1</b><div class="j-owner">请求入口<small>Entrypoint</small></div><div><strong>输入转成 token 后，按前缀哈希链匹配</strong><p>入口调用本机 kvcache-store（CHECK）查元数据，确认连续命中长度和窗口状态，暂不搬运 KV。</p></div><div class="j-value" id="j-hit"></div></div>
+ <div class="j-event"><b>2</b><div class="j-owner">计算节点 B<small>Prefill · 预填充</small></div><div><strong>按剩余工作量调度，本次由 B 接手</strong><p id="j-send"></p></div><div class="j-value" id="j-count"></div></div>
+ <div class="j-event storage" id="j-storage"><b>3</b><div class="j-owner">3FS 存储<small>存储节点</small></div><div><strong id="j-read"></strong><p id="j-return"></p></div><div class="j-value" id="j-size"></div></div>
+ <div class="j-event transfer" id="j-transfer"><b>4</b><div class="j-owner">计算节点 B<small>独立进程 → 引擎</small></div><div><strong id="j-copy"></strong><p id="j-layer"></p></div><div class="j-value" id="j-local"></div></div>
+ <div class="j-event generate"><b>5</b><div class="j-owner">推理引擎<small>Prefill → Decode</small></div><div><strong id="j-compute"></strong><p>Prefill 处理剩余输入，Decode 生成回答。新形成的可缓存块异步写回 3FS，留给下一轮。</p></div><div class="j-value" id="j-work"></div></div>
+ </div>
+ <small>SWA 是最近窗口状态，单独存在计算节点内存。示例按每个压缩块 112 KiB 计算。入口是推理系统的服务角色，官方未说明它是否独占物理机。<a href="#prefix-notes">匹配与重放规则 ↘</a></small>
+</div>`;
+out+=`<div class="handoff" id="gpu-path">
+ <div class="hand-title"><b>命中时 · 第 4 步</b><h3>为什么先写共享内存，而不直接用 GDS？</h3></div>
+ <p><b>共享内存让取数进程提前读，引擎按层接收。</b> 假设 GPU 在算第 5 层，第 6 层的目标显存还没空出来，取数进程仍可先把数据放进主机内存，等引擎需要时再搬入显存。</p>
+ <div class="hand-path deployed"><div><strong>DeepInfer 已部署</strong><small>主机暂存，按层搬运</small></div>
+ <span>3FS 存储</span><i>跨网一次</i><span>主机共享内存</span><i>本机 GDR</i><span>GPU 显存</span></div>
+ <div class="hand-path bypass"><div><strong>远端 GDS 对照</strong><small>假设存储栈支持直通</small></div>
+ <span>3FS 存储</span><i>跨网一次</i><span>计算节点网卡</span><i>PCIe</i><span>GPU 显存</span></div>
+ <div class="hand-caption"><div><b>共享内存多一次写入和读出</b>第二段用 GDR 让网卡在本机搬到显存，无需再次跨网。这里的共享内存连接取数进程和引擎，KV 客户端不经过 USRBIO。</div><div><b>GDS 直通省去主机中转</b>也支持异步读，但需要备好显存并适配存储接口。官方没有披露是否试过 GDS，也没有两条路径的对测结果。</div></div>
+ </div>`;
+out+='<div class="study"><small>'+link(qa,'DeepInfer 部署说明')+'　'+link('https://docs.nvidia.com/gpudirect-storage/overview-guide/index.html','GDS 直通')+'　'+ref(10,'论文 §6.2')+'　'+link(kvReadSrc+'KvCacheRead.cc#L306-L385','KV 读取分支')+'</small><a href="#gds-detail">查看 PCIe 流量与 GDR 细节 ↘</a></div>';
+endTopic();
+bridge('命中长度告诉我们哪些块可以复用。真正取数时，先要读到块的布局，再要拿到足够的数据。','reliability','模拟一次故障');
+// Failure handling
+part('reliability',2,'可靠性','同一块数据，副本掉线和 EC 缺片怎么读？',5);
+topic('replica-failure','2.1','副本失联与重新入链','复制链 A → B → C 中的 B 失联，谁接手？');
+out+='<div class="board"><h4>假设链 A → B → C 中的 B 失联</h4>'+lane('<b>心跳超时</b>管理服务判定 B 不可用<br>B 与主节点失联超时后停服','<b>链版本递增</b>可用链变成 A → C<br>B 被移至链尾等待恢复','<b>拒绝过期请求</b>服务端核对链版本<br>客户端刷新路由并重试')+
+'<h4>B 重新上线后的顺序</h4>'+lane('<b>先恢复写入</b>A → C → B<br>B 暂不提供读取','<b>再比对历史块</b>以 C 为准比对块版本<br>补齐缺失或过期数据','<b>同步完成</b>默认保持 A → C → B<br>B 也能服务读取','newpath')+
+'<small>恢复期间，C 把局部修改合成整块后发给 B。B 追平后恢复读取，默认留在链尾。多条链可按 BIBD 分散放置，让更多节点分担读流量。</small></div>';
+out+='<div class="study"><small>'+ref(8,'论文 §4')+'　'+link(old+'#data-recovery','恢复流程')+'</small><a href="#chain-return">何时调回 ABC ↘</a><a href="#balance">模拟读流量转移 ↘</a></div>';
+endTopic();
+topic('ec-failure','2.2','降级读与修复写回','EC 缺片，用户要等到整盘恢复吗？');
+out+='<article><p class="chapter-lead"><strong>取够有效分片，计算节点上的 3FS 客户端就能解码并返回。</strong> 回到 1.2 的 8+2 文件示例，少一个数据片时，可用 7 个数据片加 1 个校验片。试着再关掉两个分片。</p>'+
+'<div class="board" id="degraded"><div class="row"><h4>试读普通文件块 0　·　初始设置为 D3 不可用</h4><button class="reset" id="reset">全部恢复</button></div><small>点击切换分片状态。D 为数据片，P 为校验片，划线表示不可用。假设块元数据可读，读取完整 Chunk。</small><div class="parts" id="parts"></div>'+
+'<div id="status" aria-live="polite"></div><div class="readpath" aria-live="polite"><div id="foreground"></div><div id="repair"></div></div>'+
+'<small>示意采用任意 8 片可解码的 8+2 模型。图中展示一种可行的取片组合，实际按响应先后取片。未模拟故障检测、重试和写回耗时。</small></div>'+
+'<div class="study"><small id="decode-owner">解码先满足本次读取。写回还要消耗网络和 SSD 带宽。普通文件主动重建，KV 缓存按概率修复被读到的块。</small><a href="#lazy-repair">试算惰性修复概率 ↘</a></div></article>';
+endTopic();
+topic('limits','2.3','元数据与容错上限','分片足够，还需要一份可读的布局记录');
+out+='<p class="chapter-lead">回到前缀读取的第 3 步。若保存 KvMetaChunk 的节点都失联，客户端可能连分片位置都无法确认。下面用 V4 的 10+2 布局做模拟，观察元数据副本数的影响。</p>'+
+'<div class="board" id="meta-risk"><h3>同样失去两个节点，比较两份与三份块元数据</h3>'+
+'<p>假设一个 KV 块采用 10+2 EC，每台机器存一个分片。A、B 各保存一份相同的 KvMetaChunk，切换为三副本时再加上 C。这里只改变块元数据副本数，数据分片始终不变。</p>'+
+'<div class="row"><div class="pick" id="meta-count" role="group" aria-label="块元数据副本数"><button data-copies="2">两份元数据</button><button data-copies="3">三份元数据</button></div>'+
+'<div class="pick" id="risk-presets" role="group" aria-label="故障预设"><button data-down="AB">A、B 失效</button><button data-down="DE">D、E 失效</button><button data-down="DEF">D、E、F 失效</button><button data-down="">全部恢复</button></div></div>'+
+'<small>点击节点可单独切换故障。上排是数据片 D 或校验片 P，下排是块元数据副本。划线表示该节点不可用。</small>'+
+'<div class="risk-grid" id="risk-nodes"></div><div id="risk-result" aria-live="polite"></div>'+
+'<p><b>在这个模型中</b>，双副本可承受任意 1 台失效，三副本可承受任意 2 台失效。再增加元数据副本，10+2 条带仍只能保证容忍任意 2 片缺失。</p>'+
+'<small>教学假设，非 DeepSeek 生产副本配置。假定故障节点同时失去分片与本机元数据，任一幸存的有效元数据副本均可服务，客户端没有缓存状态或备用索引，路由与其余服务正常。实际可用性还受故障域、链重配置、版本一致性和控制面影响。暂时读不到不代表数据永久丢失。</small></div>'+
+'<div class="study"><small>'+link(kvReadSrc+'KvCacheRead.cc#L306-L385','KV 读路径')+'　'+ref(8,'论文 §4')+'</small><a href="#meta-layers">谁管理每一层元数据 ↘</a></div>';
+endTopic();
+bridge('副本方便改写和切换读源，EC 节省容量但引入分片读取。选型时，还要看应用用什么寻址、要在多长时间内读完或写完。','performance','用论文数据做选择');
+// Evidence and decisions
+part('performance',3,'性能与选型','哪些场景需要换接口，哪些只要换布局？',6);
+topic('scenes','3.1','场景与接口选择','用文件偏移还是缓存键？数据是否频繁改写？');
+const ioStrip=pattern=>'<div class="rw" aria-hidden="true">'+[...pattern].map(c=>'<i class="'+c+'"></i>').join('')+'</div>';
+const ioHeads=['应用场景','对象与大小','访问位置','批量与并发','接口选择','存储布局'];
+const ioRows=[
+['预处理<small>扫描与中间结果</small>','<b>大文件或数据分区</b>扫描输入，分批写出中间结果。<small><a href="#graysort">图 6 · 排序总量 110.5 TiB ↘</a></small>','<b>以顺序读写为主</b>'+ioStrip('rrrrrrrr....')+ioStrip('..wwwwwwww..'),'多台机器并行处理不同分区，每个任务连续读写一段数据。','<b>POSIX / FUSE</b>保留路径、目录和重命名，直接沿用 Smallpond、DuckDB。' ,'<b>双副本</b>论文的排序实验采用双副本，写流量包含第二份数据。'],
+['训练<small>加载样本</small>','<b>大文件中的小记录</b>可用 FFRecord 把许多样本打包。<small>样本大小随数据集变化。</small>','<b>打乱采样时随机读</b>'+ioStrip('r..r.r...r..')+'<small>同一文件内的不同偏移</small>','一个训练批次要取多条记录，可合并请求或并发读取。','<b>POSIX AIO / USRBIO</b>先测异步读。提交或拷贝开销较高时评估 USRBIO。' ,'<b>按改写频率选</b>建议经常更新的块保留副本，长期只读的满块可评估 EC。'],
+['训练<small>保存与恢复检查点</small>','<b>一份状态约 10 TiB</b>V4-Pro 的模型参数和优化器状态合计。<small><a href="#checkpoint">图 3 · 集群写入峰值 ↘</a></small>','<b>大段顺序写、顺序读</b>'+ioStrip('wwwwwwwwww..')+ioStrip('rrrrrrrrrr..'),'每 5–20 分钟集中保存一次。后训练和评测可同时加载多份检查点。','<b>先测文件接口</b>按保存窗口与恢复时限评估 USRBIO。论文未披露实际调用接口。' ,'<b>先看恢复时限</b>通用集群按双副本计容量。可对稳定的历史检查点评估 EC。'],
+['推理<small>读写 KV Cache</small>','<b>按键访问缓存块</b>每 128 个 token 一块。压缩块约 112–630 KiB。<small><a href="#cache-perf">图 7 · 缓存池读写 ↘</a></small>','<b>随机读为主，持续写入</b>'+ioStrip('.r...rr..r.r')+ioStrip('..w....w....'),'一次请求批量取回多个分散的块。新块陆续写入，空间满时淘汰冷块。','<b>KV Cache Client</b>按前缀键批量访问块服务，无需先定位文件偏移。<small>vnext 新增</small>' ,'<b>EC</b>论文中 V4 用 10+2，V4.1-Flash 用 4+2。']
+];
+out+='<p class="chapter-lead"><strong>按文件偏移读写就选文件接口，按前缀键取块可用 KV 客户端。布局另看改写频率和恢复要求。</strong> </p>'+
+'<div class="io-legend"><b>访问位置示意</b><span>读</span><span>写</span><span>本批未访问</span><small>格子表示逻辑位置，色块数量不代表流量或读写比例。</small></div>'+
+'<div id="io-needs"><table aria-label="预处理、训练与推理的读写需求"><thead><tr>'+ioHeads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+ioRows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map((cell,i)=>'<td data-label="'+ioHeads[i+1]+'"><div>'+cell+'</div></td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+'<small>表中大小分别指排序总量、单份检查点总量或单个压缩块，不代表单次 I/O 大小。接口和布局两列区分论文部署与选型建议，论文没有披露每份检查点或每个样本的实际编码。'+ref(2,'论文 §2')+'　'+ref(10,'§6.2')+'　'+ref(11,'§7')+'　'+link(firstRead,'3FS 样本随机读取')+'　'+link('https://github.com/HFAiLab/ffrecord','FFRecord')+'</small>';
+endTopic();
+topic('prod','3.2','预处理、训练与换盘实测','文件吞吐看并发，训练检查点看写入峰值');
+item('data','并发足够时，POSIX AIO 和 USRBIO 都能接近网卡上限',
+'<p>图 2 在同一客户端比较同步文件 I/O、异步文件 I/O（POSIX AIO）和 USRBIO。每小时测试多种配置，汇总一天的随机读写中位数。</p>'+
+split(fig(2,'单客户端随机读写 · 左列延迟，右列带宽'),'<h4>低并发读延迟</h4>'+pair('<b>4 KiB</b>约 350 μs','<b>2 MiB</b>约 1 ms')+'<small>写入还要复制或编码，因此延迟更高。</small>'+num('≈ 23 GiB/s','并发充分时，两种异步接口均接近 200 Gbps 网卡上限'))+
+note('图 2 中，同配置下 USRBIO 通常延迟更低、带宽更高。图 3 未披露训练使用的接口。'),ref(8,'图 2 · §5.2'));
+out+='<div class="summary-rows" id="chain-perf"><div><b>预处理 · 图 6</b><span>50 台计算节点，约 30 分钟排完 110.5 TiB，达到 <strong>3.66 TiB/min</strong>。</span><span>普通文件路径足以完成这次排序。<a href="#graysort">看排序原图 ↘</a></span></div>'+
+'<div><b>训练 · 图 3</b><span>集群日均写入 0.25 TiB/s，峰值 <strong>3.23 TiB/s</strong>，约为日均的 13 倍。</span><span>按保存窗口规划带宽。论文未说明检查点实际用哪种接口。<a href="#checkpoint">看峰值原图 ↘</a></span></div>'+
+'<div class="emline"><b>换盘 · 图 4、5</b><span>副本盘恢复约 <strong>108 分钟</strong>。盘上延迟约翻倍，四个客户端总体表现稳定。</span><span>这次换盘体现了分散读流量的价值，无法推算 EC 的重建速度。<a href="#disk-test">看换盘曲线 ↘</a></span></div></div>';
+endTopic();
+topic('kv','3.3','KV 客户端的动机与实测','同是批量随机读，推理为什么要按键取块？');
+out+='<p class="chapter-lead">训练样本的文件偏移可以预先编好索引。KV 不断新增、淘汰，USRBIO 仍要知道文件和偏移。<strong>专用客户端直接接收缓存键，省去缓存层维护文件区间的工作。</strong></p>'+
+'<div class="summary-rows"><div><b>一次要读多少？</b><span>V4-Flash 聊天上下文长度 P90 达 <strong>15.7 万 token</strong>。</span><span>长前缀跨越多个分散的块，客户端需要批量取数。</span></div>'+
+'<div class="emline"><b>要保留多久？</b><span>同类聊天缓存块的复用间隔 P99 约 <strong>22.4 小时</strong>。</span><span>计算节点可能已经换了。独立共享池让下一台机器也能读到历史块。</span></div></div>'+
+'<div class="study"><small>两组分位数来自不同观测窗口。'+ref(3,'论文表 1、2')+'</small><a href="#prefix-stats">更多分位数 ↘</a><a href="#moon">Mooncake 的文件映射 ↘</a></div>';
+item('data',pages[13].title,pages[13].body,ref(pages[13].page,pages[13].ref));
+out+='<div class="study"><small>一周平均命中率为 V4-Flash 95.0%、V4-Pro 97.6%。这是两个模型各自的线上结果，无法单独量出更换客户端的收益。</small><a href="#hit-study">图 8 与费用试算 ↘</a></div>';
+endTopic();
+out+='<div class="conclude"><h3>把三次选择分开</h3><p><b>用什么接口？</b> 文件先测 POSIX，批量提交和拷贝开销高时评估 USRBIO。动态前缀键适合专用 KV 客户端。</p><p><b>用什么布局？</b> 经常局部更新的块保留副本，稳定满块可以用 EC 换容量。</p><p><b>坏了还能读吗？</b> 同时检查块状态有没有可用副本、数据能否取齐，以及故障时的响应时间。</p></div></section>';
+// Appendix. Each drill-down is collapsed until the reader follows a link or expands it.
+out+='<div id="appendix" role="region" aria-labelledby="appendix-title"><div class="aid-title"><h2 id="appendix-title">附录 · 原图与深入讨论</h2><button class="fold" id="close-refs">收起全部附录</button></div><p>点击标题展开。正文中的 ↘ 也能直接打开对应图表，展开后可从本节返回讲解位置。</p>';
+const appendixGroup=(n,title,id)=>{out+='<h3 class="aid-section" data-back="'+id+'"><b>'+n+'</b>'+title+'<a href="#'+id+'">回到正文 ↑</a></h3>'};
+appendixGroup('01','原理与接口','base');
+aside('论文图 1 · 文件架构、四个块的放置与 2025 年版本对照','original-design');
+item('paper','图 1 上半部是两种文件接口，下半部是两条访问路径',
+'<p>两种接口都通向中间的 <b>3FS Userspace Client（用户态客户端）</b>。例如用 USRBIO 读文件，先通过左上打开文件，客户端向左下查询布局。再从右上提交批量读，客户端从右下取回数据。</p>'+
+'<div id="fig-guide" data-zone="posix">'+fig(1,'点击说明高亮对应区域，点击原图放大')+
+'<div class="fig-keys"><h4>上半图 · 应用怎么把请求交给客户端？</h4>'+
+guideKey('posix','左上　FUSE-Based POSIX API','普通文件接口。应用通过 FUSE 打开文件，也能直接用 read、write 读写内容。')+
+guideKey('usrbio','右上　Data-Decoupled API（USRBIO）','先通过左侧 FUSE 打开文件，再用共享内存批量提交数据请求。此时文件内容无需经过内核 FUSE 转发。')+
+'<h4>下半图 · 用户态客户端向谁发请求？</h4>'+
+guideKey('meta','左下　Metadata Path → Metadata Service','打开文件时，向元数据服务查询文件名、属性和布局。下方的 FoundationDB 保存这些记录。')+
+guideKey('data','右下　Data Path → Chunk Server','客户端根据布局和偏移定位块。图中链表第 2 行列出 A、B、D 三个节点。客户端通过 RDMA 与存储节点传输文件内容。')+
+'</div></div>'+
+note('<b>图 1 没有单独画出 KV Cache Client。</b> 右上角的 USRBIO 访问文件，vnext 新增的 KV 专用客户端按缓存键直接调用 Chunk API。右下角的 EC 是存储端的冗余方式。<a href="#interfaces">查看三种入口的总图 ↑</a>')+
+'<p><b>接着看右下角的 Chain Table（链表）。</b> 原图用 A、B、D 表示同一条链的成员。下面换成更简单的双副本示例，看看一份文件如何分到两条链上。</p>'+
+'<div class="board"><h4>四个块分到两条链，每条链保留两份副本</h4><small>简化示例 · 文件分成 4 个等长块，两条双副本链交替承载</small><div class="chipline"><span>块 0 · 链 ①</span><span>块 1 · 链 ②</span><span>块 2 · 链 ①</span><span>块 3 · 链 ②</span></div>'+
+pair('<b>复制链 ①　A → B</b><div class="twins"><span>节点 A<strong>块 0 · 块 2</strong></span><span>节点 B<strong>块 0 · 块 2</strong></span></div><small>本次从 A 读块 0，从 B 读块 2。</small>','<b>复制链 ②　C → D</b><div class="twins"><span>节点 C<strong>块 1 · 块 3</strong></span><span>节点 D<strong>块 1 · 块 3</strong></span></div><small>本次从 C 读块 1，从 D 读块 3。</small>')+
+'<small>两条链承载不同的块，同一条链里的两台机器保存相同的块。4 个逻辑块一共存了 8 份。<a href="#read-compare">比较两种布局的读法 ↓</a></small>'+
+'<div class="band">客户端按文件偏移放回缓冲区　·　0　1　2　3</div><small>分块让多台机器同时传输，副本让同一块有多个可选读源。示例假设没有并发覆盖写。</small></div>',link(old,'旧版设计文档')+'　'+ref(4,'论文图 1'),pages[2].notes);
+out+='<div id="delta">';
+out+='<p class="chapter-lead"><strong>2025 年首版已有文件接口和复制链。</strong> vnext 增加按键读写 KV 的专用客户端，以及按块编码的 EC。两项变化作用在不同层，文件也能使用 EC。</p>';
+out+=flow('2024　'+link('https://arxiv.org/abs/2408.14158','Fire-Flyer 平台论文'),'-2025.02　'+link(firstRead,'3FS 首次开源'),'+2026.12.18　'+link(pdf,'3FS 系统论文'));
+item('mix','2025 年已能保存 KV，vnext 让客户端按键直接访问块服务',
+'<p>早期的 Fire-Flyer 论文介绍了整套 AI 计算平台。2025 年首次开源提交包含设计说明与基准测试，未见独立的 3FS 论文。以下用开源首版对照 vnext，新增项以官方更新说明为准。</p>'+
+grid(['能力','2025.02 · 首次开源','vnext · 系统论文与代码'],[
+['文件访问','FUSE 和异步零拷贝接口已有 Iov、Ior。','两种文件接口继续共用用户态客户端。'],
+['副本与故障处理','CRAQ、BIBD 均衡布局、心跳、链版本、增量恢复','继续使用链版本隔离失效节点，恢复节点先写后读。'],
+['数据冗余','以完整副本保存数据块','<b>新增 ①　纠删码（EC）</b><br>按块选择复制或编码，支持两种状态切换'],
+['推理缓存','README 已把 KV Cache 列为用途。新版说明确认旧路径把 KV 存为普通文件。','<b>新增 ②　专用 KV Cache Client</b><br>按缓存键调用 Chunk API，绕过文件目录查找。'],
+['缓存回收','首版已提到垃圾回收。','论文详述 LRU、打孔和概率式修复。披露时间不足以确定首次上线时间。']
+],'matrix'),link(firstDesign,'首版设计说明')+'　'+link(firstRepo+'src/lib/api/hf3fs_usrbio.h','首版 USRBIO')+'　'+link(repo+'#readme','vnext 更新说明'));
+out+='</div>';
+endAside();
+aside('文件元数据 · FoundationDB、目录事务、打开与删除语义','file-ops');
+out+=extra('FoundationDB 管文件布局，RocksDB 管本地块位置',
+lane('<b>全局 · FoundationDB</b>父目录 ID ＋ 文件名<br>查到 inode 与文件布局','<b>客户端 · 本地计算</b>文件偏移 → 块号<br>按布局选择对应链','<b>存储节点 · RocksDB</b>块索引 → 本地文件和偏移<br>从 SSD 取出数据')+
+grid(['表 3 · 记录','查找键','返回的关键信息'],[['目录项','DENT ＋ 父目录 ID ＋ 名称','目标 inode ID 与类型'],['文件 inode','INOD ＋ inode ID','文件长度、块大小、链范围、打散种子'],['目录 inode','INOD ＋ inode ID','块大小、条带大小、链表、父目录 ID'],['符号链接','INOD ＋ inode ID','基本属性与目标路径']])+'<p>元数据服务借助 FoundationDB 的可串行化快照隔离（SSI）事务更新目录项和 inode。块大小默认 512 KiB，可配置为 64 KiB 至 64 MiB。文件创建后，块到链的映射保持不变，链上的可用成员可以变。客户端打开文件得到布局后，无需每读一个块就查询一次元数据服务。</p><p>节点在每块 SSD 上使用本地文件系统（如 XFS），按块大小预分配大文件。覆盖写以写时复制保留已提交版本，避免为块数据另写一份预写日志。</p>',ref(5,'§3.2 · 表 3')+'　'+ref(6,'§3.5'));
+out+=extra('用原子重命名避免发布半份结果',
+lane('Smallpond 写临时目录','所有结果都写完','目录原子重命名<br>下游看到完整结果')+
+'<p>搜索索引每天只改部分分区。不变的分区用硬链接复用，软链接指向最新快照，切换和回滚都不用复制整份索引。普通文件接口也让 DuckDB 能继续直接处理 CSV 和 Parquet。</p><p>这些需求解释了 3FS 为什么同时追求高带宽、一致性和跨平台兼容性。单个小请求的最低延迟和高频目录更新并非首要目标。</p>',ref(3,'§2–3 · 文件系统语义与设计目标'));
+out+=extra('只读打开的删除语义与文件大小的更新时机','<p>标准 POSIX 要求已打开的文件在删除后仍可经原描述符访问。3FS 对只读打开放宽了这一保证，写入打开仍跟踪会话。依赖边读边删的程序要单独验证。</p>'+
+lane('客户端合并大小和修改时间<br>默认每 5 秒上报','同一 inode 的更新<br>用汇合哈希选定同一元数据服务','合并、串行写入 FoundationDB<br>减少事务冲突')+
+'<p>批量更新意味着文件大小可能暂时滞后。需要精确值时，例如 fsync，元数据服务会向块服务器查询。</p>',ref(6,'§3.4')).replace('<details ','<details id="directory" ');
+endAside();
+aside('FUSE 与 USRBIO · Ior、Iov、内存回收和批量提交','file-paths');
 item('old','USRBIO 保留文件打开流程，数据通过共享内存交付',
 '<p>两条路径都由同一个 3FS 守护进程向存储节点取数。差别发生在本机，普通读经内核把数据交给应用，USRBIO 让两个进程直接访问同一块内存。</p>'+
 '<div class="band">相同的起点　·　应用通过 FUSE 打开文件，取得文件描述符 fd。现在要读文件开头的 512 KiB。</div>'+
@@ -495,10 +746,96 @@ note('<b>Ior 传指令和完成通知，Iov 存真正的文件内容。</b> 读�
 out+=extra('应用崩溃后，守护进程根据 FUSE 通知回收内存',
 lane('创建 Iov 或 Ior<br>打开虚拟目录作为租约','进程退出，内核关闭描述符<br>FUSE_RELEASEDIR 通知守护进程','回收队列和缓冲区<br>在途操作完成后释放引用')+
 '<p>数据读写绕过内核 FUSE 路径，进程退出通知仍由 FUSE 提供。守护进程无需另建一套应用心跳检测。保留用户态客户端也便于支持 x86、ARM 和多种内核版本。</p>',ref(5,'§3.3.2 · Iov 与 Ior 回收'));
+endAside();
+aside('批量回传 · 多个存储节点如何避免挤满接收端');
+const slots=(n,style)=>'<div aria-hidden="true" class="slots">'+('<i class="'+style+'"></i>').repeat(n)+'<i></i>'.repeat(32-n)+'</div>';
+item('paper','多台服务器同时回传时，接收端用 32 个名额限制并发',
+'<p>一次批量读取可能同时命中多台服务器。为避免它们同时把接收端挤满，论文中的客户端先分配接收名额，存储节点获得授权后再发数据。</p>'+
+lane('<b>① 存储端先申请</b>多个块服务器准备回传数据','<b>② 客户端授权</b>最多允许 32 个接收请求在途','<b>③ 获准后传输</b>存储端用 RDMA WRITE<br>把数据写入客户端内存')+
+'<div class="board"><h4>同一台服务器的 8 个读请求，合并后只占 1 个名额</h4>'+
+split('<div>独立发送　·　同时在途占 8 格'+slots(8,'busy')+'</div>','<div>合并成一次 RPC　·　占 1 格'+slots(1,'batch')+'</div>','two')+
+'<small>每格代表一个在途接收名额。流水线逐条发送时，每条各占一个名额，更容易耗尽配额。示意假设 8 个请求可合并。多一次授权会增加等待，但能抑制多对一拥塞（Incast），为其他服务器留出接收名额。</small></div>'+
+extra('RDMA 的读写方向取决于发起方','<p>读写方向取决于谁发起操作。应用读文件时，块服务器主动写入客户端内存。应用写文件时，块服务器从客户端拉取数据，使用 RDMA READ，由每台块服务器限制同时拉取的请求数。32 是论文部署中的接收端配置，不是每秒请求数。</p>'),ref(12,'§7 · 拥塞控制'));
+endAside();
+aside('数据布局 · 链长、CRAQ 逐步提交、普通文件与 KV 的读取区别','chain-reads');
+out+=extra('一条链有几个目标？一条链能存多少个块？',
+ pair('<b>链长由冗余配置决定</b>三副本安排三个目标。8+2 EC 需要十个分片位置。一个节点可以参加多条链，容错还要看目标分布在哪些故障域。','<b>块数取决于映射和容量</b>一条链可以承载多个文件的许多块。文件按偏移分块，再由条带布局把块分配给选中的链。链长不会限制文件的块数。'),
+ link(old+'#data-placement','3FS 数据放置')+'　'+ref(5,'§3.2')+'　'+ref(7,'§3.5'));
+out+='<div id="craq">';
+item('old','副本保留已提交版本，遇到待定写入时让读请求重试',
+'<p>CRAQ 让读请求分散到可用副本，写请求从链头发起。假设同一块在 A、B、C 各存一份。一次覆盖写沿链向后传播，提交确认从链尾逐级返回。下表从上往下读。</p>'+
+grid(['写入时刻','A · 链头','B · 中间','C · 链尾','默认强一致读'],[
+['初始','v1','v1','v1','任一副本读 v1'],
+['A → B','v1 ＋ 待定 v2','v1 ＋ 待定 v2','v1','A、B 要求重试，C 可读 v1'],
+['C 提交','v1 ＋ 待定 v2','v1 ＋ 待定 v2','<strong>v2</strong>','C 可读 v2，A、B 要求重试'],
+['C → B → A 确认完毕','<strong>v2</strong>','<strong>v2</strong>','<strong>v2</strong>','任一副本读 v2']
+])+note('每个块最多保留一个待定版本。写时复制保留原版本，默认读遇到待定版本会稍后重试。这里描述的是单块，不保证跨块写入原子性。'),link(old+'#data-replication','main · CRAQ')+'　'+ref(7,'§3.5'),pages[3].notes);
+out+='</div>';
+out+='<div class="board" id="read-compare"><h3>读副本时，元数据和数据会一起回来吗？</h3>'+
+'<p><b>KV 副本可以同批读，默认分开读。</b> KV 的两种布局都有 KvMetaChunk。普通文件的 EC 块用 MetaChunk 记录布局，副本块直接存 DataChunk。</p>'+
+'<div class="pick" role="group" aria-label="选择读路径"><button data-readmode="kv">KV · 默认读取</button><button data-readmode="probe">KV · 同批试读</button><button data-readmode="file">普通文件</button></div>'+
+'<div aria-live="polite"><div id="read-mode"></div><div class="readpath read-steps" id="read-flow"></div><p id="read-note"></p></div>'+
+'<small>以非空对象、整块读取和 8+2 EC 为例。读齐 8 个数据片就能拼回数据，缺少数据片时才需要校验片解码。图中按逻辑步骤分批，实际网络往返次数还受调度和重试影响。</small>'+
+extra('源码细节 · 何时能一起读？查不到元数据会怎样？',
+'<p><b>KV 默认先查状态。</b> 开源客户端的 <code>read_cr_buffer_size</code> 默认是 0，可按表覆盖。设置为正值、有可用数据缓冲区且无需更新所有副本的访问时间时，取数请求可以同时试读副本。只检查元数据时不会试读。生产集群的具体配置未知。</p>'+
+'<p><b>两种布局共用一个记录格式。</b> KvMetaChunk 里的 storageType 区分 CR 和 EC，长度和版本用于校验。EC 还要用编码组信息定位分片。每次读取只按当前生效的布局取数。</p>'+
+'<p><b>查不到记录的含义不同。</b> 普通文件未查到 MetaChunk 时，可以使用同批读到的 DataChunk。KV 查询明确返回 KvMetaChunk 不存在时，客户端判定该键未命中。节点超时或读失败另走错误处理。</p>'+
+'<p>这里的块记录由复制链上的存储节点提供，普通文件的目录和 inode 由 Meta Service 管理。<a href="#meta-layers">查看各层元数据 ↓</a></p>',
+link(kvReadSrc+'KvCacheBlobMeta.h#L199-L222','KV 字段')+'　'+link(kvReadSrc+'KvCacheClient.h#L1176-L1182','默认值')+'　'+link(kvReadSrc+'KvCacheClient.cc#L554-L557','按表配置')+'　'+link(kvReadSrc+'KvCacheRead.cc#L306-L385','读取分支')+'　'+link(kvReadSrc+'KvCacheRead.cc#L550-L598','同批提交')+'　'+link(kvReadSrc+'KvCacheRead.cc#L458-L478','副本补读')+'<br>'+link(fileReadSrc+'StorageClientBlobImpl.h#L1167-L1175','文件默认请求')+'　'+link(fileReadSrc+'CRRead.cc#L35-L51','文件同批查询')+'　'+link(fileReadSrc+'BatchRead.cc#L54-L96','文件读分支'))+'</div>';
+endAside();
+aside('数据写入 · 局部改写、满块写入与后台编码','chain-writes');
+item('new','同一文件可混用复制和 EC，每块只生效一种布局',
+note('文件未写满或频繁局部修改时，完整副本容易更新。稳定的数据块可改用 EC 节省容量，原复制链改存指向 EC 分片的 MetaChunk。<a href="#convert">看双副本与 8+2 EC 如何互转 ↓</a>')+
+'<div class="board" id="ec-decision"><h4>写入方式决定块布局　·　切换场景看三个 Chunk 的变化</h4><small>示例假设已启用 8+2 EC，每块容量 512 KiB。点击场景，观察深色边框内的块。各场景都从初始布局出发。</small>'+
+'<div class="pick" id="ec-choices" role="group" aria-label="选择文件写入场景"><button data-case="0">初始布局</button><button data-case="1">局部改写块 0</button><button data-case="2">块 1 稳定后转码</button><button data-case="3">追加 64 KiB</button><button data-case="4">整块覆盖块 1</button></div>'+
+'<div class="chunkmap" id="chunk-layout"></div><output class="note" id="chunk-reason" aria-live="polite"></output>'+
+'<small>条长表示已写入的逻辑数据量，不含副本和校验。图中只画已提交状态。切换时通过原子更新块元数据让新布局生效。</small></div>'+
+grid(['写入情况','生效的数据布局','为什么'],[
+['未写满、频繁局部更新','保留复制。若原来是 EC，先转回复制再局部修改。','避免跨节点同步修改数据片和校验片。'],
+['原来是副本，已写满且一段时间没有覆盖','存储端在后台尝试转为 EC。论文以 30 分钟为例。','节省长期容量，转换时机不保证。'],
+['一次写入覆盖完整块','启用 EC 时，客户端可直接编码并写入 EC 链。','已有完整新内容，不必先写两份再等后台转码。']
+])+
+'<p>3FS 维护一张复制链表和一张或多张 EC 链表，分别对应不同编码配置。</p><p><b>编码由谁做？</b> 整块直写 EC 时，客户端有完整内容，可以直接分片、计算校验并并行写入。对已经保存为副本的满块，存储端可在后台完成编码，再提交新布局。</p>'+
+extra('640 KiB 的计算范围与转换时的临时空间','<p>普通文件块转成 EC 后，复制链上保留 MetaChunk。640 KiB 只计算当前生效的 8 个数据片和 2 个校验片。不能把复制链的元数据当作两份额外的数据副本。转换过程的临时空间和元数据开销另计。</p>'),ref(7,'§3.5 · 复制、EC 链表与状态切换'));
+endAside();
+aside('逐步演示 · 双副本和 8+2 EC 怎样互转');
+const mappingSrc='https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/fbs/mgmtd/CrEcMappingInfo.h#L8-L20';
+const ecCode=fileReadSrc;
+item('new','双副本与 8+2 EC 互转时，块号保持不变',
+'<div id="convert"><p><strong>普通文件块 C0 从双副本转成 8+2 EC 后，原来的 A、B 复制链保持不变。</strong> 集群预先配置复制链表与 EC 链表的映射。选用 8+2 编码，就从 EC 布局中定位 10 个分片目标。其他块仍可留在 A、B 上。</p></div>'+
+'<div class="cv-box"><div class="row"><h4>文件块 C0　·　512 KiB</h4><div class="pick" role="group" aria-label="选择转换方向"><button data-convert="0">双副本 → 8+2 EC</button><button data-convert="1">8+2 EC → 双副本</button></div></div>'+
+'<div id="cv-steps" class="cv-steps" role="group" aria-label="选择转换步骤"></div>'+
+'<div class="cv-field"><div>原复制链<small>A、B 两个目标</small></div><div class="cv-reps" id="cv-reps"></div></div>'+
+'<div class="cv-arrow" id="cv-arrow"></div>'+
+'<div class="cv-field"><div>8+2 EC 布局<small>每片 64 KiB</small></div><div class="cv-ec" id="cv-ec"></div></div>'+
+'<div class="cv-read" aria-live="polite"><strong id="cv-live"></strong><span id="cv-reader"></span></div>'+
+'<div class="row"><b id="cv-title"></b><div class="cv-actions"><button id="cv-prev">上一步</button><button id="cv-next">下一步 →</button></div></div><p id="cv-detail" class="cv-detail"></p>'+
+'<small>示例用 A、B 和 C 至 L 两组字母区分角色。要落成 8+2 需有 10 个独立的分片位置，单靠 A、B 两台无法获得跨 10 台的保护。两组主机是否重叠取决于部署。D 表示数据片，P 表示校验片。图中仅展示 C0 的状态，空格不代表整盘为空。</small></div>'+
+pair('<b>双副本 → EC　·　写齐再切换</b>从一份有效副本读取 512 KiB，切成 8 片、计算 2 片校验，写好后在复制链上提交新的块状态。有效载荷从 1,024 降至 640 KiB，节省 37.5%。','<b>EC → 双副本　·　局部覆盖</b>假设改写中间 4 KiB。读回要保留的内容，合并新数据，提交两份更新后的整块，再清理旧片。若一次覆盖完整块且允许直接写 EC，可以跳过这次回转。')+
+extra('转换时遇到并发写、分片故障或清理失败，会发生什么？',
+grid(['事件','处理逻辑'],[['正向转码途中，有人改写原块','提交时核对旧数据版本。若版本不符，本轮不能覆盖新写入，未提交的分片按回收记录处理。'],['回转时某个数据片读不到','其余有效片足够时可以恢复所需内容。若无法取得必要的旧数据，不能用不完整的内容覆盖原块。'],['回转已提交，旧片尚未删完','复制链上的新数据已生效。GcChunk 记录待清理的旧片，物理删除与切换读路径分开处理。']])+
+'<p>提交前后描述的是逻辑可见状态。切换中读请求可能重试。若双副本和 10 个新分片短时并存，数据与校验合计约 1,664 KiB，未含元数据、临时缓冲与文件系统开销。</p>',
+link(ecCode+'Encode.cc#L435-L530','转码提交')+'　'+link(ecCode+'BatchWrite.cc#L348-L430','读旧数据与合并')+'　'+link(ecCode+'write.cc#L222-L290','提交副本及回收'))+
+note('这里演示普通文件主动切换布局。故障时即使只剩部分 EC 分片，客户端也可以尝试<a href="#coding">降级读</a>，无需先转回双副本。'),ref(7,'论文 §3.5')+'　'+link(mappingSrc,'两张链表的映射')+'　'+link(ecCode+'Encode.cc#L402-L423','分片定位'));
+endAside();
+aside('前缀匹配 · 哈希链、SWA 重放与实际命中长度','prefix-notes');
+out+='<div class="board"><h3>为什么改了第 4 块，第 5 块也不能沿用？</h3>'+
+'<div class="kv-route"><b>上一轮</b><span>B1…B3</span><i>→</i><span>B4</span><i>→</i><span>B5</span><i>→</i><span>前缀 H5</span></div>'+
+'<div class="kv-route direct"><b>本轮</b><span>B1…B3</span><i>→</i><span>新版 B4</span><i>→</i><span>同样的 B5</span><i>→</i><span>不同的 H5</span></div>'+
+'<p>可把哈希链理解成 <code>Hᵢ = Hash(Hᵢ₋₁, Bᵢ)</code>。前一个哈希已经包含上文，哪怕 B5 的文字一样，进入这一块的上下文也变了。公式仅解释依赖关系。匹配还要满足部署配置、模型权重和用户组等兼容条件。</p>'+
+'<h4>V4.1-Flash 如何处理最近窗口</h4>'+
+grid(['步骤','谁负责','正文中 1,280 token 的例子'],[
+['检查压缩块','入口的 CHECK 角色按前缀哈希匹配。','按官方 YOCO 截断规则，命中上限为 1,280 − 134 = 1,146，再按 128 对齐到 1,024。'],
+['查窗口状态','SWA 快照在计算节点主机内存。目录按键分散在入口机器，必要时可跨机拉取。','若命中末端附近存在可用窗口，例中直接复用 1,024 个 token。'],
+['SWA 缺失','编码器重放命中末尾的 128 个 token，只重建近似窗口，保留已取回的压缩块。','有效命中长度回退到 896。仍复用 8 个压缩块，共处理 128 + 256 = 384 个输入 token。']])+
+'<p>134 包含 128 个窗口位置和 6 个推测回退位置。正文数字描述编码器处理范围，未计解码器的独立窗口重放。模型以外的缓存管理和负载均衡代码未完全公开，无法确认每次 CHECK 要发多少次远程查询。</p>'+
+'<small>'+link(qa+'#kv-cache-hits-and-recomputation','DeepInfer 命中规则')+'　'+link(qa,'部署角色与版本兼容')+'　'+ref(10,'3FS 论文 §6.2')+'</small></div>';
+endAside();
+aside('取数元数据 · 入口、集群路由、KvMetaChunk 和本地 RocksDB','kv-index');
 item('new','KV Cache Client 用缓存键定位复制链，跳过文件目录',
-'<div id="api-paths"><p>以读取前缀 K 为例。推理入口先匹配前缀哈希，确认能复用多少个 token，再把请求交给计算节点 B。接下来，B 从共享存储池取回对应的 KV 块。</p></div>'+
+'<div id="kv-meta-intro"><p>以读取前缀 K 为例。推理入口先匹配前缀哈希，确认能复用多少个 token，再把请求交给计算节点 B。接下来，B 从共享存储池取回对应的 KV 块。</p></div>'+
 lane('<b>① B 上的 KV 客户端</b>根据缓存键和路由选链<br>通过 Chunk API 批量请求','<b>② 复制链上的 KvMetaChunk</b>记录对象长度、版本和存储类型<br>副本和 EC 都有这条记录','<b>③ 存储节点返回数据</b>副本直接提供完整数据<br>EC 由多个节点并行提供分片','newpath')+
-'<p>默认先查块状态，开启试读后可<a href="#read-compare">同批请求副本数据</a>。B 的取数进程把 KV 收到主机共享内存，<a href="#gpu-path">从主机到显存的搬运</a>由推理引擎安排。</p>'+
+'<p>默认先查块状态，开启试读后可<a href="#read-compare">同批请求副本数据</a>。B 的取数进程把 KV 收到主机共享内存，<a href="#gds-detail">从主机到显存的搬运</a>由推理引擎安排。</p>'+
 extra('展开对照 · 前缀、路由、块状态和磁盘位置分别由谁管理？',
 '<div id="meta-layers">'+
 grid(['元数据层次','谁维护 · 存在哪里','普通文件读','KV Cache 专用读'],[
@@ -508,9 +845,10 @@ grid(['元数据层次','谁维护 · 存在哪里','普通文件读','KV Cache 
 ['块的存储布局','复制链上的存储服务','副本存 DataChunk，转成 EC 后存 MetaChunk','始终读 KvMetaChunk，按类型取完整数据或分片'],
 ['磁盘位置','各存储节点 · 本地 RocksDB','把文件块标识映射到本地文件和偏移','定位缓存数据或分片']
 ],'meta-matrix')+
-'<div class="row"><a href="#read-compare">对照普通文件和 KV 的读流程 ↓</a><a href="#meta-risk">元数据副本丢失的影响 ↓</a></div></div>',
+'<div class="row"><a href="#read-compare">对照普通文件和 KV 的读流程 ↑</a><a href="#meta-risk">元数据副本丢失的影响 ↑</a></div></div>',
 link(kvReadSrc+'KvCacheBlobMeta.h#L199-L220','KvMetaChunk 定义')+'　'+link(kvReadSrc+'KvCacheRead.cc#L306-L385','KV 读取源码')+'　'+link(qa,'部署问答')),
 link(kvSource+'lib/README.md','专用客户端')+'　'+ref(10,'§6.2'),pages[12].notes);
+endAside();
 aside('推理数据路径 · 共享内存、GDR 与 GDS 直通');
 const gpuRoute=direct=>`<div class="gpu-route ${direct?'gds':''}">
 <h4>${direct?'远端 GDS 直通 · 对照方案':'DeepInfer · 实际部署'}</h4>
@@ -542,16 +880,6 @@ pair('<b>为什么第二段用 GDR？</b>DeepInfer 报告 CUDA 拷贝引擎处�
 '<small>'+link(kvSource+'lib/KvCacheLib.h','3FS · BlobKey 与 IoBufHandle')+'　'+link('https://docs.nvidia.com/gpudirect-storage/api-reference-guide/cufile-api-functional-specification.html','NVIDIA · cuFile 异步读取')+'</small>',
 
 link(qa,'DeepInfer 部署说明')+'　'+link('https://docs.nvidia.com/gpudirect-storage/overview-guide/index.html','NVIDIA GDS')+'　'+link('https://docs.nvidia.com/cuda/gpudirect-rdma/','NVIDIA GDR'));
-endAside();
-aside('批量回传 · 多个存储节点如何避免挤满接收端');
-const slots=(n,style)=>'<div aria-hidden="true" class="slots">'+('<i class="'+style+'"></i>').repeat(n)+'<i></i>'.repeat(32-n)+'</div>';
-item('paper','多台服务器同时回传时，接收端用 32 个名额限制并发',
-'<p>一次批量读取可能同时命中多台服务器。为避免它们同时把接收端挤满，论文中的客户端先分配接收名额，存储节点获得授权后再发数据。</p>'+
-lane('<b>① 存储端先申请</b>多个块服务器准备回传数据','<b>② 客户端授权</b>最多允许 32 个接收请求在途','<b>③ 获准后传输</b>存储端用 RDMA WRITE<br>把数据写入客户端内存')+
-'<div class="board"><h4>同一台服务器的 8 个读请求，合并后只占 1 个名额</h4>'+
-split('<div>独立发送　·　同时在途占 8 格'+slots(8,'busy')+'</div>','<div>合并成一次 RPC　·　占 1 格'+slots(1,'batch')+'</div>','two')+
-'<small>每格代表一个在途接收名额。流水线逐条发送时，每条各占一个名额，更容易耗尽配额。示意假设 8 个请求可合并。多一次授权会增加等待，但能抑制多对一拥塞（Incast），为其他服务器留出接收名额。</small></div>'+
-extra('RDMA 的读写方向取决于发起方','<p>读写方向取决于谁发起操作。应用读文件时，块服务器主动写入客户端内存。应用写文件时，块服务器从客户端拉取数据，使用 RDMA READ，由每台块服务器限制同时拉取的请求数。32 是论文部署中的接收端配置，不是每秒请求数。</p>'),ref(12,'§7 · 拥塞控制'));
 endAside();
 aside('缓存淘汰 · LRU 与打孔如何释放冷块');
 item('paper','空间满了，LRU 选出冷块，打孔归还磁盘空间',
@@ -595,77 +923,8 @@ pair('<b>已经使用 Mooncake Store</b>希望继续使用它的对象 API 和�
 link(moonAllocate,'Master 分配')+'　'+link(moonFree,'回收与访问记录')+'　'+link(nativeRead,'原生 KV 读取')+'　'+link(moonAdapter,'实验性限制'));
 out+='</div>';
 endAside();
-endTopic();
-topic('layouts','1.3','复制链与 EC 链','复制链存完整副本，EC 链分散保存数据片和校验片');
-out+='<p class="chapter-lead"><strong>接口决定如何找到块，布局决定怎样保存块。</strong> 一个块改用 EC 后，复制链仍保存定位分片所需的记录。读取时先找复制链，再按当前布局取完整副本或 EC 分片。</p>'+
- '<div class="board"><h4>对同一块 512 KiB 数据，算一次存储开销</h4><div class="row"><b>双副本　·　完整复制</b><b>1,024 KiB</b></div>'+blocks(8,'copy')+
-'<div class="row"><b>8 + 2 EC　·　8 份数据 ＋ 2 份校验</b><b>640 KiB　<em>节省 37.5%</em></b></div>'+blocks(2,'parity')+
-'<small>每格 64 KiB。深蓝是数据，浅蓝是副本，绿色是校验。未计入元数据和转码时的临时空间。</small></div>'+
- '<small>双副本的两个目标各存 512 KiB。8+2 EC 的十个目标各存 64 KiB。图中的 37.5% 是容量算例。'+ref(7,'论文 §3.5')+'</small>';
-out+=extra('一条链有几个目标？一条链能存多少个块？',
- pair('<b>链长由冗余配置决定</b>三副本安排三个目标。8+2 EC 需要十个分片位置。一个节点可以参加多条链，容错还要看目标分布在哪些故障域。','<b>块数取决于映射和容量</b>一条链可以承载多个文件的许多块。文件按偏移分块，再由条带布局把块分配给选中的链。链长不会限制文件的块数。'),
- link(old+'#data-placement','3FS 数据放置')+'　'+ref(5,'§3.2')+'　'+ref(7,'§3.5'));
-out+='<div id="craq">';
-item('old','副本保留已提交版本，遇到待定写入时让读请求重试',
-'<p>CRAQ 让读请求分散到可用副本，写请求从链头发起。假设同一块在 A、B、C 各存一份。一次覆盖写沿链向后传播，提交确认从链尾逐级返回。下表从上往下读。</p>'+
-grid(['写入时刻','A · 链头','B · 中间','C · 链尾','默认强一致读'],[
-['初始','v1','v1','v1','任一副本读 v1'],
-['A → B','v1 ＋ 待定 v2','v1 ＋ 待定 v2','v1','A、B 要求重试，C 可读 v1'],
-['C 提交','v1 ＋ 待定 v2','v1 ＋ 待定 v2','<strong>v2</strong>','C 可读 v2，A、B 要求重试'],
-['C → B → A 确认完毕','<strong>v2</strong>','<strong>v2</strong>','<strong>v2</strong>','任一副本读 v2']
-])+note('每个块最多保留一个待定版本。写时复制保留原版本，默认读遇到待定版本会稍后重试。这里描述的是单块，不保证跨块写入原子性。'),link(old+'#data-replication','main · CRAQ')+'　'+ref(7,'§3.5'),pages[3].notes);
-out+='</div>';
-item('new','同一文件可混用复制和 EC，每块只生效一种布局',
-note('文件未写满或频繁局部修改时，完整副本容易更新。稳定的数据块可改用 EC 节省容量，原复制链改存指向 EC 分片的 MetaChunk。<a href="#convert">看双副本与 8+2 EC 如何互转 ↓</a>')+
-'<div class="board" id="ec-decision"><h4>写入方式决定块布局　·　切换场景看三个 Chunk 的变化</h4><small>示例假设已启用 8+2 EC，每块容量 512 KiB。点击场景，观察深色边框内的块。各场景都从初始布局出发。</small>'+
-'<div class="pick" id="ec-choices" role="group" aria-label="选择文件写入场景"><button data-case="0">初始布局</button><button data-case="1">局部改写块 0</button><button data-case="2">块 1 稳定后转码</button><button data-case="3">追加 64 KiB</button><button data-case="4">整块覆盖块 1</button></div>'+
-'<div class="chunkmap" id="chunk-layout"></div><output class="note" id="chunk-reason" aria-live="polite"></output>'+
-'<small>条长表示已写入的逻辑数据量，不含副本和校验。图中只画已提交状态。切换时通过原子更新块元数据让新布局生效。</small></div>'+
-grid(['写入情况','生效的数据布局','为什么'],[
-['未写满、频繁局部更新','保留复制。若原来是 EC，先转回复制再局部修改。','避免跨节点同步修改数据片和校验片。'],
-['原来是副本，已写满且一段时间没有覆盖','存储端在后台尝试转为 EC。论文以 30 分钟为例。','节省长期容量，转换时机不保证。'],
-['一次写入覆盖完整块','启用 EC 时，客户端可直接编码并写入 EC 链。','已有完整新内容，不必先写两份再等后台转码。']
-])+
-'<p>3FS 维护一张复制链表和一张或多张 EC 链表，分别对应不同编码配置。</p><p><b>编码由谁做？</b> 整块直写 EC 时，客户端有完整内容，可以直接分片、计算校验并并行写入。对已经保存为副本的满块，存储端可在后台完成编码，再提交新布局。</p>'+
-'<div class="board" id="read-compare"><h3>读副本时，元数据和数据会一起回来吗？</h3>'+
-'<p><b>KV 副本可以同批读，默认分开读。</b> KV 的两种布局都有 KvMetaChunk。普通文件的 EC 块用 MetaChunk 记录布局，副本块直接存 DataChunk。</p>'+
-'<div class="pick" role="group" aria-label="选择读路径"><button data-readmode="kv">KV · 默认读取</button><button data-readmode="probe">KV · 同批试读</button><button data-readmode="file">普通文件</button></div>'+
-'<div aria-live="polite"><div id="read-mode"></div><div class="readpath read-steps" id="read-flow"></div><p id="read-note"></p></div>'+
-'<small>以非空对象、整块读取和 8+2 EC 为例。读齐 8 个数据片就能拼回数据，缺少数据片时才需要校验片解码。图中按逻辑步骤分批，实际网络往返次数还受调度和重试影响。</small>'+
-extra('源码细节 · 何时能一起读？查不到元数据会怎样？',
-'<p><b>KV 默认先查状态。</b> 开源客户端的 <code>read_cr_buffer_size</code> 默认是 0，可按表覆盖。设置为正值、有可用数据缓冲区且无需更新所有副本的访问时间时，取数请求可以同时试读副本。只检查元数据时不会试读。生产集群的具体配置未知。</p>'+
-'<p><b>两种布局共用一个记录格式。</b> KvMetaChunk 里的 storageType 区分 CR 和 EC，长度和版本用于校验。EC 还要用编码组信息定位分片。每次读取只按当前生效的布局取数。</p>'+
-'<p><b>查不到记录的含义不同。</b> 普通文件未查到 MetaChunk 时，可以使用同批读到的 DataChunk。KV 查询明确返回 KvMetaChunk 不存在时，客户端判定该键未命中。节点超时或读失败另走错误处理。</p>'+
-'<p>这里的块记录由复制链上的存储节点提供，普通文件的目录和 inode 由 Meta Service 管理。<a href="#meta-layers">回看各层元数据 ↑</a></p>',
-link(kvReadSrc+'KvCacheBlobMeta.h#L199-L222','KV 字段')+'　'+link(kvReadSrc+'KvCacheClient.h#L1176-L1182','默认值')+'　'+link(kvReadSrc+'KvCacheClient.cc#L554-L557','按表配置')+'　'+link(kvReadSrc+'KvCacheRead.cc#L306-L385','读取分支')+'　'+link(kvReadSrc+'KvCacheRead.cc#L550-L598','同批提交')+'　'+link(kvReadSrc+'KvCacheRead.cc#L458-L478','副本补读')+'<br>'+link(fileReadSrc+'StorageClientBlobImpl.h#L1167-L1175','文件默认请求')+'　'+link(fileReadSrc+'CRRead.cc#L35-L51','文件同批查询')+'　'+link(fileReadSrc+'BatchRead.cc#L54-L96','文件读分支'))+'</div>'+
-extra('640 KiB 的计算范围与转换时的临时空间','<p>普通文件块转成 EC 后，复制链上保留 MetaChunk。640 KiB 只计算当前生效的 8 个数据片和 2 个校验片。不能把复制链的元数据当作两份额外的数据副本。转换过程的临时空间和元数据开销另计。</p>'),ref(7,'§3.5 · 复制、EC 链表与状态切换'));
-aside('逐步演示 · 双副本和 8+2 EC 怎样互转');
-const mappingSrc='https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/fbs/mgmtd/CrEcMappingInfo.h#L8-L20';
-const ecCode=fileReadSrc;
-item('new','双副本与 8+2 EC 互转时，块号保持不变',
-'<div id="convert"><p><strong>普通文件块 C0 从双副本转成 8+2 EC 后，原来的 A、B 复制链保持不变。</strong> 集群预先配置复制链表与 EC 链表的映射。选用 8+2 编码，就从 EC 布局中定位 10 个分片目标。其他块仍可留在 A、B 上。</p></div>'+
-'<div class="cv-box"><div class="row"><h4>文件块 C0　·　512 KiB</h4><div class="pick" role="group" aria-label="选择转换方向"><button data-convert="0">双副本 → 8+2 EC</button><button data-convert="1">8+2 EC → 双副本</button></div></div>'+
-'<div id="cv-steps" class="cv-steps" role="group" aria-label="选择转换步骤"></div>'+
-'<div class="cv-field"><div>原复制链<small>A、B 两个目标</small></div><div class="cv-reps" id="cv-reps"></div></div>'+
-'<div class="cv-arrow" id="cv-arrow"></div>'+
-'<div class="cv-field"><div>8+2 EC 布局<small>每片 64 KiB</small></div><div class="cv-ec" id="cv-ec"></div></div>'+
-'<div class="cv-read" aria-live="polite"><strong id="cv-live"></strong><span id="cv-reader"></span></div>'+
-'<div class="row"><b id="cv-title"></b><div class="cv-actions"><button id="cv-prev">上一步</button><button id="cv-next">下一步 →</button></div></div><p id="cv-detail" class="cv-detail"></p>'+
-'<small>示例用 A、B 和 C 至 L 两组字母区分角色。要落成 8+2 需有 10 个独立的分片位置，单靠 A、B 两台无法获得跨 10 台的保护。两组主机是否重叠取决于部署。D 表示数据片，P 表示校验片。图中仅展示 C0 的状态，空格不代表整盘为空。</small></div>'+
-pair('<b>双副本 → EC　·　写齐再切换</b>从一份有效副本读取 512 KiB，切成 8 片、计算 2 片校验，写好后在复制链上提交新的块状态。有效载荷从 1,024 降至 640 KiB，节省 37.5%。','<b>EC → 双副本　·　局部覆盖</b>假设改写中间 4 KiB。读回要保留的内容，合并新数据，提交两份更新后的整块，再清理旧片。若一次覆盖完整块且允许直接写 EC，可以跳过这次回转。')+
-extra('转换时遇到并发写、分片故障或清理失败，会发生什么？',
-grid(['事件','处理逻辑'],[['正向转码途中，有人改写原块','提交时核对旧数据版本。若版本不符，本轮不能覆盖新写入，未提交的分片按回收记录处理。'],['回转时某个数据片读不到','其余有效片足够时可以恢复所需内容。若无法取得必要的旧数据，不能用不完整的内容覆盖原块。'],['回转已提交，旧片尚未删完','复制链上的新数据已生效。GcChunk 记录待清理的旧片，物理删除与切换读路径分开处理。']])+
-'<p>提交前后描述的是逻辑可见状态。切换中读请求可能重试。若双副本和 10 个新分片短时并存，数据与校验合计约 1,664 KiB，未含元数据、临时缓冲与文件系统开销。</p>',
-link(ecCode+'Encode.cc#L435-L530','转码提交')+'　'+link(ecCode+'BatchWrite.cc#L348-L430','读旧数据与合并')+'　'+link(ecCode+'write.cc#L222-L290','提交副本及回收'))+
-note('这里演示普通文件主动切换布局。故障时即使只剩部分 EC 分片，客户端也可以尝试<a href="#coding">降级读</a>，无需先转回双副本。'),ref(7,'论文 §3.5')+'　'+link(mappingSrc,'两张链表的映射')+'　'+link(ecCode+'Encode.cc#L402-L423','分片定位'));
-endAside();
-endTopic();
-bridge('读取要先找到最新布局，再取到足够的数据。如果复制链上有一台机器在写入中途失联，读写会怎样继续？','reliability','看故障恢复');
-
-// 02  Failover, reconstruction and recovery
-part('reliability',2,'可靠性','一台存储节点失联，请求还能完成吗？',5);
-out+='<div class="chapter-lead"><strong>复制块可以换一个健康副本读，EC 块可以用剩余分片重建。</strong> 读请求完成后，普通文件仍要主动恢复冗余，可重算的缓存则把更多修复带宽留给热点块。</div>';
-topic('replica-failure','2.1','副本掉线与恢复','复制链失去 B 后，谁接手读写？');
+appendixGroup('02','故障与修复','reliability');
+aside('副本恢复 · 心跳、链版本与首选顺序 ABC','rejoin');
 item('old','节点掉线后，先隔离旧路由，再恢复副本',
 '<p>如果更新传到一半，B 失联了，客户端可能还记着旧的复制链。管理服务调整成员并递增链版本，存储节点据此拒绝过期请求。</p>'+
 '<div class="board"><h4>假设链 A → B → C 中的 B 失联</h4>'+lane('<b>心跳超时</b>管理服务判定 B 不可用<br>B 与主节点失联超时后停服','<b>链版本递增</b>可用链变成 A → C<br>B 被移至链尾等待恢复','<b>拒绝过期请求</b>服务端核对链版本<br>客户端刷新路由并重试')+
@@ -676,21 +935,20 @@ const mgmtdCode='https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179
  '<div id="chain-return"><p><b>开源默认配置下顺序保持 A → C → B。</b> B 追平后由 SYNCING 变为 SERVING，此时 A、C、B 都能承担读取。</p>'+
  '<p>如果事先把 A → B → C 设为首选顺序，并开启 <code>try_adjust_target_order_as_preferred</code>，管理服务可在全链恢复后自动调整。这个例子里 C 会先移到链尾，再重新同步。论文没有披露线上是否启用。</p></div>',
  link(mgmtdCode+'MgmtdConfig.h#L44','默认配置')+'　'+link(mgmtdCode+'MgmtdData.cc#L167-L171','触发条件')+'　'+link(mgmtdCode+'updateChain.cc#L106-L141','顺序调整'));
+endAside();
+aside('BIBD · 选择一个失效节点，观察读流量分散','bibd-demo');
 item('old','BIBD 分散副本，让多个健康节点共同接手读请求',
 '<p>链版本解决请求发给谁的问题，副本布局决定接手的机器会不会过载。下图选择 A 时，受影响的三条链恰好覆盖其余六个节点。</p>'+
 '<div class="board"><div class="row"><h4>选择一个失效节点</h4><div class="pick" id="fail"></div></div><div class="nodes" id="chains"></div><div id="redirect" aria-live="polite"></div><small>据论文表 4 重绘。红色划线表示失效节点，蓝色表示同链的可用副本，灰色表示未受影响的链。每列从上往下是链头、中间节点、链尾。</small></div>'+
 note('BIBD 让每个节点参与 3 条链，每对节点共同出现 1 次。这样有更多机器能接手，实际分流仍取决于访问热点。'),link(old+'#balanced-traffic-during-recovery','main · BIBD')+'　'+ref(6,'表 4'));
 out+=extra('七节点示例的适用条件与规模限制','<p>例图要求每对节点共同出现一次。若仍采用三副本，一条链覆盖 3 对节点，n 个节点便需要 n × (n − 1) ÷ 6 条链。例如 7 个节点需要 7 条链，8 个节点则算不出整数条链。这个约束只针对上述特定参数。</p><p>因此不能从七节点示例推断 240 台机器使用同一张全局组合表。论文没有交代任意规模下如何选择分组和参数，也没有给出跨机架故障保证。</p>',ref(6,'论文表 4')+'　'+link(wechat,'延伸问题来源'));
-endTopic();
-topic('ec-failure','2.2','EC 降级读与修复','EC 缺片时，先完成读取，再决定是否写回');
+endAside();
+aside('EC 故障 · 谁解码，何时写回，概率式惰性修复','recovery-cost');
 item('new','分片足够时，降级读无需等整盘恢复',
 note('沿用 8+2 的示例。一个数据片丢失时，拿到 7 个数据片和 1 个校验片就可以解码返回。把缺片写回磁盘、恢复完整冗余，是另一项工作。')+
-'<div class="board" id="degraded"><div class="row"><h4>试读块 0　·　初始设置为 D3 不可用</h4><button class="reset" id="reset">全部恢复</button></div><small>点击切换分片状态。D 为数据片，P 为校验片，划线表示不可用。假设块元数据可读，读取完整 Chunk。</small><div class="parts" id="parts"></div>'+
-'<div id="status" aria-live="polite"></div><div class="readpath" aria-live="polite"><div id="foreground"></div><div id="repair"></div></div>'+
-'<small>示意采用任意 8 片可解码的 8+2 模型。图中展示一种可行的取片组合，实际按响应先后取片。未模拟故障检测、重试和写回耗时。</small></div>'+
-'<div id="decode-owner">'+lane('存储节点提供健康分片','计算节点上的 3FS 客户端<br>解码缺失的数据片','应用取得所需数据<br>无需等待整盘重建')+'<small>普通文件由存储客户端解码，推理缓存由 KV 专用客户端解码。后台恢复普通 EC 块时，恢复节点自行取片、解码并落盘。'+link('https://github.com/deepseek-ai/3FS/blob/vnext/src/client/storage/blob/ECRead.cc#L207','文件读源码')+'　'+link(kvSource+'KvCacheRead.cc#L979-L1051','KV 读与写回源码')+'</small></div>'+
+'<div id="decode-walk">'+lane('存储节点提供健康分片','计算节点上的 3FS 客户端<br>解码缺失的数据片','应用取得所需数据<br>无需等待整盘重建')+'<small>普通文件由存储客户端解码，推理缓存由 KV 专用客户端解码。后台恢复普通 EC 块时，恢复节点自行取片、解码并落盘。'+link('https://github.com/deepseek-ai/3FS/blob/vnext/src/client/storage/blob/ECRead.cc#L207','文件读源码')+'　'+link(kvSource+'KvCacheRead.cc#L979-L1051','KV 读与写回源码')+'</small></div>'+
 '<p><strong>降级读仍可能变慢。</strong>论文描述的常规读会并行请求 8 个数据片和 1 个校验片，先收到 8 个有效响应即可处理。若首批只拿到 7 片，还得取得另一片有效分片。额外网络等待和解码都可能增加延迟。</p>'+
-'<small>前台等的是足够多的有效分片。<a href="#chain-perf">后面的换盘实验</a>测量副本恢复，不能用于估算单次 EC 解码延迟。</small>',ref(7,'§3.5 · 取片')+'　'+ref(8,'§4 · 降级读与重建'));
+'<small>前台等的是足够多的有效分片。<a href="#chain-perf">正文的换盘实验</a>测量副本恢复，不能用于估算单次 EC 解码延迟。</small>',ref(7,'§3.5 · 取片')+'　'+ref(8,'§4 · 降级读与重建'));
 item('new','普通文件主动修复，KV Cache 优先修复常用块',
 '<p>检查点是训练恢复时要依赖的状态。缓存丢失后可以重新计算，如果即将被淘汰的冷块也全部写回，就会挤占在线请求的带宽。</p>'+
 grid(['保护对象','发生故障时','恢复方式'],[
@@ -699,7 +957,7 @@ grid(['保护对象','发生故障时','恢复方式'],[
 ['EC 编码的 KV Cache','尽量从剩余分片读取，缺失的缓存可重算','采用概率式惰性修复。服务端不主动重建，客户端在降级读时按概率触发写回。']
 ])+
 '<div class="board" id="lazy-repair"><h3>概率式惰性修复　·　解码满足本次读取，写回还要占用网络和 SSD</h3>'+
-'<p>沿用上面的 8+2 示例。块大小 512 KiB，D3 缺失。客户端读到 7 个数据片和 1 个校验片，解码补出 64 KiB 的 D3。</p>'+
+'<p>沿用正文的 8+2 示例。块大小 512 KiB，D3 缺失。客户端读到 7 个数据片和 1 个校验片，解码补出 64 KiB 的 D3。</p>'+
 '<div class="band">本次请求已经拿到完整数据，可以交给应用。下面的概率只决定是否触发修复写回。</div>'+
 pair('<b>触发写回</b>复用解码结果，把 D3 发往恢复节点。仍要传输 64 KiB 并写入 SSD，写回成功后恢复这份冗余。','<b>暂不写回</b>省下本次修复流量和 SSD 写入。冗余仍然不足，下次读可能还要解码，冷块也可能先被淘汰。')+
 '<div class="row"><label for="repair-rate">每次降级读触发写回的概率</label><output id="repair-value" for="repair-rate"></output></div>'+
@@ -709,47 +967,17 @@ pair('<b>触发写回</b>复用解码结果，把 D3 发往恢复节点。仍要
 '<p>没有访问就不触发修复。热块反复被读，获得更多修复机会。冷块可能一直处于降级状态，直到被淘汰。</p>'+
 extra('EC 解码、修复写回和 GPU 重算 KV 的成本对比',grid(['操作','需要做什么','主要代价'],[['EC 解码','用足够的健康片补出缺失数据','取片等待、内存带宽与解码计算'],['修复写回','把重建片送回恢复节点保存','额外网络流量、SSD 写入和排队'],['重算 KV','无法复用前缀时，模型重新处理所需输入','GPU 计算、显存带宽与调度等待']])+'<p>论文没有单独测量 EC 解码和重算 KV 的耗时比。<a href="#cache-perf">图 7</a> 统计每次请求读齐 KV 的总时间，不能单独推算解码时间。</p>')+
 '<small>'+ref(11,'论文 §6.2 · KV Cache 修复策略')+'</small></div>',ref(8,'§4 · 故障恢复')+'　'+ref(11,'§6.2 · KV 修复'));
-endTopic();
-topic('limits','2.3','元数据与容错上限','有足够分片，为什么还可能读不到？');
+endAside();
+aside('元数据容错 · 文件目录、可用副本与故障域','metadata-ha');
 out+=extra('元数据服务可替换，持久状态由 FoundationDB 保护',
 pair('<b>无状态元数据服务</b>持久数据存入 FoundationDB，替换服务进程无需从头重建文件目录。','<b>有冗余的数据库</b>论文的典型部署在 3 台服务器上运行 FoundationDB，使用双副本，可容忍单节点失效。')+
 '<p>这里保护的是文件目录、属性和集群状态。数据块由另外的存储节点保护，不能用元数据副本数推断文件能承受多少块盘同时损坏。</p>',ref(4,'§3.2.2')+'　'+ref(8,'§4、§5.1'));
-item('lab','分片够解码，客户端也可能读不到数据',
-'<div class="board" id="meta-risk"><h3>同样失去两个节点，比较两份与三份块元数据</h3>'+
-'<p>假设一个 KV 块采用 10+2 EC，每台机器存一个分片。A、B 各保存一份相同的 KvMetaChunk，切换为三副本时再加上 C。这里只改变块元数据副本数，数据分片始终不变。</p>'+
-'<div class="row"><div class="pick" id="meta-count" role="group" aria-label="块元数据副本数"><button data-copies="2">两份元数据</button><button data-copies="3">三份元数据</button></div>'+
-'<div class="pick" id="risk-presets" role="group" aria-label="故障预设"><button data-down="AB">A、B 失效</button><button data-down="DE">D、E 失效</button><button data-down="DEF">D、E、F 失效</button><button data-down="">全部恢复</button></div></div>'+
-'<small>点击节点可单独切换故障。上排是数据片 D 或校验片 P，下排是块元数据副本。划线表示该节点不可用。</small>'+
-'<div class="risk-grid" id="risk-nodes"></div><div id="risk-result" aria-live="polite"></div>'+
-'<p><b>在这个模型中</b>，双副本可承受任意 1 台失效，三副本可承受任意 2 台失效。再增加元数据副本，10+2 条带仍只能保证容忍任意 2 片缺失。</p>'+
-'<small>教学假设，非 DeepSeek 生产副本配置。假定故障节点同时失去分片与本机元数据，任一幸存的有效元数据副本均可服务，客户端没有缓存状态或备用索引，路由与其余服务正常。实际可用性还受故障域、链重配置、版本一致性和控制面影响。暂时读不到不代表数据永久丢失。</small></div>'+
-'<div class="conclude"><h3>评价容错能力，沿着读路径逐层检查</h3><p>先确认客户端能找到可用节点、读到最新块状态，再检查健康副本或分片是否足够。单看 EC 的校验片数，无法判断整个对象能否被读回。</p><p>训练检查点优先补齐缺失数据。推理缓存可重算，允许把更多修复带宽留给热点块。两者都依赖可用的元数据。</p></div>',ref(7,'§3.5 · 块状态')+'　'+link(kvSource+'KvCacheRead.cc#L298-L385','KV 读取依赖'));
-endTopic();
-bridge('文件和缓存都能用复制或 EC。接下来把读写模式、恢复时限和容量成本放在一起，判断一项业务适合哪种组合。','performance','看实测与选型');
-
-// 03  Workload decisions and all performance results
-part('performance',3,'性能与选型','预处理、训练和推理各用什么接口、什么链？',7);
- topic('scenes','3.1','场景、接口与布局','四种读写需求，分别怎么选？');
-const ioStrip=pattern=>'<div class="rw" aria-hidden="true">'+[...pattern].map(c=>'<i class="'+c+'"></i>').join('')+'</div>';
-const ioHeads=['应用场景','对象与大小','访问位置','批量与并发','接口选择','存储布局'];
-const ioRows=[
-['预处理<small>扫描与中间结果</small>','<b>大文件或数据分区</b>扫描输入，分批写出中间结果。<small><a href="#graysort">图 6 · 排序总量 110.5 TiB ↘</a></small>','<b>以顺序读写为主</b>'+ioStrip('rrrrrrrr....')+ioStrip('..wwwwwwww..'),'多台机器并行处理不同分区，每个任务连续读写一段数据。','<b>POSIX / FUSE</b>保留路径、目录和重命名，直接沿用 Smallpond、DuckDB。' ,'<b>双副本</b>论文的排序实验采用双副本，写流量包含第二份数据。'],
-['训练<small>加载样本</small>','<b>大文件中的小记录</b>可用 FFRecord 把许多样本打包。<small>样本大小随数据集变化。</small>','<b>打乱采样时随机读</b>'+ioStrip('r..r.r...r..')+'<small>同一文件内的不同偏移</small>','一个训练批次要取多条记录，可合并请求或并发读取。','<b>POSIX AIO / USRBIO</b>先测异步读。提交或拷贝开销较高时评估 USRBIO。' ,'<b>按改写频率选</b>建议经常更新的块保留副本，长期只读的满块可评估 EC。'],
-['训练<small>保存与恢复检查点</small>','<b>一份状态约 10 TiB</b>V4-Pro 的模型参数和优化器状态合计。<small><a href="#checkpoint">图 3 · 集群写入峰值 ↘</a></small>','<b>大段顺序写、顺序读</b>'+ioStrip('wwwwwwwwww..')+ioStrip('rrrrrrrrrr..'),'每 5–20 分钟集中保存一次。后训练和评测可同时加载多份检查点。','<b>先测文件接口</b>按保存窗口与恢复时限评估 USRBIO。论文未披露实际调用接口。' ,'<b>先看恢复时限</b>通用集群按双副本计容量。可对稳定的历史检查点评估 EC。'],
-['推理<small>读写 KV Cache</small>','<b>按键访问缓存块</b>每 128 个 token 一块。压缩块约 112–630 KiB。<small><a href="#cache-perf">图 7 · 缓存池读写 ↘</a></small>','<b>随机读为主，持续写入</b>'+ioStrip('.r...rr..r.r')+ioStrip('..w....w....'),'一次请求批量取回多个分散的块。新块陆续写入，空间满时淘汰冷块。','<b>KV Cache Client</b>按前缀键批量访问块服务，无需先定位文件偏移。<small>vnext 新增</small>' ,'<b>EC</b>论文中 V4 用 10+2，V4.1-Flash 用 4+2。']
-];
-out+='<p class="chapter-lead"><strong>按文件偏移读写就选文件接口，按前缀键取块可用 KV 客户端。布局另看改写频率和恢复要求。</strong> </p>'+
-'<div class="io-legend"><b>访问位置示意</b><span>读</span><span>写</span><span>本批未访问</span><small>格子表示逻辑位置，色块数量不代表流量或读写比例。</small></div>'+
-'<div id="io-needs"><table aria-label="预处理、训练与推理的读写需求"><thead><tr>'+ioHeads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+ioRows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map((cell,i)=>'<td data-label="'+ioHeads[i+1]+'"><div>'+cell+'</div></td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
-'<small>表中大小分别指排序总量、单份检查点总量或单个压缩块，不代表单次 I/O 大小。接口和布局两列区分论文部署与选型建议，论文没有披露每份检查点或每个样本的实际编码。'+ref(2,'论文 §2')+'　'+ref(10,'§6.2')+'　'+ref(11,'§7')+'　'+link(firstRead,'3FS 样本随机读取')+'　'+link('https://github.com/HFAiLab/ffrecord','FFRecord')+'</small>';
-endTopic();
-topic('prod','3.2','文件实测与检查点','文件接口能否满足预处理和训练？');
-out+='<div class="chapter-lead"><strong>先测普通异步文件接口。</strong> 若已满足时限，现有程序可以继续使用。若内核转发和内存拷贝限制了吞吐，再用相同负载评估 USRBIO。</div>';
-item('data','并发足够时，POSIX AIO 和 USRBIO 都能接近网卡上限',
-'<p>图 2 在同一客户端比较同步文件 I/O、异步文件 I/O（POSIX AIO）和 USRBIO。每小时测试多种配置，汇总一天的随机读写中位数。</p>'+
-split(fig(2,'单客户端随机读写 · 左列延迟，右列带宽'),'<h4>低并发读延迟</h4>'+pair('<b>4 KiB</b>约 350 μs','<b>2 MiB</b>约 1 ms')+'<small>写入还要复制或编码，因此延迟更高。</small>'+num('≈ 23 GiB/s','并发充分时，两种异步接口均接近 200 Gbps 网卡上限'))+
-note('图 2 中，同配置下 USRBIO 通常延迟更低、带宽更高。图 3 未披露训练使用的接口。'),ref(8,'图 2 · §5.2'),pages[6].notes);
-out+='<div class="scene-summary three"><div><b>预处理 · 3.66 TiB/min</b><span>图 6 中，50 台计算节点用普通文件路径约 30 分钟排完 110.5 TiB。这个工作负载可以沿用现有接口。<a href="#graysort">看图 6 ↓</a></span></div><div><b>训练 · 峰值约为日均 13 倍</b><span>图 3 的集群写带宽从日均 0.25 到峰值 3.23 TiB/s。用保存窗口核算峰值，论文未披露具体写接口。<a href="#checkpoint">看图 3 ↓</a></span></div><div><b>小文件 · 创建比打开慢</b><span>只读打开每秒 97 万次，创建每秒 6.9 万次。若瓶颈在目录更新，可优先尝试合并样本。<a href="#small-files">看元数据实测 ↓</a></span></div></div>';
+out+='<div class="conclude"><h3>评价容错能力，沿着读路径逐层检查</h3><p>先确认客户端能找到可用节点、读到最新块状态，再检查健康副本或分片是否足够。单看 EC 的校验片数，无法判断整个对象能否被读回。</p><p>训练检查点优先补齐缺失数据。推理缓存可重算，允许把更多修复带宽留给热点块。两者都依赖可用的元数据。</p></div>';
+endAside();
+appendixGroup('03','实验数据与选型','performance');
+aside('图 2 和图 7 · 单机带宽、集群吞吐与请求延迟怎么读','reading-results');
+out+=pair('<b>图 2 · 单机</b>'+pages[6].notes,'<b>图 7 · 集群</b>'+pages[13].notes)+'<div class="study"><a href="#single-client">看图 2 ↑</a><a href="#cache-perf">看图 7 ↑</a></div>';
+endAside();
 out+='<details class="extra moreio"><summary>应用实测 · 图 6 排序与图 3 检查点写入</summary><div>';
 use(7);
 use(5,'data','<p>从预处理转到训练，约束也变了。V4-Pro 单份检查点约 10 TiB，通常每 5–20 分钟保存一次。后训练与评测还会同时读取多个检查点。下面是 240 个存储节点的单日合计流量。</p>'+pages[5].body+grid(['集群带宽','全天平均','全天最高','观察重点'],[['读取','0.96 TiB/s','4.67 TiB/s','并行加载不同检查点'],['写入','0.25 TiB/s','3.23 TiB/s','每隔约 20 分钟出现短时高峰']])+
@@ -769,22 +997,24 @@ note('删除大文件时，瓶颈会转移到块回收。论文实测每秒回�
 out+=extra('论文讨论 · 按用户目录拆分元数据仍是后续设想','<p>每个实例为用户提供共享和私有目录。跨用户子树操作很少，因此作者提出未来可按用户目录分区。论文测试的系统仍使用全局 FoundationDB，没有给出分区后的性能结果。</p>',ref(11,'§7 · 使用模式'));
 out+='</div>';
 endAside();
-endTopic();
-topic('chain-perf','3.3','冗余成本与换盘实测','选复制还是 EC？先看空间，再看故障时的表现');
+aside('容量对照 · 副本、不同 EC 编码与单片大小','capacity-table');
 out+='<p class="chapter-lead">频繁局部改写时，副本可以避免反复更新校验片。稳定的满块可以尝试 EC，以编码和故障时的解码换取更少的存储占用。<strong>论文披露了不同部署的配置，未公布 EC 的总体使用比例，也没有在相同负载下比较 EC 和纯副本的性能。</strong></p>';
 out+='<div class="board" id="space-cost"><h4>保存 1 TiB 数据需要多少空间？</h4><small>10+2 每存 10 份数据，另存 2 份校验，空间利用率为 83.3%。相对原始数据，三副本额外占 200%，10+2 额外占 20%。<br>下图 1× 代表 1 TiB，条长表示数据加冗余的理论空间，未计元数据与临时占用。配置来自不同部署。</small><div>'+bar('SSD 双副本',66.67,'2.00×')+bar('HDD 三副本',100,'3.00×')+bar('HDD 8+3',45.83,'1.38×',true)+bar('V4 KV 10+2',40,'1.20×',true)+bar('V4.1 KV 4+2',50,'1.50×',true)+'</div><small>V4.1-Flash 的压缩块缩小到 112 KiB。若继续分成 10 个数据片，单片会更小。4+2 增加了冗余比例，换来较大的单片 I/O。</small></div>'+
-extra('待核实　·　等分得 28 KiB，与论文所述大于 32 KiB 有差异',
+extra('分片大小待核实　·　等分得 28 KiB，与论文所述大于 32 KiB 有差异',
 pair('<b>按逻辑大小等分</b>112 KiB ÷ 4 个数据片 = 28 KiB / 片。两片校验是额外生成的，不参与除法。','<b>论文 §6.2 的描述</b>论文同时给出 112 KiB、4+2，以及数据片和校验片都大于 32 KiB。')+
 '<p>这几个数字按直接等分无法同时成立。论文未给出足以解释差异的物理布局细节，因此不能把补齐、额外头部等猜测当成实现事实。评估实际带宽和空间占用时，应核对落盘分片大小。</p>',ref(10,'论文 §6.2')+'　'+link(wechat,'疑点来源'))+
 '<small>'+ref(8,'§4')+'　'+ref(11,'§6.2、§7')+'</small>';
-out+='<p>空间可以按布局计算，故障时的响应时间需要实测。下面的实验针对<strong>复制链换盘</strong>。对照<a href="#balance">前面的 BIBD 布局</a>，看恢复盘的延迟上升会不会拖慢整个任务。</p>';
+endAside();
+aside('图 4、5 · 换盘时的单盘延迟与四个客户端表现','disk-test');
+out+='<p>空间可以按布局计算，故障时的响应时间需要实测。下面的实验针对<strong>复制链换盘</strong>。对照<a href="#balance">BIBD 布局</a>，看恢复盘的延迟上升会不会拖慢整个任务。</p>';
 use(9);
 out+=extra('换盘实验的范围与故障频次','<p>被换下的 SSD 存有约 25 TiB 副本数据。论文还报告，部署中约每两周至一个月遇到一次 SSD 故障，机械盘集群每周约有 5 块盘故障。这些是具体部署的观测频次，缺少相同的盘数量和观察窗口，不能据此计算两种介质的单盘故障率之比。</p>',ref(7,'§4')+'　'+ref(9,'§5.4')+'　'+ref(11,'§7'));
-endTopic();
-topic('kv','3.4','KV 专用客户端的动机与实测','推理为什么需要专用 KV 客户端？');
-out+='<p class="chapter-lead"><strong>一次推理要读许多分散的块，缓存还在不断写入和淘汰。</strong> 专用客户端省去缓存键到文件区间的转换。独立共享池让不同计算节点能复用同一份历史数据。</p>';
+endAside();
+aside('表 1、2 · 上下文长度与缓存块复用间隔','prefix-stats');
 use(11,'data','<p>论文报告每天服务超过 100 万亿个 token。存储要承担多少流量，还取决于前缀长度和复用间隔。以 V4-Flash 聊天为例，上下文长度的 P90 为 15.7 万 token，缓存块复用间隔的 P99 约为 22.4 小时。两项统计来自不同窗口，分别说明一次要读的量和两次访问之间的间隔。</p>'+pages[11].body);
 out+=extra('表 1、2 · 上下文长度和缓存复用间隔的完整分位数',grid(['上下文长度 · 3 天','P50','P90','P95','P99','最大'],[['Flash API','14.3K','165K','259K','483K','1M'],['Pro API','54.3K','261K','371K','507K','1M'],['Flash 聊天','9.5K','157K','307K','632K','972K']])+grid(['复用间隔 · 4 天（秒）','P50','P90','P95','P99','P99.9'],[['Flash API',8,161,163,'1,553','50,130'],['Pro API',13,108,243,'2,323','59,938'],['Flash 聊天',66,'1,545','8,855','80,712','198,536'],['Pro 聊天',37,391,'1,723','45,966','166,718']])+'<p>三个场景的上下文长度中位数都超过 9 千 token。即使是复用较快的 API，P99.9 间隔也超过 13 小时。表 1 未列 Pro 聊天，两个观察窗口不能拼成同一次请求。</p>',ref(2,'表 1')+'　'+ref(3,'表 2'));
+endAside();
+aside('KV 客户端 · 旧版文件访问和新版按键访问','kv-vs-file');
 out+='<div id="kv-why"><h3>样本和 KV 都是批量随机读，为什么用不同接口？</h3><p>打包样本时，数据集索引可以预先记录每条样本的文件偏移。推理缓存不断写入、淘汰，应用手里只有前缀键。<strong>如果沿用文件接口，缓存层还要持续维护键与文件位置的对应关系。</strong></p></div>'+
 
 '<div class="board" id="kv-reason"><h4>同样一批 KV 块，两条路径怎样定位数据</h4>'+
@@ -795,7 +1025,8 @@ extra('文件方案的两种取舍 · 独立文件或合并存放',pair('<b>假�
 
 
 '<small>'+link(repo+'#readme','官方新旧路径说明')+'　'+ref(10,'§6.2 · 低开销索引与回收')+'</small></div>';
-out+='<p>如果同一前缀隔天再被访问，原计算节点可能已经下线。共享 SSD 池让另一台节点也能按键读回尚未淘汰的块。下面的曲线反映整套系统的表现，无法单独量出更换客户端的收益。</p>';
+out+='<p>如果同一前缀隔天再被访问，原计算节点可能已经下线。共享 SSD 池让另一台节点也能按键读回尚未淘汰的块。<a href="#cache-perf">图 7</a>反映整套系统表现，无法单独量出更换客户端的收益。</p>';
+endAside();
 aside('调度对照 · 计算节点本地缓存与独立共享池');
 item('ext','隔了几个小时，下一次请求还要回到原来的机器吗？',
 '<div id="pool-compare"><p>论文观测中，V4-Flash 缓存块的复用间隔 P99 约为 22.4 小时。要让这些块留得住，得有足够的容量。等请求再次到来，还要看接手的机器能不能读到它们。</p>'+
@@ -818,11 +1049,11 @@ stats(['1/4','每 token 全局 KV · 相对 V4-Flash'],['1/437','每 token 全�
 
 '<small>'+ref(10,'论文 §6.2')+'　'+link(model,'模型说明')+'</small></div>';
 endAside();
-use(13);
+aside('图 8 · 缓存命中率、保留时间与输入费用试算','hit-study');
 item('data','缓存保留数天，两款模型的周均命中率分别为 95.0% 和 97.6%', '<p>读得快之外，还要在用户返回时留得住。图 8 比较两款模型各自的线上表现。下方滑块单独演示计费变化，不能据此推算 GPU 成本降幅。</p>'+split(fig(8,'命中率与保留时间下界'),'<h4>实际观测 · 一周平均命中率</h4><div>'+bar('V4-Flash',95,'95.0%')+bar('V4-Pro',97.6,'97.6%',true)+'</div><p>保留时间下界为 API 2.7 天、聊天 7.7 天。空间满时按 LRU 淘汰，这些天数不代表固定有效期。</p>','two')+
 grid(['命中率观察窗口','V4-Flash','V4-Pro'],[['§6.2 · 单日最低','94.1%','96.2%'],['图 8 · 一周内下界','> 92.0%','> 96.3%'],['图 8 · 一周平均','≈ 95.0%','≈ 97.6%']])+inference('保留时间取所有块服务器上从最后访问到淘汰的最短观测间隔。两个场景的下界均以天计，可以覆盖大量跨小时复用。','单日和一周是不同的观测窗口。论文没有对不同容量做对照，无法据此确定最小所需容量或计算 GPU 节省比例。')+
 '<div class="panel"><h4>输入费用试算　·　从 95% 到 99%，未命中部分减少 80%</h4>'+split('<div class="row"><label for="rate">目标命中率</label><b id="target"></b></div><input id="rate" type="range" min="95" max="100" value="99" step=".1"><small>假设命中单价为未命中的 1/50，按每 100 个输入 token 计算相对费用。</small>','<div id="bars"></div><div class="row"><span>输入费用变化</span><b class="num" id="save" aria-live="polite"></b></div>','two')+'</div>',ref(11,'图 8 · §1–2、§6.2'),pages[14].notes);
-endTopic();
+endAside();
 aside('跨版本数据 · 首版基准、生产带宽与硬件配置');
 out+='<div class="board" id="bench-history"><h3>两版公布的性能，哪些可以放在一起看？</h3>'+
 grid(['测量对象','2025 年首版 README','新版论文','怎样解读'],[
@@ -846,8 +1077,7 @@ grid(['要验证什么','线上结果依赖什么','如何在自己的负载上�
 '<p><b>开源范围</b>　3FS 与 DeepInfer 提供存储和推理实现。部署问答说明缓存管理与负载均衡尚未完全开源。接入时还需验证前缀匹配、预填充与解码调度、跨节点均衡。微信文章还列举了 SGLang HiCache 和阿里云 Tair 作为接入案例，本文未将其收益计入 3FS 实测。</p>'+
 pair('<b>BIBD 的规模限制</b>固定每条链的节点数和每对节点的共现次数后，链数随节点数的平方增长。论文未披露任意规模下的分组方案。<a href="#balance">看七节点演示 ↑</a>','<b>4+2 的物理分片大小</b>直接等分为 28 KiB，与论文所述大于 32 KiB 有差异。需要核实实际落盘尺寸，现有信息无法确认是否有填充。')+'</div>';
 endAside();
-out+='<div class="conclude"><h3>选型结论</h3><p><b>预处理</b>先用 POSIX 验证整批任务能否按时完成。<b>训练</b>按检查点窗口测峰值，需要降低提交和拷贝开销时评估 USRBIO。<b>推理</b>按前缀键批量取块，关注读齐耗时与命中率。</p><p><b>布局单独选。</b> 局部改写多时保留副本，稳定满块或大规模缓存可评估 EC。验收时还要测故障期间能否读到最新布局、取得足够分片并按时返回。</p></div>';
-$('#story').innerHTML=out+'</section><footer><b>原始资料</b>　'+link(pdf,'DeepSeek 3FS 系统论文')+'　'+link(old,'main 设计文档')+'　'+link(repo,'vnext 仓库')+'<br><b>延伸资料</b>　'+link(qa,'DeepInfer 部署问答')+'　'+link(model,'V4.1-Flash 模型说明')+'　'+link(wechat,'微信文章《DeepSeek 3FS最新论文：100 PiB KV Cache的生产存储架构》')+'<br><b>对比资料</b>　'+link(moonDesc,'Mooncake 副本描述符')+'　'+link(nativeMap,'3FS KV 选链')+'　'+link(moonAdapter,'HF3FS 适配器')+'<br>图 1–8 均取自论文原图，点击可放大。其他图示依据标注章节绘制，容量和成本比例为算例。</footer>';
+$('#story').innerHTML=out+'</div><footer><b>原始资料</b>　'+link(pdf,'DeepSeek 3FS 系统论文')+'　'+link(old,'main 设计文档')+'　'+link(repo,'vnext 仓库')+'<br><b>延伸资料</b>　'+link(qa,'DeepInfer 部署问答')+'　'+link(model,'V4.1-Flash 模型说明')+'　'+link(wechat,'微信文章《DeepSeek 3FS最新论文：100 PiB KV Cache的生产存储架构》')+'<br><b>对比资料</b>　'+link(moonDesc,'Mooncake 副本描述符')+'　'+link(nativeMap,'3FS KV 选链')+'　'+link(moonAdapter,'HF3FS 适配器')+'<br>图 1–8 均取自论文原图，点击可放大。其他图示依据标注章节绘制，容量和成本比例为算例。</footer>';
 
 $('#punch').onclick=()=>{const slot=$('#cold-slot'),empty=slot.classList.toggle('free');slot.textContent=empty?'空洞':'C';$('#punch').textContent=empty?'重置示例':'淘汰 C';$('#punch-result').textContent=empty?'索引 A B D E　·　占用 4 格。C 已释放，D、E 偏移和文件长度保持不变。':'索引 A B C D E　·　占用 5 格。C 最久未访问，下一次回收会选中它。'};
 for(const [id,n] of [['single-client',2],['graysort',6],['checkpoint',3],['cache-perf',7]])document.querySelector('[data-fig="'+n+'"]').closest('article').id=id;
@@ -855,7 +1085,39 @@ function ioDemo(k){const ops=25e9/(k*1024),gb=Math.min(25e9,400000*k*1024); docu
 document.querySelectorAll('[data-kib]').forEach(b=>b.onclick=()=>ioDemo(+b.dataset.kib));ioDemo(4);
 const r=$('#rate');r.oninput=()=>{const h=+r.value,c=100-h+h/50;$('#target').textContent=h+'%';$('#bars').innerHTML=bar('95% 基准',100,'6.90')+bar('目标费用',c/6.9*100,c.toFixed(2),true);$('#save').textContent=(h===95?'':'−')+((1-c/6.9)*100).toFixed(1)+'%'};r.oninput();
 for(const [id,selector] of [['io-path','.io-compare'],['balance','#chains'],['coding','#parts']])$(selector).closest('article').id=id;
-$('#api-paths').closest('article').id='api-compare';
+
+// One logical request, including the bounded replay case in DeepInfer's deployment notes.
+const prompts={
+ hit:[8,false,'前 8 块与历史完全一致。复用 1,024 个 token 的压缩 KV，只需处理新增的 256 个 token。'],
+ edit:[3,false,'第 4 块改变了上下文。即使第 5 至 8 块文字相同，它们的完整前缀也变了，连续命中停在第 3 块。'],
+ swa:[8,true,'8 个压缩块都在，最近窗口状态却找不到。保留已取回的压缩 KV，额外重放第 8 块来重建 SWA。'],
+ miss:[0,false,'开头已经不同，没有可以复用的历史前缀。跳过旧块读取，直接处理全部输入。']
+};
+function renderRequest(mode){
+ const [count,replay,summary]=prompts[mode],hit=count*128,fresh=1280-hit,replayN=replay?128:0,fmt=n=>n.toLocaleString('en-US');
+ const write=(id,t)=>{$('#j-'+id).textContent=t};
+ const value=(id,t,caption)=>{$('#j-'+id).innerHTML='<strong>'+t+'</strong><small>'+caption+'</small>'};
+ document.querySelectorAll('[data-request]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.request===mode)));
+ $('#j-blocks').innerHTML=Array.from({length:10},(_,i)=>{
+  const type=replay&&i===count-1?'repeat':i<count?'reuse':'new',label=type==='new'?'新算':type==='repeat'?'复用并重放窗口':'复用';
+  return '<div class="'+type+'" aria-label="第 '+(i+1)+' 块，'+label+'">B'+(i+1)+'</div>';
+ }).join('');
+ write('result',summary);
+ value('hit',fmt(hit)+' tokens','连续命中 Block KV');
+ write('send',count?'B 上的 KV Client 按表、前缀哈希和缓存类型定位复制链，批量请求块，跳过文件目录和 inode。':'没有已命中的键需要提取，B 可以直接准备新输入。');
+ value('count',count+' 个块','申请读取');
+ for(const id of ['storage','transfer'])$('#j-'+id).classList.toggle('skipped',count===0);
+ write('read',count?'先查复制链上的 KvMetaChunk，再并行取 EC 分片':'跳过历史块读取');
+ write('return',count?'示例采用 4+2 EC。存储节点查本地 RocksDB 并返回分片。若缺数据片，B 取足 4 片即可解码。':'本轮仍可能写入新块，此处只统计从共享池取回的历史数据。');
+ value('size',fmt(count*112)+' KiB','压缩块数据量');
+ write('copy',count?'先异步读到主机共享内存，再逐层搬进显存':'无需把旧 KV 搬进显存');
+ write('layer',!count?'本轮跳过缓存加载。':replay?'压缩块仍按原路径加载。SWA 快照缺失，编码器会额外重放命中末尾的 128 个 token。':'引擎逐层加载压缩块。本例的 SWA 快照可用，必要时可从原计算节点拉取。');
+ value('local',count?(replay?'SWA 缺失':'SWA 命中'):'跳过','窗口状态');
+ write('compute',replay?'重放末尾 128 个 token，同时处理新增 256 个 token':'处理 '+fmt(fresh)+' 个未命中 token，再生成回答');
+ value('work',fmt(fresh+replayN)+' tokens','编码器处理量');
+}
+document.querySelectorAll('[data-request]').forEach(b=>b.onclick=()=>renderRequest(b.dataset.request));
+renderRequest('hit');
 const mapTips={
  all:'从上往下看。前两列按文件和偏移读写，第三列按缓存键读写。它们在存储端共用 Chunk API。',
  file:'普通文件应用调用 POSIX 接口。内核 FUSE 将请求交给守护进程，由守护进程把文件偏移换算成块请求。',
@@ -958,7 +1220,7 @@ function poolDemo(mode){
  });
 }
 document.querySelectorAll('[data-pool]').forEach(b=>b.onclick=()=>poolDemo(b.dataset.pool));poolDemo('busy');
-$('.gpu-explain').closest('article').id='gpu-path';
+$('.gpu-explain').closest('article').id='gds-detail';
 
 
 function showKeySlot(n){
@@ -1032,6 +1294,21 @@ function showReadMode(mode){
 document.querySelectorAll('[data-readmode]').forEach(b=>b.onclick=()=>showReadMode(b.dataset.readmode));
 showReadMode('kv');
 
+// Return readers to the subsection that linked to an exhibit, including when it was collapsed.
+let groupAnchor='base';
+for(const node of $('#appendix').children){
+ if(node.dataset.back)groupAnchor=node.dataset.back;
+ if(!node.matches('details'))continue;
+ const back=document.createElement('a');back.className='return';back.href='#'+groupAnchor;back.textContent='返回正文 ↑';
+ node.append(back);
+}
+$('#close-refs').onclick=()=>{document.querySelectorAll('#appendix details').forEach(el=>{el.open=false});$('#appendix').scrollIntoView()};
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('a[href^="#"]'),from=a?.closest('.topic');
+ if(!from||ev.ctrlKey||ev.metaKey)return;
+ const dest=document.getElementById(a.hash.slice(1))?.closest('#appendix>details');
+ if(dest){const back=dest.querySelector(':scope>.return');back.href='#'+from.id;back.textContent='返回「'+from.dataset.label+'」↑'}
+});
 const chapters=[$('#terms'),...document.querySelectorAll('#story > section')];
 const folds=[];
 function foldButton(parent,id,label){
@@ -1058,7 +1335,7 @@ chapters.forEach((section,i)=>{
   controls.forEach(btn=>{btn.textContent=open?'折叠':'展开';btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',btn.textContent+label)});
  }
  controls.forEach(b=>b.onclick=()=>set(content.hidden));
- folds.push({section,content,set});set(true)
+ folds.push({section,content,set});set(!terms)
  for(const sub of content.querySelectorAll('.topic')){
   const body=sub.querySelector('.topic-body'),btn=foldButton(sub.querySelector('.topic-bar'),body.id,sub.dataset.label);
   const show=open=>{
@@ -1081,7 +1358,7 @@ document.addEventListener('click',e=>{const anchor=e.target.closest('a[href^="#"
 function followHash(){const t=reveal(location.hash);if(t)t.scrollIntoView({block:'start',behavior:'instant'})}
 window.addEventListener('hashchange',followHash);
 let restorePrint=[];
-window.addEventListener('beforeprint',()=>{restorePrint=folds.filter(f=>f.content.hidden).map(f=>()=>f.set(false));folds.forEach(f=>f.set(true));document.querySelectorAll('.moreio:not([open])').forEach(el=>{restorePrint.push(()=>el.open=false);el.open=true})});
+window.addEventListener('beforeprint',()=>{restorePrint=folds.filter(f=>f.content.hidden).map(f=>()=>f.set(false));folds.forEach(f=>f.set(true));$('#appendix').classList.toggle('printing-extra',!!$('#appendix details[open]'))});
 window.addEventListener('afterprint',()=>restorePrint.forEach(fn=>fn()));
 
 $('#fig-guide').closest('article').id='figure-one';
