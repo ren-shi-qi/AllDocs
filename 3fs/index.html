@@ -467,12 +467,70 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 .lay-meta>div{display:grid;grid-template-columns:30px 1fr 1fr;align-items:center;gap:6px;padding:10px;background:#e9f2ff;color:var(--cr);text-align:center;border-radius:7px}
 .lay-meta div span:first-of-type{font-weight:600;color:var(--ec);background:#cef0e5}
 .lay-ec{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
-.lay-ec>div{display:grid;text-align:center;background:#f1f5fb;border-radius:6px;overflow:hidden;border:1px solid #dee7f4;line-height:1.45}
-.lay-ec b{font-size:14px;padding:5px 0;color:#415978}
-.lay-ec span{background:#2159ae;color:white;font-weight:600;padding:7px 0}
-.lay-ec .pc span{background:#087665}
-.lay-legend{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:14px;line-height:1.5;margin-top:7px;color:var(--cr)}
-.lay-legend b+b{color:var(--ec)}
+#ec-layout,#parallel-read,#lazy-repair{scroll-margin-top:10px}
+#degraded{border-top:1px solid var(--rim);padding-top:13px}
+#degraded .row,.pr-controls{flex-wrap:wrap;gap:8px}
+#degraded h4,.pr-both h4{font-size:17px}
+#degraded small{margin:7px 0;font-size:14px}
+#degraded .lay-ec{margin:10px 0 6px}
+#parts button{display:grid;text-align:center;background:#f0f4fa;border:1px solid #d3deee;border-radius:7px;overflow:hidden;padding:0;text-decoration:none}
+#parts button:hover{border-color:#2d68b8}
+#parts button b,#parts button i{font:600 14px/1.45 Arial,sans-serif;padding:4px 0;color:#405673}
+#parts button i{font-size:13px}
+#parts button span{background:#e1e8f3;color:#445876;font:700 16px/1.4 Arial;padding:6px 0}
+#parts button.take span{background:#2159ae;color:white}
+#parts button.pc span{background:#d6f0e8;color:#075f51}
+#parts button.pc.take span{background:#087665;color:white}
+#parts button[aria-pressed=true]{background:#fff2ed;border-color:#e1ac9a}
+#parts button[aria-pressed=true] span{color:#8f2c14;background:#ffdace;text-decoration:line-through}
+#parts button[aria-pressed=true] i{color:#902915}
+#degraded #status{font-size:16px;font-weight:600;padding:5px 0 10px;color:#036957}
+#degraded #status.ec-short{color:#972c10}
+#degraded .readpath>div{padding:12px}
+#degraded .readpath h4{font-size:16px;margin:0}
+#degraded .readpath p{font-size:15px;margin:4px 0 0}
+.pr-controls{margin-top:15px}
+.pr-both{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin:12px 0}
+.pr-side{background:#f1f6fe;border-radius:9px;border:1px solid #ccdcef;padding:14px;display:flex;flex-direction:column;min-width:0;color:#15478d}
+.pr-side.pr-ec{background:#f0f9f6;border-color:#c6e3d9;color:#046555}
+.pr-side h4{color:inherit;margin:0}
+.pr-legend{font-size:14px;color:#435b73;line-height:1.55;margin:5px 0 10px}
+.pr-cr .pr-legend{display:flex;align-items:center;justify-content:space-between;gap:4px 9px;flex-wrap:wrap}
+#pr-swap{font-size:14px;color:#124797;background:#fff;border:1px solid #bfd4f3;border-radius:5px;line-height:1.5;padding:2px 8px}
+#pr-swap:hover{background:#e0ecff}
+.pr-data{display:grid;gap:6px;margin-top:auto}
+.pr-row{display:flex;align-items:center;gap:9px;min-height:45px;padding:6px 8px;border-radius:6px;background:#fff}
+.pr-row>b{font:bold 16px Arial;color:inherit}
+.pr-chain{font-size:15px;color:#506583}
+.pr-pick,.pr-fan{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pr-pick span,.pr-fan span{font:600 14px/31px Arial,sans-serif;text-align:center;border-radius:5px;background:#eff3f9;color:#526783}
+.pr-pick span.chosen{color:white;background:#1d56a9}
+.pr-fan{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.pr-fan span{font-size:13px;color:white;background:#09745f}
+.pr-fan span.pr-check{background:#ffdfa7;color:#743e07}
+.pr-fan span.pr-idle{background:#edf0f3;color:#63707f}
+.pr-total{font-size:14px;line-height:1.5;font-weight:600;margin-top:10px}
+#pr-why,.pr-rule{font-size:15px;line-height:1.65;color:#314f6d}
+#pr-why{display:block;padding:0 0 10px;border-bottom:1px solid #d4dfed;color:#123964;font-weight:600}
+.pr-rule{margin-top:10px}
+@media(max-width:950px){.pr-both{grid-template-columns:1fr}.pr-side{padding:12px}.pr-fan span{font-size:14px}}
+@media(max-width:680px){
+ #parallel-read .pick button,#degraded .pick button{font-size:13px;padding:6px 8px}
+ #degraded .readpath{gap:7px}
+ #degraded #status{font-size:14px}
+ .pr-side{padding:10px}
+ .pr-row{gap:6px;padding:5px}
+ .pr-both h4,#degraded h4{font-size:16px}
+ .pr-row>b{font-size:14px}
+ .pr-fan{gap:2px}
+ .pr-fan span{font-size:12px}
+}
+@media(max-width:420px){
+ .pr-fan{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ .pr-fan span{line-height:26px}
+ .pr-pick span,.pr-chain{font-size:13px}
+ #parallel-read .pick,#degraded .pick{gap:4px}
+}
 .lay-math{display:flex;align-items:center;justify-content:space-evenly;gap:6px 15px;padding:9px 13px;background:#f2f6fc;margin-top:12px;border-radius:8px;flex-wrap:wrap;font-size:16px}
 .lay-math i,.route-lines i{font-style:normal;color:#537494}
 .lay-math strong{color:var(--ec)}
@@ -517,7 +575,6 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
  .lay-meta>div{grid-template-columns:1fr;padding:6px}
  .lay-meta div span{font-size:13px}
  .lay-ec{grid-template-columns:repeat(5,1fr);gap:4px}
- .lay-legend{font-size:13px}
  .lay-math{display:grid;text-align:left;justify-content:start;gap:3px;font-size:15px}
  .lay-math i{display:none}
  .route-lines{padding:0 11px}
@@ -579,7 +636,7 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 <dd>多个副本都能提供读取。遇到待提交版本时，3FS 默认让客户端稍后重试。</dd>
 <dt><a href="#balance">BIBD · 平衡不完全区组设计</a></dt>
 <dd>均衡安排节点的搭配，让一个节点失效后，它的读请求能分散到更多节点。</dd>
-<dt><a href="#layouts">EC · 纠删码</a></dt>
+<dt><a href="#ec-layout">EC · 纠删码</a></dt>
 <dd>将数据切成若干片并生成校验片。部分分片丢失后，可用足够多的剩余分片重建。</dd>
 <dt><a href="#lazy-repair">概率式惰性修复</a></dt>
 <dd>对 EC 编码的推理缓存，等到降级读时，才按概率决定是否把重建的分片写回磁盘。</dd>
@@ -855,23 +912,56 @@ out+=`<div id="replica-layout" class="lay-fig">
 <div class="lay-note">↓　按块号分到 R0、R1，各自沿链复制</div>
 ${mirrorLine(0,'A','B')}${mirrorLine(1,'M','N')}
 <div class="lay-notes"><div><b>写 C0</b>　客户端写 A，A 转发给 B。B 先提交并确认，A 再提交并回复。</div><div><b>读 C0</b>　没有待提交写入时，读 A 或 B 的一份即可。遇到待提交版本，默认稍后重试。</div></div>
-<small>R0 既存 C0 又存 C2。链长 2 表示每块有两个副本，一条链能承载许多块。这里每个字母代表一台机器上的一个存储目标，实际一台机器可参与多条链。</small></div>
+<small>链长 2 表示每块有两个副本，一条链能承载许多块。图中每个字母代表一台机器上的一个存储目标。<a href="#parallel-read">同时读 C0 和 C2 时，A、B 可以各读一个 ↓</a></small></div>
 <div id="ec-layout" class="lay-fig">
 <div class="lay-top"><h4><em>02</em>EC 链 · 同一个块，分散到十个目标</h4><b>vnext 新增 · 8+2 示例</b></div>
 <p>现在只把 C0 转成 EC，得到第二行的混合布局。<strong>原复制链 R0 仍由 A、B 组成。</strong> A、B 各保存一份 C0 的布局记录，里面有 EC 表的编号、版本、起始位置和编码参数。同链的 C2 仍有两份完整数据。</p>
 <div class="lay-meta"><b>复制链 R0</b><div><b>A</b><span>C0 · MetaChunk</span><span>C2 · 完整副本</span></div><div><b>B</b><span>C0 · MetaChunk</span><span>C2 · 完整副本</span></div></div>
-<div class="lay-note">↓　读 C0 时，先从 A 或 B 取布局，结合 EC 链表和路由定位分片</div>
-<div class="lay-ec" aria-label="C 至 J 存八个数据片，K 和 L 存两个校验片">
-${Array.from(ecTargets,(t,i)=>'<div class="'+(i>=8?'pc':'dc')+'"><b>'+t+'</b><span>'+fragmentName(i)+'</span></div>').join('')}
-</div>
-<div class="lay-legend"><b>数据片 D1–D8 · 每片 64 KiB</b><b>校验片 P1、P2 · 每片 64 KiB</b></div>
-<div class="lay-notes"><div><b>编码与写入</b>　把 C0 等分为 8 片，用这 8 片计算出 2 个校验片。十片分别并行写入，每个目标只接收自己的那一片。</div><div><b>并行读取</b>　论文的读法会并发请求 8 个数据片和 1 个校验片，先取 8 个有效响应。拿到全数据片就拼接，缺数据片再解码。</div></div>
+<div id="coding">
+<p>把 C0 分成 8 个数据片（D），再计算 2 个校验片（P）。十片各 64 KiB，并行写到 C 至 L。<strong>任意 8 个有效片都能还原 C0。</strong></p>
+<div id="degraded">
+ <div class="row"><h4>试读 C0 · 关闭分片，看还能不能读</h4>
+ <div class="pick" role="group" aria-label="选择 C0 的分片故障">
+ <button id="reset" data-loss="">全部恢复</button><button data-loss="D3">缺 1 片</button><button data-loss="D3 D5">缺 2 片</button><button data-loss="D3 D5 D7">缺 3 片</button>
+ </div></div>
+ <small>客户端从 A 或 B 取得布局，再定位下面十个目标。可直接点击 D1–D8 和 P1、P2 切换故障。</small>
+ <div id="parts" class="parts lay-ec" role="group" aria-label="切换各目标上的分片可用性"></div>
+ <div id="status" role="status"></div>
+ <div class="readpath" aria-live="polite"><div id="foreground"></div><div id="repair"></div></div>
+ <small>这里先选可用的数据片，再用校验片补足 8 片。实际取片看响应先后。<a href="#ec-failure">读完后怎样恢复冗余？见 2.2 ↓</a></small>
+</div></div>
 <div class="lay-math"><span>双副本　2 × 512 = <b>1,024 KiB</b></span><i>→</i><span>8+2 EC　10 × 64 = <b>640 KiB</b></span><strong>节省 37.5%</strong></div>
-<small>只算 C0 的数据与校验。8+2 需要十个分片位置，图中用 C 至 L 表示。A、B 与这些位置是否共用物理机器由部署决定。分片次序是示意，实际可轮转。</small>
+<small>空间只计算 C0 的数据和校验。图中分片位置是示例，实际可轮转。复制目标和分片目标能否共用机器由部署决定。</small>
 </div>`;
 out+='<div class="study"><small>'+link(old+'#data-placement','复制链与存储目标')+'　'+ref(6,'论文 §3.5 · 链表')+'　'+ref(7,'编码与读取')+'</small><a href="#craq">三副本逐步提交 ↘</a><a href="#chunk-layouts">普通文件与 KV 的四种布局 ↓</a></div>';
+out+=`<div class="lay-fig" id="parallel-read">
+ <div class="lay-top"><h4><em>03</em>并行读取 · 副本按块分工，EC 还能在块内并行</h4></div>
+ <p>同一批块分别用双副本和 8+2 EC 来读。假设所有节点健康，每块 512 KiB，每行代表一个块，各行可以同时读取。</p>
+ <div class="row pr-controls"><strong>客户端发起一批整块读</strong>
+ <div class="pick" role="group" aria-label="选择同一批中读取哪些文件块">
+ <button data-pr="one">只读 C0</button><button data-pr="two">同链 C0 和 C2</button><button data-pr="all">整份文件 · 4 块</button>
+ </div></div>
+ <div class="pr-both">
+  <div class="pr-side pr-cr">
+   <h4>复制链 · 每个块选一个副本</h4>
+   <div class="pr-legend">深蓝色表示选中的节点。<button id="pr-swap" type="button"></button></div>
+   <div id="pr-copies" class="pr-data"></div>
+   <div id="pr-cr-result" class="pr-total"></div>
+  </div>
+  <div class="pr-side pr-ec">
+   <h4>EC 链 · 每个块并行取片</h4>
+   <div class="pr-legend">先读布局。每行并发请求 8 个数据片和 1 个校验片。</div>
+   <div id="pr-stripes" class="pr-data"></div>
+   <div id="pr-ec-result" class="pr-total"></div>
+  </div>
+ </div>
+ <output id="pr-why" aria-live="polite"></output>
+ <div class="pr-rule"><b>默认怎样选副本？</b> 开源客户端的 <code>LoadBalance</code> 在可读副本中优先选本批已分配 I/O 次数较少的节点。次数相同时再参考累计次数，仍相同时可能随机选。每次读都会重新选，C0 也可以由 B 提供。</div>
+ <small>EC 按论文的读法，首轮加读 P1，灰色 P2 暂不请求。先收到任意 8 个有效片即可处理，缺数据片时由客户端解码。图中统计逻辑数据请求，未计元数据、重试与 RPC 合并。</small>
+</div>`;
+out+='<div class="study"><small>'+ref(7,'论文 §3.5 · 读任意副本与 EC 取片')+'　'+link(readSrc+'storage/TargetSelection.cc#L13-L44','副本选择策略')+'　'+link(readSrc+'storage/StorageClientImpl.cc#L1884-L1893','批量读')+'　'+link(readSrc+'storage/StorageClientImpl.cc#L3616-L3626','批量组合读')+'</small><a href="#read-compare">对照元数据读取步骤 ↘</a></div>';
 out+=`<div id="convert" class="lay-flip">
-<div class="lay-top"><h4><em>03</em>布局转换 · 提交前后从哪里读？</h4><b>C0 的块号和文件偏移不变</b></div>
+<div class="lay-top"><h4><em>04</em>布局转换 · 提交前后从哪里读？</h4><b>C0 的块号和文件偏移不变</b></div>
 <div class="route-lines">
 <div><b>双副本 → EC</b><span>满块一段时间未改写</span><i>→</i><span>存储端编码并写齐分片</span><i>→</i><strong>提交 EC 布局</strong></div>
 <div><b>EC → 双副本</b><span>局部覆盖 4 KiB</span><i>→</i><span>客户端读旧数据并合入修改</span><i>→</i><strong>提交新副本，再回收旧片</strong></div>
@@ -903,7 +993,7 @@ function recordCase(kv,ec){
   '<div class="rec-duo">'+copies+'</div>'+below+'</div>';
 }
 out+=`<div id="chunk-layouts" class="lay-fig" role="group" aria-labelledby="record-title">
- <div class="lay-top"><h4 id="record-title"><em>04</em>普通文件与 KV Cache · 复制链上存什么？</h4><b>写入完成后的布局 · 非空块</b></div>
+ <div class="lay-top"><h4 id="record-title"><em>05</em>普通文件与 KV Cache · 复制链上存什么？</h4><b>写入完成后的布局 · 非空块</b></div>
  <div class="rec-line"><strong>普通文件 · C0 · 512 KiB</strong><span>转成 EC 后，复制链用布局记录替代完整数据。</span></div>
  <div class="rec-pair">${recordCase(false,false)}${recordCase(false,true)}</div>
  <div class="rec-line"><strong>KV Cache · K2 · 112 KiB</strong><span>两种布局都有 KvMetaChunk，只有副本布局有 KvDataChunk。</span></div>
@@ -947,19 +1037,22 @@ out+='<div class="study"><small>'+link(qa,'DeepInfer 部署说明')+'　'+link('
 endTopic();
 bridge('命中长度告诉我们哪些块可以复用。真正取数时，先要读到块的布局，再要拿到足够的数据。','reliability','模拟一次故障');
 // Failure handling
-part('reliability',2,'可靠性','同一块数据，副本掉线和 EC 缺片怎么读？',5);
+part('reliability',2,'可靠性','故障时怎样继续读取，读完如何恢复冗余？',5);
 topic('replica-failure','2.1','副本失联与重新入链','复制链 A → B → C 中的 B 失联，谁接手？');
 out+='<div class="board"><h4>假设链 A → B → C 中的 B 失联</h4>'+lane('<b>心跳超时</b>管理服务判定 B 不可用<br>B 与主节点失联超时后停服','<b>链版本递增</b>可用链变成 A → C<br>B 被移至链尾等待恢复','<b>拒绝过期请求</b>服务端核对链版本<br>客户端刷新路由并重试')+
 '<h4>B 重新上线后的顺序</h4>'+lane('<b>先恢复写入</b>A → C → B<br>B 暂不提供读取','<b>再比对历史块</b>以 C 为准比对块版本<br>补齐缺失或过期数据','<b>同步完成</b>默认保持 A → C → B<br>B 也能服务读取','newpath')+
 '<small>恢复期间，C 把局部修改合成整块后发给 B。B 追平后恢复读取，默认留在链尾。多条链可按 BIBD 分散放置，让更多节点分担读流量。</small></div>';
 out+='<div class="study"><small>'+ref(8,'论文 §4')+'　'+link(old+'#data-recovery','恢复流程')+'</small><a href="#chain-return">何时调回 ABC ↘</a><a href="#balance">模拟读流量转移 ↘</a></div>';
 endTopic();
-topic('ec-failure','2.2','降级读与修复写回','EC 缺片，用户要等到整盘恢复吗？');
-out+='<article><p class="chapter-lead"><strong>取够有效分片，计算节点上的 3FS 客户端就能解码并返回。</strong> 回到 1.2 的 8+2 文件示例，少一个数据片时，可用 7 个数据片加 1 个校验片。试着再关掉两个分片。</p>'+
-'<div class="board" id="degraded"><div class="row"><h4>试读普通文件块 0　·　初始设置为 D3 不可用</h4><button class="reset" id="reset">全部恢复</button></div><small>点击切换分片状态。D 为数据片，P 为校验片，划线表示不可用。假设块元数据可读，读取完整 Chunk。</small><div class="parts" id="parts"></div>'+
-'<div id="status" aria-live="polite"></div><div class="readpath" aria-live="polite"><div id="foreground"></div><div id="repair"></div></div>'+
-'<small>示意采用任意 8 片可解码的 8+2 模型。图中展示一种可行的取片组合，实际按响应先后取片。未模拟故障检测、重试和写回耗时。</small></div>'+
-'<div class="study"><small id="decode-owner">解码先满足本次读取。写回还要消耗网络和 SSD 带宽。普通文件主动重建，KV 缓存按概率修复被读到的块。</small><a href="#lazy-repair">试算惰性修复概率 ↘</a></div></article>';
+topic('ec-failure','2.2','降级读之后的修复写回','客户端已解码，为什么还要修复？');
+out+='<p class="chapter-lead" id="decode-owner"><strong>解码把完整数据交给本次请求，写回才能恢复磁盘上的冗余。</strong> 在 <a href="#degraded">1.2 的缺片演示 ↑</a> 中，缺少 D3 时客户端能交付 C0，但丢失的 64 KiB 分片还需要重新传输并写入 SSD。</p>'+
+pair('<b>普通文件 · 主动重建</b>恢复节点从其他节点读片、重建并落盘。客户端降级读也可以触发写回，3FS 对每个客户端的修复 IOPS 限速。','<b>推理缓存 · 概率式惰性修复</b>论文中的 KV 缓存可重算，服务端不做主动重建。客户端在降级读时按概率写回，热块有更多机会恢复，冷块可能先被淘汰。')+
+'<div class="board" id="lazy-repair"><h4>同一块 KV 被反复读取，修复机会怎样变化？</h4>'+
+'<div class="row"><label for="repair-rate">每次降级读触发写回的概率</label><output id="repair-value" for="repair-rate"></output></div>'+
+'<input type="range" id="repair-rate" min="0" max="100" step="1" value="10" style="width:100%;accent-color:var(--g)">'+
+'<h4>至少触发一次写回的概率</h4><div id="repair-bars"></div>'+
+'<small>教学模拟，默认 10% 为假设值。论文未披露实际概率。假设每次独立判断，n 次机会中至少触发一次的概率为 1 − (1 − p)ⁿ。触发不保证写回成功。</small>'+
+'</div><div class="study"><small>'+ref(8,'论文 §4 · 普通文件修复')+'　'+ref(11,'§6.2 · KV 修复')+'</small><a href="#recovery-cost">解码、写回与重算的成本 ↘</a></div>';
 endTopic();
 topic('limits','2.3','元数据与容错上限','分片足够，还需要一份可读的布局记录');
 out+='<p class="chapter-lead">回到前缀读取的第 3 步。若保存 KvMetaChunk 的节点都失联，客户端可能连分片位置都无法确认。下面用 V4 的 10+2 布局做模拟，观察元数据副本数的影响。</p>'+
@@ -1231,7 +1324,7 @@ item('paper','空间满了，LRU 选出冷块，打孔归还磁盘空间',
 '<div class="holes" id="slots-file"><span>A</span><span>B</span><span class="cold" id="cold-slot">C</span><span>D</span><span>E</span></div><output id="punch-result" aria-live="polite">索引 A B C D E　·　占用 5 格。C 最久未访问，下一次回收会选中它。</output>'+
 lane('① 本机 LRU 选择 C<br>没有固定到期时间','② 删除 RocksDB 条目<br>本机索引不再命中 C','③ 在文件中打孔<br>释放 C 所占的磁盘块')+
 '<small>等长且对齐的示例。块服务器调用 <code>fallocate</code>，使用 <code>FALLOC_FL_PUNCH_HOLE</code> 释放对应区间。文件长度不变，D 和 E 无需搬移。图中只画一个节点上的本地数据。</small></div>'+
-pair('<b>主动淘汰</b>空间不足，目标是回收冷缓存。后续若无法命中，可以重算。','<b>故障缺片</b>缓存仍可能有用。热块在降级读时有机会写回，冷块可能一直等到被淘汰。<a href="#lazy-repair">看概率式修复 ↓</a>'),ref(10,'§6.2 · 缓存回收'));
+pair('<b>主动淘汰</b>空间不足，目标是回收冷缓存。后续若无法命中，可以重算。','<b>故障缺片</b>缓存仍可能有用。热块在降级读时有机会写回，冷块可能一直等到被淘汰。<a href="#lazy-repair">看概率式修复 ↑</a>'),ref(10,'§6.2 · 缓存回收'));
 endAside();
 aside('接入对照 · Mooncake 的 USRBIO 适配器与原生 KV 客户端');
 out+='<div id="moon">';
@@ -1300,15 +1393,9 @@ grid(['保护对象','发生故障时','恢复方式'],[
 ['普通 EC 块','客户端从可用片降级读取','服务端主动重建。客户端也可在降级读时修复，按客户端限制恢复 IOPS。'],
 ['EC 编码的 KV Cache','尽量从剩余分片读取，缺失的缓存可重算','采用概率式惰性修复。服务端不主动重建，客户端在降级读时按概率触发写回。']
 ])+
-'<div class="board" id="lazy-repair"><h3>概率式惰性修复　·　解码满足本次读取，写回还要占用网络和 SSD</h3>'+
-'<p>沿用正文的 8+2 示例。块大小 512 KiB，D3 缺失。客户端读到 7 个数据片和 1 个校验片，解码补出 64 KiB 的 D3。</p>'+
-'<div class="band">本次请求已经拿到完整数据，可以交给应用。下面的概率只决定是否触发修复写回。</div>'+
-pair('<b>触发写回</b>复用解码结果，把 D3 发往恢复节点。仍要传输 64 KiB 并写入 SSD，写回成功后恢复这份冗余。','<b>暂不写回</b>省下本次修复流量和 SSD 写入。冗余仍然不足，下次读可能还要解码，冷块也可能先被淘汰。')+
-'<div class="row"><label for="repair-rate">每次降级读触发写回的概率</label><output id="repair-value" for="repair-rate"></output></div>'+
-'<input type="range" id="repair-rate" min="0" max="100" step="1" value="10" style="width:100%;accent-color:var(--g)">'+
-'<h4>同一块被反复读取，至少触发一次写回的概率</h4><div id="repair-bars"></div>'+
-'<small>教学模拟，默认 10% 为假设值。论文未披露实际概率。假设每次独立判断，n 次机会中至少触发一次的概率为 1 − (1 − p)ⁿ。触发不保证写回成功。</small>'+
-'<p>没有访问就不触发修复。热块反复被读，获得更多修复机会。冷块可能一直处于降级状态，直到被淘汰。</p>'+
+'<div class="board"><h3>解码之后，修复写回还要付出什么代价？</h3>'+
+'<p>以前面缺少 D3 的 8+2 普通文件块为例，客户端已经解码补出 64 KiB。此时可以直接把 C0 交给应用。</p>'+
+pair('<b>触发写回</b>复用解码结果，把 D3 发往恢复节点。仍要传输 64 KiB 并写入 SSD，写回成功后恢复这份冗余。','<b>暂不写回</b>节省这次修复流量和 SSD 写入。冗余仍然不足，下次读可能还要解码。<a href="#lazy-repair">回看 KV 的写回概率 ↑</a>')+
 extra('EC 解码、修复写回和 GPU 重算 KV 的成本对比',grid(['操作','需要做什么','主要代价'],[['EC 解码','用足够的健康片补出缺失数据','取片等待、内存带宽与解码计算'],['修复写回','把重建片送回恢复节点保存','额外网络流量、SSD 写入和排队'],['重算 KV','无法复用前缀时，模型重新处理所需输入','GPU 计算、显存带宽与调度等待']])+'<p>论文没有单独测量 EC 解码和重算 KV 的耗时比。<a href="#cache-perf">图 7</a> 统计每次请求读齐 KV 的总时间，不能单独推算解码时间。</p>')+
 '<small>'+ref(11,'论文 §6.2 · KV Cache 修复策略')+'</small></div>',ref(8,'§4 · 故障恢复')+'　'+ref(11,'§6.2 · KV 修复'));
 endAside();
@@ -1428,7 +1515,7 @@ for(const [id,n] of [['single-client',2],['graysort',6],['checkpoint',3],['cache
 function ioDemo(k){const ops=25e9/(k*1024),gb=Math.min(25e9,400000*k*1024); document.querySelectorAll('[data-kib]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.kib)===k));$('#io-req').textContent='约需 '+(ops/1e4).toFixed(2)+' 万次 I/O 每秒';$('#io-fill').style.width=gb/25e9*100+'%';$('#io-explain').textContent=ops>400000?'按 40 万 IOPS 估算，只能传输约 '+(gb/1073741824).toFixed(2)+' GiB/s。':'所需 IOPS 低于参考值。还需检验并发、内存拷贝和设备是否跟得上。'}
 document.querySelectorAll('[data-kib]').forEach(b=>b.onclick=()=>ioDemo(+b.dataset.kib));ioDemo(4);
 const r=$('#rate');r.oninput=()=>{const h=+r.value,c=100-h+h/50;$('#target').textContent=h+'%';$('#bars').innerHTML=bar('95% 基准',100,'6.90')+bar('目标费用',c/6.9*100,c.toFixed(2),true);$('#save').textContent=(h===95?'':'−')+((1-c/6.9)*100).toFixed(1)+'%'};r.oninput();
-for(const [id,selector] of [['io-path','.io-compare'],['balance','#chains'],['coding','#parts']])$(selector).closest('article').id=id;
+for(const [id,selector] of [['io-path','.io-compare'],['balance','#chains']])$(selector).closest('article').id=id;
 
 // One logical request, including the bounded replay case in DeepInfer's deployment notes.
 const prompts={
@@ -1551,18 +1638,50 @@ document.querySelectorAll('#meta-count button').forEach(b=>b.onclick=()=>{metaCo
 document.querySelectorAll('#risk-presets button').forEach(b=>b.onclick=()=>{downNodes=new Set(b.dataset.down);renderRisk()});
 document.querySelectorAll('#risk-nodes button').forEach(b=>b.onclick=()=>{const name=b.dataset.node;downNodes.has(name)?downNodes.delete(name):downNodes.add(name);renderRisk()});
 renderRisk();
-const lost=new Set(['D3']),ids=['D1','D2','D3','D4','D5','D6','D7','D8','P1','P2'];
-$('#parts').innerHTML=ids.map((v,i)=>'<button class="'+(i>7?'parity':'')+'" aria-label="切换 '+v+' 故障">'+v+'</button>').join('');
-function update(){
-  const n=lost.size, missing=[...lost].filter(x=>x.startsWith('D')), available=ids.filter(x=>!lost.has(x));
-  document.querySelectorAll('#parts button').forEach(b=>b.setAttribute('aria-pressed',lost.has(b.textContent)));
-  $('#status').textContent='可用 '+available.length+' / 10 片　·　'+(n>2?'不足 8 片，无法仅靠本条带还原完整块。':'可读，还能容忍 '+(2-n)+' 片不可用。');
+// One clickable stripe, shared by the placement diagram and the degraded-read example.
+const lost=new Set(['D3']),ids=Array.from(ecTargets,(_,i)=>fragmentName(i));
+$('#parts').innerHTML=ids.map((v,i)=>'<button data-frag="'+v+'" class="'+(i>7?'pc':'dc')+'" aria-label="切换目标 '+ecTargets[i]+' 的 '+v+' 故障"><b>'+ecTargets[i]+'</b><span>'+v+'</span><i></i></button>').join('');
+function updateFragments(){
+  const available=ids.filter(x=>!lost.has(x)),missing=ids.slice(0,8).filter(x=>lost.has(x));
+  const ok=available.length>=8,chosen=ok?available.slice(0,8):available;
+  document.querySelectorAll('#parts button').forEach(b=>{
+    const key=b.dataset.frag,down=lost.has(key);
+    b.setAttribute('aria-pressed',String(down));
+    b.classList.toggle('take',chosen.includes(key));
+    b.querySelector('i').textContent=down?'缺失':ok?(chosen.includes(key)?'取用':'未用'):'可用';
+  });
+  document.querySelectorAll('[data-loss]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.loss===ids.filter(x=>lost.has(x)).join(' '))));
+  $('#status').classList.toggle('ec-short',!ok);
+  $('#status').textContent='可用 '+available.length+' / 10 片　·　'+(!ok?'还差 '+(8-available.length)+' 片，无法还原完整的 C0。':available.length===8?'刚好可读，再少一片就无法还原 C0。':'可读，还能容忍 '+(available.length-8)+' 片不可用。');
   const read=$('#foreground'),repair=$('#repair');
-  read.classList.toggle('blocked',n>2);
-  read.innerHTML='<h4>前台 · 本次读请求</h4><p>'+(n>2?'需要等待更多有效分片恢复可用，或本次读取失败。':missing.length?'取回 '+(8-missing.length)+' 个数据片和 '+missing.length+' 个校验片，解码补出 '+missing.join('、')+'，即可返回块 0。':'8 个数据片都可用，直接组装块 0，无需解码。')+'</p>'+(n>2?'':'<small>取片示例　'+available.slice(0,8).join(' · ')+'</small>');
-  repair.innerHTML='<h4>修复 · 普通文件冗余</h4><p>'+(n>2?'当前可用片不足以重建。先恢复至少 '+(n-2)+' 个有效分片的访问，才能继续。':n?'恢复节点利用健康分片重建 '+[...lost].join('、')+'，写回本地磁盘后恢复完整冗余。':'10 个分片全部可用，无需修复。')+'</p><small>客户端降级读也可能触发修复写回，论文对每个客户端的修复 IOPS 限速。</small>';
+  read.classList.toggle('blocked',!ok);
+  read.innerHTML='<h4>本次读取 · '+(!ok?'分片不足':missing.length?'客户端解码':'直接拼接')+'</h4><p>'+(!ok?'等待更多分片恢复可用，或本次读取失败。':missing.length?'3FS 客户端用 '+(8-missing.length)+' 个数据片和 '+missing.length+' 个校验片补出 '+missing.join('、')+'，立即交付 C0。':'8 个数据片齐全，直接拼接 C0，无需解码。')+'</p>';
+  repair.innerHTML='<h4>磁盘上的冗余</h4><p>'+(!ok?'当前可用分片不足以重建。':lost.size?'读取成功后仍缺 '+ids.filter(x=>lost.has(x)).join('、')+'。重建并写回缺片才能恢复完整冗余。':'10 片全部可用，无需修复。')+'</p>';
 }
-$('#parts').onclick=e=>{if(e.target.tagName!='BUTTON')return;let id=e.target.textContent;lost.has(id)?lost.delete(id):lost.add(id);update()};$('#reset').onclick=()=>{lost.clear();update()};update();
+$('#parts').onclick=e=>{const b=e.target.closest('[data-frag]');if(!b)return;const id=b.dataset.frag;lost.has(id)?lost.delete(id):lost.add(id);updateFragments()};
+document.querySelectorAll('[data-loss]').forEach(b=>b.onclick=()=>{lost.clear();b.dataset.loss.split(' ').filter(Boolean).forEach(x=>lost.add(x));updateFragments()});
+updateFragments();
+
+// Two layouts for the same batch. The first choice on R0 illustrates either outcome of a tie.
+let firstReplica='A',parallelMode='two';
+function parallelRead(mode){
+ parallelMode=mode;
+ const other=firstReplica==='A'?'B':'A';
+ $('#pr-swap').textContent='假设先选 '+other+' 读 C0';
+ const chunks={one:[0],two:[0,2],all:[0,1,2,3]}[mode],n=chunks.length;
+ document.querySelectorAll('[data-pr]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pr===mode)));
+ $('#pr-copies').innerHTML=chunks.map(c=>{
+   const chain=c%2,targets=chain?['M','N']:['A','B'],chosen=[firstReplica,'M',other,'N'][c];
+   return '<div class="pr-row"><b>C'+c+'</b><span class="pr-chain">→ R'+chain+'</span><div class="pr-pick">'+targets.map(t=>'<span class="'+(t===chosen?'chosen':'')+'">'+t+(t===chosen?' 读取':' 备选')+'</span>').join('')+'</div></div>';
+ }).join('');
+ $('#pr-stripes').innerHTML=chunks.map(c=>'<div class="pr-row"><b>C'+c+'</b><div class="pr-fan">'+ids.map((v,i)=>'<span class="'+(i===9?'pr-idle':i===8?'pr-check':'')+'">'+v+'</span>').join('')+'</div></div>').join('');
+ $('#pr-cr-result').textContent=n+' 个整块请求 · 每块从一个节点取回 512 KiB';
+ $('#pr-ec-result').textContent=n+' × 9 = '+(n*9)+' 个首轮分片请求 · 每块取足 8 片';
+ $('#pr-why').textContent=mode==='one'?'只读 C0 时，'+firstReplica+' 返回完整副本，'+other+' 无需重复发送。用 EC 读同一个块时，多个节点可以同时返回分片。':mode==='two'?'A 和 B 都存有 C0、C2。假设先选 '+firstReplica+' 读 C0，'+other+' 本批还未分到请求，就可以同时读 C2。换成 EC，两块还可以各自并行取片。':'四块可以由 '+firstReplica+'、M、'+other+'、N 各读一块。用 EC 读四块时，块与块之间、每个块的分片之间都可以并行。';
+}
+$('#pr-swap').onclick=()=>{firstReplica=firstReplica==='A'?'B':'A';parallelRead(parallelMode)};
+document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>parallelRead(b.dataset.pr));
+parallelRead('two');
 $('#fail').innerHTML=[...'ABCDEFG'].map(x=>'<button>'+x+'</button>').join('');
 function fail(x){document.querySelectorAll('#fail button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===x));$('#chains').innerHTML=chains.map((s,i)=>'<div><small>链 '+(i+1)+'</small>'+[...s].map(c=>'<b class="'+(x===c?'lost':s.includes(x)?'peer':'')+'">'+c+'</b>').join('')+'</div>').join('');$('#redirect').textContent=x+' 失效后，可接手的副本分别是　'+chains.map((s,i)=>s.includes(x)?'链 '+(i+1)+' → '+s.replace(x,'').split('').join('、'):'').filter(Boolean).join('　/　')}
 $('#fail').onclick=e=>{if(e.target.tagName==='BUTTON')fail(e.target.textContent)};fail('A');
