@@ -308,6 +308,106 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 #appendix #prefix-notes code{overflow-wrap:anywhere}
 @media(max-width:380px){#story .journey .pick{display:grid;grid-template-columns:1fr 1fr;width:100%}#story .j-event small{font-size:11px}.j-event .j-value{font-size:13px}.j-blocks div{font-size:11px}.hand-path>span:last-child{word-break:normal}}
 @media print{#appendix details:not([open]){display:none!important}#appendix .aid-section,#appendix .return,#close-refs{display:none!important}}
+/* One file, two placement tables, one committed layout per chunk. */
+#layouts .lay-fig,#layouts .lay-flip{--cr:#164b9a;--ec:#046c5a;--ink:#143358;--txt:#364f6a;--rim:#d2deee}
+#layouts .lay-fig{background:white;border:1px solid var(--rim);border-radius:13px;padding:19px 21px;margin:15px 0}
+#layouts .lay-flip{margin:24px 0 13px;scroll-margin-top:8px}
+#layouts .lay-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#layouts .lay-top h4{display:flex;gap:11px;align-items:center;font-size:20px}
+#layouts .lay-top em{font:700 14px/30px Arial;text-align:center;border-radius:6px;background:#194d9b;color:white;min-width:33px}
+#layouts #ec-layout .lay-top em{background:#057362}
+#layouts .lay-top>b{font-size:14px;font-weight:500;color:#52667f}
+#layouts .lay-fig p,#layouts .lay-flip p{font-size:16px;line-height:1.65;margin:12px 0;max-width:none;color:var(--txt)}
+#layouts .lay-fig>small{font-size:14px;margin:10px 0 0}
+.lay-file,.mirror-line,.lay-meta{display:grid;align-items:center;gap:10px;grid-template-columns:116px repeat(4,1fr)}
+.lay-file,.lay-meta{margin-top:15px}
+.lay-block,.mirror-node{display:flex;background:#e9f2ff;color:var(--cr);align-items:center;gap:9px;justify-content:center;border-radius:7px;padding:9px}
+.lay-block.other,.other .mirror-node{background:#f1edfa;color:#60419a}
+.lay-block span{font-size:14px}
+.lay-note{font-size:14px;text-align:center;color:#435d78;margin:8px 0}
+.mirror-line{grid-template-columns:116px minmax(0,1fr) 96px minmax(0,1fr);margin:8px 0}
+.rname{font-weight:bold;color:var(--cr)}
+.other .rname{color:#60419a}
+.mirror-node{padding:10px 13px;display:grid;grid-template-columns:1.2fr 1fr 1fr;text-align:center}
+.mirror-node span,.lay-meta div span{border-radius:4px;display:block;text-align:center;padding:4px 8px;background:white;color:var(--ink);font-size:15px}
+.mirror-node span:first-of-type{background:#1c56ab;color:white}
+.other .mirror-node span:first-of-type{color:var(--ink);background:white}
+.mirror-arrows{font-size:14px;font-weight:600;text-align:center;line-height:1.5;display:grid;color:#22569a}
+.mirror-arrows span+span{color:#087364}
+.lay-notes{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:15px;border-top:1px solid var(--rim);padding-top:13px;color:var(--txt);font-size:15px;line-height:1.65}
+.lay-notes b{color:var(--cr)}
+#ec-layout .lay-notes b{color:var(--ec)}
+.lay-meta{grid-template-columns:116px 1fr 1fr}
+.lay-meta>div{display:grid;grid-template-columns:30px 1fr 1fr;align-items:center;gap:6px;padding:10px;background:#e9f2ff;color:var(--cr);text-align:center;border-radius:7px}
+.lay-meta div span:first-of-type{font-weight:600;color:var(--ec);background:#cef0e5}
+.lay-ec{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.lay-ec>div{display:grid;text-align:center;background:#f1f5fb;border-radius:6px;overflow:hidden;border:1px solid #dee7f4;line-height:1.45}
+.lay-ec b{font-size:14px;padding:5px 0;color:#415978}
+.lay-ec span{background:#2159ae;color:white;font-weight:600;padding:7px 0}
+.lay-ec .pc span{background:#087665}
+.lay-legend{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:14px;line-height:1.5;margin-top:7px;color:var(--cr)}
+.lay-legend b+b{color:var(--ec)}
+.lay-math{display:flex;align-items:center;justify-content:space-evenly;gap:6px 15px;padding:9px 13px;background:#f2f6fc;margin-top:12px;border-radius:8px;flex-wrap:wrap;font-size:16px}
+.lay-math i,.route-lines i{font-style:normal;color:#537494}
+.lay-math strong{color:var(--ec)}
+.route-lines{margin-top:13px;padding:5px 14px;border:1px solid var(--rim);background:white;border-radius:10px}
+.route-lines>div{display:grid;grid-template-columns:1fr 1.18fr auto 1.85fr auto 1.68fr;align-items:center;gap:10px;font-size:15px;padding:10px 5px}
+.route-lines>div+div{border-top:1px solid var(--rim)}
+.route-lines b,.route-lines strong{color:var(--ec)}
+.route-lines>div+div b,.route-lines>div+div strong{color:var(--cr)}
+#layouts .cv-read{justify-content:space-between}
+#layouts .cv-read.ec-live{background:#ddf4ea;color:#085748}
+#layouts .cv-read.ec-live strong{color:#07594c}
+#layouts .cv-box small{margin:0}
+#layouts .cv-legend{font-size:14px;color:#49617e;line-height:1.55}
+@media(max-width:960px){
+ .lay-file{grid-template-columns:85px repeat(4,minmax(0,1fr))}
+ .lay-meta{grid-template-columns:1fr 1fr}
+ .lay-meta>b{grid-column:1/-1}
+ .lay-meta>div{grid-template-columns:22px 1fr 1fr;padding:8px}
+ .lay-meta div span{padding:5px 2px;font-size:14px}
+ .mirror-line{grid-template-columns:40px minmax(0,1fr) 69px minmax(0,1fr)}
+ .mirror-node{grid-template-columns:1.45fr 1fr 1fr;padding:10px}
+ .route-lines>div{font-size:14px;grid-template-columns:1fr 1.1fr auto 1.58fr auto 1.36fr}
+}
+@media(max-width:735px){
+ #layouts .lay-fig{padding:13px}
+ #layouts .lay-top h4{font-size:17px;gap:8px}
+ #layouts .lay-top>b{font-size:13px}
+ #layouts .lay-fig p,#layouts .lay-flip p{font-size:15px}
+ .lay-file{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .lay-file>b{grid-column:1/-1;font-size:14px}
+ .lay-block{display:grid;gap:2px;padding:5px 0;text-align:center}
+ .lay-block span{font-size:13px}
+ .lay-note{font-size:13px;text-align:left;line-height:1.55}
+ .mirror-line{grid-template-columns:23px 1fr 51px 1fr;gap:4px}
+ .mirror-node{grid-template-columns:1fr 1fr;gap:4px;padding:6px}
+ .mirror-node b{grid-column:1/-1;font-size:14px}
+ .mirror-node span{padding:1px;font-size:14px}
+ .mirror-arrows{font-size:12px}
+ .rname{font-size:13px}
+ .lay-notes{grid-template-columns:1fr;gap:9px}
+ .lay-meta{gap:6px}
+ .lay-meta>div{grid-template-columns:1fr;padding:6px}
+ .lay-meta div span{font-size:13px}
+ .lay-ec{grid-template-columns:repeat(5,1fr);gap:4px}
+ .lay-legend{font-size:13px}
+ .lay-math{display:grid;text-align:left;justify-content:start;gap:3px;font-size:15px}
+ .lay-math i{display:none}
+ .route-lines{padding:0 11px}
+ .route-lines>div{display:block;line-height:1.7;padding:10px 0}
+ .route-lines b{display:block;font-size:15px}
+ .route-lines i{margin:0 4px}
+ #layouts .cv-box .row{flex-wrap:wrap;gap:9px}
+ #layouts .cv-box .pick button{font-size:13px;padding:7px}
+}
+@media print{.lay-fig,.cv-box{break-inside:avoid}}
+#layouts .cv-field>div:first-child small{margin-left:0}
+#layouts .cv-detail{margin:0}
+#layouts .cv-field>div:first-child{line-height:1.55}
+#layouts #convert .cv-box{margin:12px 0 15px}
+@media(max-width:750px){#layouts .cv-field>div:first-child small{margin-left:9px}}
+
 </style>
 <header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语</a><a href="#base">01　原理</a><a href="#reliability">02　可靠性</a><a href="#performance">03　性能与选型</a><a href="#appendix">附录</a></div></nav></header>
 <div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>原理、可靠性与性能选型</h2><p>一次追问换了台 GPU，上一轮的缓存还能用吗？跟着请求走过入口、计算节点和 3FS，看看数据怎么读、故障怎么处理、接口怎么选。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
@@ -577,15 +677,56 @@ out+='<div id="interfaces"><div class="row"><div class="pick" aria-label="高亮
 `+'</div><div class="row"><small>依据 '+ref(4,'论文架构')+'、'+link(old+'#asynchronous-zero-copy-api','文件接口')+' 和 '+link(kvSource+'lib/README.md','KV 客户端接口')+' 绘制</small><small><a href="#io-path">文件读写细节 ↘</a>　<a href="#api-compare">看一次完整的缓存读取 ↓</a></small></div></div>';
 out+='<div class="study"><small>上层接口接收应用请求，底层 Chunk API 按块服务。文件目录由元数据服务管理，实际数据直接在客户端与存储节点间传输。</small><a href="#figure-one">论文图 1 与版本沿革 ↘</a></div></div>';
 endTopic();
-topic('layouts','1.2','复制链与 EC 链','同一个块，保存完整副本还是切成分片？');
-out+='<p class="chapter-lead">同一文件的不同块可以选不同布局。<strong>一个块在同一时刻只有一种生效的数据布局。</strong> 下面用 512 KiB 满块算一遍。</p>'+
- '<div class="board"><h4>对同一块 512 KiB 数据，算一次存储开销</h4><div class="row"><b>双副本　·　完整复制</b><b>1,024 KiB</b></div>'+blocks(8,'copy')+
-'<div class="row"><b>8 + 2 EC　·　8 份数据 ＋ 2 份校验</b><b>640 KiB　<em>节省 37.5%</em></b></div>'+blocks(2,'parity')+
-'<small>每格 64 KiB。深蓝是数据，浅蓝是副本，绿色是校验。未计入元数据和转码时的临时空间。</small></div>'+
-'<div class="summary-rows"><div><b>复制链 · CRAQ</b><span>每个目标各存一份完整数据。写入沿链传递，确认从链尾返回。</span><span>读一个可用副本即可。若遇到待提交的更新，默认稍后重试。</span></div>'+
-'<div class="emline"><b>EC 链 · 8+2</b><span>把 8 个数据片和 2 个校验片分开存放，原复制链保留布局记录。</span><span>先查布局再并行取片。健康时直接拼接数据，缺数据片时再解码。</span></div></div>';
-out+='<p class="minor">频繁局部修改时保留副本。启用 EC 后，存储端可为稳定满块后台编码，整块写入时客户端也可以直接编码。</p>';
-out+='<div class="study"><small>'+ref(7,'论文 §3.5')+'　'+link(old+'#data-replication','复制协议')+'</small><a href="#read-compare">副本与 EC 怎样查元数据 ↘</a><a href="#convert">看布局转换 ↘</a></div>';
+const mappingSrc='https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/fbs/mgmtd/CrEcMappingInfo.h#L8-L20';
+const ecCode=fileReadSrc;
+topic('layouts','1.2','复制链、EC 链与双向转换','一个 512 KiB 的块，怎样从双副本变成 8+2 EC？');
+const layoutKey=(n,chain)=>'<div class="lay-block '+(chain?'other':'')+'"><b>C'+n+'</b><span>→ R'+chain+'</span></div>';
+const mirrorNode=(name,role,first)=>'<div class="mirror-node"><b>'+name+' · '+role+'</b><span>C'+first+'</span><span>C'+(first+2)+'</span></div>';
+const mirrorLine=(n,head,tail)=>'<div class="mirror-line '+(n?'other':'')+'"><div class="rname">R'+n+'</div>'+mirrorNode(head,'链头',n)+'<div class="mirror-arrows"><span>写入 →</span><span>← 确认</span></div>'+mirrorNode(tail,'链尾',n)+'</div>';
+const ecTargets='CDEFGHIJKL';
+const fragmentName=i=>i<8?'D'+(i+1):'P'+(i-7);
+out+='<p class="chapter-lead">以普通文件为例。<strong>文件先分块，每块再单独选择冗余方式。</strong> 下图只让 C0 改用 EC，和它同链的 C2 仍保留完整副本。</p>';
+out+=`<div id="replica-layout" class="lay-fig">
+<div class="lay-top"><h4><em>01</em>复制链 · 同一条链上，每个目标存一整份</h4><b>已有机制 · CRAQ</b></div>
+<p>集群预先编好链表。文件创建时确定条带布局，客户端打开文件取得布局后，就能从偏移算出块号和对应的链。这里用两条链交替存放四个块。</p>
+<div class="lay-file"><b>文件 · 2 MiB</b>${[0,1,2,3].map(n=>layoutKey(n,n%2)).join('')}</div>
+<div class="lay-note">↓　按块号分到 R0、R1，各自沿链复制</div>
+${mirrorLine(0,'A','B')}${mirrorLine(1,'M','N')}
+<div class="lay-notes"><div><b>写 C0</b>　客户端写 A，A 转发给 B。B 先提交并确认，A 再提交并回复。</div><div><b>读 C0</b>　没有待提交写入时，读 A 或 B 的一份即可。遇到待提交版本，默认稍后重试。</div></div>
+<small>R0 既存 C0 又存 C2。链长 2 表示每块有两个副本，一条链能承载许多块。这里每个字母代表一台机器上的一个存储目标，实际一台机器可参与多条链。</small></div>
+<div id="ec-layout" class="lay-fig">
+<div class="lay-top"><h4><em>02</em>EC 链 · 同一个块，分散到十个目标</h4><b>vnext 新增 · 8+2 示例</b></div>
+<p><strong>原复制链 R0 仍由 A、B 组成。</strong> 3FS 为不同编码规格预先配置 EC 链表。C0 转码后，A、B 各存一份布局记录，里面有 EC 表的编号、版本、起始位置和编码参数。C2 仍有两份完整数据。</p>
+<div class="lay-meta"><b>复制链 R0</b><div><b>A</b><span>C0 · MetaChunk</span><span>C2 · 完整副本</span></div><div><b>B</b><span>C0 · MetaChunk</span><span>C2 · 完整副本</span></div></div>
+<div class="lay-note">↓　读 C0 时，先从 A 或 B 取布局，结合 EC 链表和路由定位分片</div>
+<div class="lay-ec" aria-label="C 至 J 存八个数据片，K 和 L 存两个校验片">
+${Array.from(ecTargets,(t,i)=>'<div class="'+(i>=8?'pc':'dc')+'"><b>'+t+'</b><span>'+fragmentName(i)+'</span></div>').join('')}
+</div>
+<div class="lay-legend"><b>数据片 D1–D8 · 每片 64 KiB</b><b>校验片 P1、P2 · 每片 64 KiB</b></div>
+<div class="lay-notes"><div><b>编码与写入</b>　把 C0 等分为 8 片，用这 8 片计算出 2 个校验片。十片分别并行写入，每个目标只接收自己的那一片。</div><div><b>并行读取</b>　论文的读法会并发请求 8 个数据片和 1 个校验片，先取 8 个有效响应。拿到全数据片就拼接，缺数据片再解码。</div></div>
+<div class="lay-math"><span>双副本　2 × 512 = <b>1,024 KiB</b></span><i>→</i><span>8+2 EC　10 × 64 = <b>640 KiB</b></span><strong>节省 37.5%</strong></div>
+<small>只算 C0 的数据与校验。8+2 需要十个分片位置，图中用 C 至 L 表示。A、B 与这些位置是否共用物理机器由部署决定。分片次序是示意，实际可轮转。</small>
+</div>`;
+out+='<div class="study"><small>'+link(old+'#data-placement','复制链与存储目标')+'　'+ref(6,'论文 §3.5 · 链表')+'　'+ref(7,'编码与读取')+'</small><a href="#craq">三副本逐步提交 ↘</a><a href="#read-compare">普通文件与 KV 的元数据差异 ↘</a></div>';
+out+=`<div id="convert" class="lay-flip">
+<div class="lay-top"><h4><em>03</em>布局转换 · 提交前后从哪里读？</h4><b>C0 的块号和文件偏移不变</b></div>
+<div class="route-lines">
+<div><b>双副本 → EC</b><span>满块一段时间未改写</span><i>→</i><span>存储端编码并写齐分片</span><i>→</i><strong>提交 EC 布局</strong></div>
+<div><b>EC → 双副本</b><span>局部覆盖 4 KiB</span><i>→</i><span>客户端读旧数据并合入修改</span><i>→</i><strong>提交新副本，再回收旧片</strong></div>
+</div><p><b>决定读路径的是原复制链上一次带版本检查的原子更新。</b> 两套数据可能短时共存，读者只按已提交的布局取数。切换方向或步骤，观察每个目标现在存什么。</p>`;
+// Conversion diagram, both directions share the same storage targets.
+
+out+='<div class="cv-box" id="switch-demo"><div class="row"><h4>转换演示 · 选择方向和步骤</h4><div class="pick" role="group" aria-label="选择转换方向"><button data-convert="0">双副本 → 8+2 EC</button><button data-convert="1">8+2 EC → 双副本</button></div></div>'+
+'<div id="cv-steps" class="cv-steps" role="group" aria-label="选择 C0 的转换步骤"></div>'+
+'<div class="cv-field"><div>原复制链 R0<small>A、B 两个目标</small></div><div class="cv-reps" id="cv-reps"></div></div>'+
+'<div class="cv-arrow" id="cv-arrow"></div>'+
+'<div class="cv-field"><div>8+2 EC 链<small>每片 64 KiB</small></div><div class="cv-ec" id="cv-ec"></div></div>'+
+'<div class="cv-read" aria-live="polite"><strong id="cv-live"></strong><span id="cv-reader"></span></div>'+
+'<div class="row"><b id="cv-title"></b><div class="cv-actions"><button id="cv-prev">上一步</button><button id="cv-next">下一步 →</button></div></div><p id="cv-detail" class="cv-detail"></p>'+
+'<div class="cv-legend" id="cv-status" aria-live="polite"></div></div></div>';
+out+='<p class="minor"><b>不必每次都先写两份。</b> 在允许直接写 EC 的配置下，一次完整覆盖 C0 时，客户端可以直接编码并写入分片。块未写满或频繁局部修改时保留副本。降级读只补本次所需的数据，不触发布局回转。</p>';
+out+='<div class="study"><small>'+ref(7,'论文 §3.5')+'　'+link(mappingSrc,'链表映射')+'　'+link(ecCode+'Encode.cc#L402-L530','分片定位与提交')+'　'+link(ecCode+'write.cc#L222-L290','副本写回')+'</small><a href="#ec-decision">模拟几种写入 ↘</a><a href="#conversion-notes">并发与回收细节 ↘</a></div>';
+out+='<p class="minor">下一节转到 KV 缓存。它和普通文件有一个区别，副本和 EC 两种布局都保留 KvMetaChunk，开源客户端默认先查它再取数。</p>';
 endTopic();
 topic('api-compare','1.3','从前缀匹配到生成回答','一次追问，谁查前缀，谁把 KV 送进显存？');
 out+='<p class="chapter-lead"><strong>入口先算命中长度，调度器再选计算节点。</strong> 即使上次由 A 生成，这次也能让 B 从共享池取回历史 KV。下面按 DeepInfer 的 V4.1-Flash 部署拆解一次请求。</p>';
@@ -785,7 +926,7 @@ link(kvReadSrc+'KvCacheBlobMeta.h#L199-L222','KV 字段')+'　'+link(kvReadSrc+'
 endAside();
 aside('数据写入 · 局部改写、满块写入与后台编码','chain-writes');
 item('new','同一文件可混用复制和 EC，每块只生效一种布局',
-note('文件未写满或频繁局部修改时，完整副本容易更新。稳定的数据块可改用 EC 节省容量，原复制链改存指向 EC 分片的 MetaChunk。<a href="#convert">看双副本与 8+2 EC 如何互转 ↓</a>')+
+note('文件未写满或频繁局部修改时，完整副本容易更新。稳定的数据块可改用 EC 节省容量，原复制链改存指向 EC 分片的 MetaChunk。<a href="#convert">看双副本与 8+2 EC 如何互转 ↑</a>')+
 '<div class="board" id="ec-decision"><h4>写入方式决定块布局　·　切换场景看三个 Chunk 的变化</h4><small>示例假设已启用 8+2 EC，每块容量 512 KiB。点击场景，观察深色边框内的块。各场景都从初始布局出发。</small>'+
 '<div class="pick" id="ec-choices" role="group" aria-label="选择文件写入场景"><button data-case="0">初始布局</button><button data-case="1">局部改写块 0</button><button data-case="2">块 1 稳定后转码</button><button data-case="3">追加 64 KiB</button><button data-case="4">整块覆盖块 1</button></div>'+
 '<div class="chunkmap" id="chunk-layout"></div><output class="note" id="chunk-reason" aria-live="polite"></output>'+
@@ -798,25 +939,18 @@ grid(['写入情况','生效的数据布局','为什么'],[
 '<p>3FS 维护一张复制链表和一张或多张 EC 链表，分别对应不同编码配置。</p><p><b>编码由谁做？</b> 整块直写 EC 时，客户端有完整内容，可以直接分片、计算校验并并行写入。对已经保存为副本的满块，存储端可在后台完成编码，再提交新布局。</p>'+
 extra('640 KiB 的计算范围与转换时的临时空间','<p>普通文件块转成 EC 后，复制链上保留 MetaChunk。640 KiB 只计算当前生效的 8 个数据片和 2 个校验片。不能把复制链的元数据当作两份额外的数据副本。转换过程的临时空间和元数据开销另计。</p>'),ref(7,'§3.5 · 复制、EC 链表与状态切换'));
 endAside();
-aside('逐步演示 · 双副本和 8+2 EC 怎样互转');
-const mappingSrc='https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/fbs/mgmtd/CrEcMappingInfo.h#L8-L20';
-const ecCode=fileReadSrc;
-item('new','双副本与 8+2 EC 互转时，块号保持不变',
-'<div id="convert"><p><strong>普通文件块 C0 从双副本转成 8+2 EC 后，原来的 A、B 复制链保持不变。</strong> 集群预先配置复制链表与 EC 链表的映射。选用 8+2 编码，就从 EC 布局中定位 10 个分片目标。其他块仍可留在 A、B 上。</p></div>'+
-'<div class="cv-box"><div class="row"><h4>文件块 C0　·　512 KiB</h4><div class="pick" role="group" aria-label="选择转换方向"><button data-convert="0">双副本 → 8+2 EC</button><button data-convert="1">8+2 EC → 双副本</button></div></div>'+
-'<div id="cv-steps" class="cv-steps" role="group" aria-label="选择转换步骤"></div>'+
-'<div class="cv-field"><div>原复制链<small>A、B 两个目标</small></div><div class="cv-reps" id="cv-reps"></div></div>'+
-'<div class="cv-arrow" id="cv-arrow"></div>'+
-'<div class="cv-field"><div>8+2 EC 布局<small>每片 64 KiB</small></div><div class="cv-ec" id="cv-ec"></div></div>'+
-'<div class="cv-read" aria-live="polite"><strong id="cv-live"></strong><span id="cv-reader"></span></div>'+
-'<div class="row"><b id="cv-title"></b><div class="cv-actions"><button id="cv-prev">上一步</button><button id="cv-next">下一步 →</button></div></div><p id="cv-detail" class="cv-detail"></p>'+
-'<small>示例用 A、B 和 C 至 L 两组字母区分角色。要落成 8+2 需有 10 个独立的分片位置，单靠 A、B 两台无法获得跨 10 台的保护。两组主机是否重叠取决于部署。D 表示数据片，P 表示校验片。图中仅展示 C0 的状态，空格不代表整盘为空。</small></div>'+
+aside('转换细节 · 版本冲突、临时空间与旧片回收','conversion-notes');
+item('new','先写好新布局，再切换已提交状态',
+'<p>下图只统计普通文件块 C0。转换期间可以同时占用两套空间，提交时由复制链检查版本。<a href="#convert">返回双向演示 ↑</a></p>'+
+ '<div class="board"><h4>对同一块 512 KiB 数据，算一次存储开销</h4><div class="row"><b>双副本　·　完整复制</b><b>1,024 KiB</b></div>'+blocks(8,'copy')+
+'<div class="row"><b>8 + 2 EC　·　8 份数据 ＋ 2 份校验</b><b>640 KiB　<em>节省 37.5%</em></b></div>'+blocks(2,'parity')+
+'<small>每格 64 KiB。深蓝是数据，浅蓝是副本，绿色是校验。未计入元数据和转码时的临时空间。</small></div>'+
 pair('<b>双副本 → EC　·　写齐再切换</b>从一份有效副本读取 512 KiB，切成 8 片、计算 2 片校验，写好后在复制链上提交新的块状态。有效载荷从 1,024 降至 640 KiB，节省 37.5%。','<b>EC → 双副本　·　局部覆盖</b>假设改写中间 4 KiB。读回要保留的内容，合并新数据，提交两份更新后的整块，再清理旧片。若一次覆盖完整块且允许直接写 EC，可以跳过这次回转。')+
 extra('转换时遇到并发写、分片故障或清理失败，会发生什么？',
 grid(['事件','处理逻辑'],[['正向转码途中，有人改写原块','提交时核对旧数据版本。若版本不符，本轮不能覆盖新写入，未提交的分片按回收记录处理。'],['回转时某个数据片读不到','其余有效片足够时可以恢复所需内容。若无法取得必要的旧数据，不能用不完整的内容覆盖原块。'],['回转已提交，旧片尚未删完','复制链上的新数据已生效。GcChunk 记录待清理的旧片，物理删除与切换读路径分开处理。']])+
 '<p>提交前后描述的是逻辑可见状态。切换中读请求可能重试。若双副本和 10 个新分片短时并存，数据与校验合计约 1,664 KiB，未含元数据、临时缓冲与文件系统开销。</p>',
 link(ecCode+'Encode.cc#L435-L530','转码提交')+'　'+link(ecCode+'BatchWrite.cc#L348-L430','读旧数据与合并')+'　'+link(ecCode+'write.cc#L222-L290','提交副本及回收'))+
-note('这里演示普通文件主动切换布局。故障时即使只剩部分 EC 分片，客户端也可以尝试<a href="#coding">降级读</a>，无需先转回双副本。'),ref(7,'论文 §3.5')+'　'+link(mappingSrc,'两张链表的映射')+'　'+link(ecCode+'Encode.cc#L402-L423','分片定位'));
+note('这里演示普通文件主动切换布局。故障时即使只剩部分 EC 分片，客户端也可以尝试<a href="#coding">降级读 ↑</a>，无需先转回双副本。'),ref(7,'论文 §3.5')+'　'+link(mappingSrc,'两张链表的映射')+'　'+link(ecCode+'Encode.cc#L402-L423','分片定位'));
 endAside();
 aside('前缀匹配 · 哈希链、SWA 重放与实际命中长度','prefix-notes');
 out+='<div class="board"><h3>为什么改了第 4 块，第 5 块也不能沿用？</h3>'+
@@ -1238,15 +1372,15 @@ document.querySelectorAll('[data-kvslot]').forEach(b=>b.onclick=()=>showKeySlot(
 const cvFlows=[
  [
  ['当前双副本','每份副本都包含完整 C0','A 或 B → 客户端','A、B 各保存一份相同的 512 KiB 数据。下排是另一组可用的 EC 存储目标，此时尚未保存 C0。写满且一段时间未覆盖的块才会成为后台转换候选。论文以 30 分钟为例。'],
- ['选位置并编码','读一份完整副本　↓　准备 8 片数据 ＋ 2 片校验','仍从 A 或 B 读','后台 EC 任务读取一个完整副本，按 EC 表 ID、版本、起始位置和编码参数确定目标组。512 ÷ 8 = 64 KiB，每个数据片和校验片都是 64 KiB。此时分片还在准备中。'],
- ['写入十个分片','向 C 至 L 分发　↓　新片已写，尚未提交','仍从 A 或 B 读','把 8 个数据片和 2 个校验片分别写到目标位置。即便都写完了，切换前它们也没有成为 C0 当前的读源。旧副本仍可见。'],
- ['提交 EC 状态','A、B 留下块状态　↓　数据由十个分片承载','查 A 或 B 的 MetaChunk → 取足 8 个有效片','核对版本后，在原复制链的一次原子更新中移除旧 DataChunk，写入记录 EC 布局的 MetaChunk。文件名、偏移和块号都没变，A、B 不再各保存一整份 C0。']
+ ['选位置并编码','读一份完整副本　↓　准备 8 片数据 ＋ 2 片校验','仍从 A 或 B 读','后台 EC 任务读取一个完整副本，按 EC 链表 ID、版本、起始位置和编码参数确定目标组。512 ÷ 8 = 64 KiB，每个数据片和校验片都是 64 KiB。此时分片还在准备中。'],
+ ['写入十个分片','向 C 至 L 分发　↓　新片已写，尚未提交','仍从 A 或 B 读','D1–D8 落在 C 至 J，P1、P2 落在 K、L。写完只代表新片已备好，复制链还没提交新布局，所以仍读旧副本。'],
+ ['提交 EC 状态','A、B 留下块状态　↓　数据由十个分片承载','读 A 或 B 的 MetaChunk → 再取足 8 片','在原复制链核对版本，原子地用 MetaChunk 取代 C0 的 DataChunk。如果此时原块已被改写，本次切换会中止。']
  ],
  [
- ['当前 EC 布局','复制链记录布局　↓　EC 组承载内容','查 MetaChunk → 取足 8 个有效片','现在只修改 C0 中间的 4 KiB。直接在 EC 上局部修改，需要协调更新数据片和校验片。普通文件路径改用完整副本承接这次写入。'],
- ['合入局部修改','保留的旧内容　↑　合入新写的 4 KiB','旧 EC 仍生效','客户端根据 MetaChunk 找到分片，取回未被覆盖的内容，缺片时按需重建。把保留的 508 KiB 与新写的 4 KiB 合成完整块。508 KiB 是逻辑保留量，不等于实际网络读取量。'],
+ ['当前 EC 布局','复制链记录布局　↓　EC 组承载内容','读 A 或 B 的 MetaChunk → 再取足 8 片','现在只修改 C0 中间的 4 KiB。直接在 EC 上局部修改，需要协调更新数据片和校验片。普通文件路径改用完整副本承接这次写入。'],
+ ['合入局部修改','保留的旧内容　↑　合入新写的 4 KiB','旧 EC 仍生效，读者仍取分片','客户端根据 MetaChunk 找到分片，取回未被覆盖的内容，缺片时按需重建。把保留的 508 KiB 与新写的 4 KiB 合成完整块。508 KiB 表示保留的逻辑内容，实际传输量取决于分片读取。'],
  ['提交新副本','新整块写回 A、B　↑　旧片等待清理','A 或 B → 更新后的 C0','在复制链一次带版本检查的提交中写入新 DataChunk、移除旧 MetaChunk、留下 GcChunk 回收记录。读路径已切回双副本，旧 EC 分片仍可能占用空间。'],
- ['回收旧分片','清理 C 至 L 上属于旧版本的分片','A 或 B → 更新后的 C0','依据回收记录删除旧分片，成功后清除记录。C 至 L 仍可存储其他块。这个块再次写满并稳定后，仍有机会转回 EC。']
+ ['回收旧分片','清理 C 至 L 上属于旧版本的分片','A 或 B → 更新后的 C0','依据回收记录删除旧分片，成功后清除记录。C 至 L 仍可存储其他块。这个满块再次稳定后，仍有机会转回 EC。']
  ]
 ];
 let cvDir=0,cvStep=0;
@@ -1257,9 +1391,10 @@ function cvDraw(){
  const tile=(node,desc,style)=>'<div class="cv-slot '+style+'"><b>'+node+'</b><span>'+desc+'</span></div>';
  $('#cv-reps').innerHTML=['A','B'].map(n=>tile(n,ecLive?'MetaChunk · 指向 EC':(cvDir?'新 C0':'完整 C0')+' · 512 KiB',ecLive?'metaonly':'')).join('');
  const empty=cvDir?cvStep===3:cvStep<2,stale=cvDir&&cvStep===2,pending=!cvDir&&cvStep===2;
- $('#cv-ec').innerHTML=Array.from('CDEFGHIJKL',(n,i)=>tile(n,empty?'—':i<8?'D'+i:'P'+(i-8),empty?'empty':pending?'temp':stale?'stale':i>=8?'parity':'')).join('');
- $('#cv-arrow').textContent=s[1];$('#cv-live').textContent='当前有效　·　'+(ecLive?'8+2 EC':'双副本');$('#cv-reader').textContent=s[2];
+ $('#cv-ec').innerHTML=Array.from(ecTargets,(n,i)=>tile(n,empty?'—':fragmentName(i),empty?'empty':pending?'temp':stale?'stale':i>=8?'parity':'')).join('');
+ $('#cv-live').parentElement.classList.toggle('ec-live',ecLive);$('#cv-arrow').textContent=s[1];$('#cv-live').textContent='当前有效　·　'+(ecLive?'8+2 EC':'双副本');$('#cv-reader').textContent=s[2];
  $('#cv-title').textContent='第 '+(cvStep+1)+' / 4 步　'+s[0];$('#cv-detail').textContent=s[3];$('#cv-prev').disabled=cvStep===0;
+ $('#cv-status').textContent=pending?'十片已暂存，布局尚未提交。此时数据与校验共占 1,664 KiB。':stale?'旧片等待回收。数据与校验共占 1,664 KiB，读取只使用新副本。':ecLive?'十个分片共 640 KiB。A、B 各有一份布局记录。':'两份副本共 1,024 KiB。下排尚未存放 C0 的分片。';
  $('#cv-next').textContent=cvStep===3?(cvDir?'再看正向 →':'看反向转换 →'):'下一步 →';
 }
 for(let i=0;i<4;i++){const b=document.createElement('button');b.onclick=()=>{cvStep=i;cvDraw()};$('#cv-steps').append(b)}
