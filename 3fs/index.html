@@ -309,6 +309,23 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 @media(max-width:380px){#story .journey .pick{display:grid;grid-template-columns:1fr 1fr;width:100%}#story .j-event small{font-size:11px}.j-event .j-value{font-size:13px}.j-blocks div{font-size:11px}.hand-path>span:last-child{word-break:normal}}
 @media print{#appendix details:not([open]){display:none!important}#appendix .aid-section,#appendix .return,#close-refs{display:none!important}}
 /* One file, two placement tables, one committed layout per chunk. */
+#layout-modes{border:1px solid #d2deee;border-radius:11px;overflow:hidden;margin:12px 0 8px;background:#fff;scroll-margin-top:16px}
+#layout-modes .mode-row{display:grid;grid-template-columns:124px minmax(255px,35%) 1fr;gap:16px;align-items:center;padding:10px 16px;color:#364f6a;font-size:15px;line-height:1.55}
+#layout-modes .mode-row+.mode-row{border-top:1px solid #e0e8f2}
+#layout-modes .mode-row>b{color:#143358;font-size:16px}
+#layout-modes .mode-blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#layout-modes .mode-blocks span{background:#e9f2ff;color:#164b9a;text-align:center;padding:5px 0;border-radius:5px;font-size:14px;font-weight:600}
+#layout-modes .mode-blocks .encoded{background:#daf4eb;color:#046653}
+#layout-modes .mode-row:last-child{background:#f7fbfc}
+#layouts .mode-note{font-size:15px;color:#364f6a;line-height:1.65;margin:10px 0 16px;max-width:none}
+@media(max-width:860px){
+ #layout-modes .mode-row{grid-template-columns:124px 1fr;gap:7px 12px;padding:11px 13px}
+ #layout-modes .mode-row>div:last-child{grid-column:1/-1}
+}
+@media(max-width:530px){
+ #layout-modes .mode-row{grid-template-columns:1fr;font-size:14px;padding:10px}
+ #layout-modes .mode-blocks span{font-size:13px}
+}
 #layouts .lay-fig,#layouts .lay-flip{--cr:#164b9a;--ec:#046c5a;--ink:#143358;--txt:#364f6a;--rim:#d2deee}
 #layouts .lay-fig{background:white;border:1px solid var(--rim);border-radius:13px;padding:19px 21px;margin:15px 0}
 #layouts .lay-flip{margin:24px 0 13px;scroll-margin-top:8px}
@@ -679,16 +696,26 @@ out+='<div class="study"><small>上层接口接收应用请求，底层 Chunk AP
 endTopic();
 const mappingSrc='https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/fbs/mgmtd/CrEcMappingInfo.h#L8-L20';
 const ecCode=fileReadSrc;
-topic('layouts','1.2','复制链、EC 链与双向转换','一个 512 KiB 的块，怎样从双副本变成 8+2 EC？');
+topic('layouts','1.2','复制链、EC 链与双向转换','同一文件可以按块混用复制与 EC');
 const layoutKey=(n,chain)=>'<div class="lay-block '+(chain?'other':'')+'"><b>C'+n+'</b><span>→ R'+chain+'</span></div>';
 const mirrorNode=(name,role,first)=>'<div class="mirror-node"><b>'+name+' · '+role+'</b><span>C'+first+'</span><span>C'+(first+2)+'</span></div>';
 const mirrorLine=(n,head,tail)=>'<div class="mirror-line '+(n?'other':'')+'"><div class="rname">R'+n+'</div>'+mirrorNode(head,'链头',n)+'<div class="mirror-arrows"><span>写入 →</span><span>← 确认</span></div>'+mirrorNode(tail,'链尾',n)+'</div>';
 const ecTargets='CDEFGHIJKL';
 const fragmentName=i=>i<8?'D'+(i+1):'P'+(i-7);
-out+='<p class="chapter-lead">以普通文件为例。<strong>文件先分块，每块再单独选择冗余方式。</strong> 下图只让 C0 改用 EC，和它同链的 C2 仍保留完整副本。</p>';
+out+='<p class="chapter-lead"><strong>每个块在同一时刻只采用一种有效布局。</strong> 把一个 2 MiB 普通文件分成四个 512 KiB 的块，看看它们可以怎样组合。</p>';
+const fileModes=[
+ ['纯复制链',0,'未启用 EC，或还没有块转码。四个块都在各自的复制链上保存完整副本。'],
+ ['复制与 EC 混用',1,'只有 C0 转成 EC。复制链保存 C0 的布局记录和其余三块的完整副本。'],
+ ['数据块全用 EC',4,'数据片和校验片在 EC 链上，复制链仍保存每块的布局记录（MetaChunk）。']
+];
+out+='<div id="layout-modes" role="list" aria-label="同一普通文件的三种块布局组合">'+fileModes.map(([label,count,desc])=>
+ '<div class="mode-row" role="listitem"><b>'+label+'</b><div class="mode-blocks">'+[0,1,2,3].map(i=>
+ '<span class="'+(i<count?'encoded':'')+'">C'+i+' '+(i<count?'EC':'副本')+'</span>').join('')+'</div><div>'+desc+'</div></div>'
+).join('')+'</div>';
+out+='<p class="mode-note"><b>数据全用 EC 也省不掉复制链。</b> 这三行展示文件在某一时刻的状态。比如从第三行出发，只改写 C0 的 4 KiB，C0 就会转回复制，其余三块仍用 EC。'+ref(7,'论文 §3.5')+'</p>';
 out+=`<div id="replica-layout" class="lay-fig">
 <div class="lay-top"><h4><em>01</em>复制链 · 同一条链上，每个目标存一整份</h4><b>已有机制 · CRAQ</b></div>
-<p>集群预先编好链表。文件创建时确定条带布局，客户端打开文件取得布局后，就能从偏移算出块号和对应的链。这里用两条链交替存放四个块。</p>
+<p>从第一行的纯复制开始。集群预先编好链表，文件创建时确定条带布局。客户端打开文件取得布局后，就能从偏移算出块号和对应的链。这里用两条链交替存放四个块。</p>
 <div class="lay-file"><b>文件 · 2 MiB</b>${[0,1,2,3].map(n=>layoutKey(n,n%2)).join('')}</div>
 <div class="lay-note">↓　按块号分到 R0、R1，各自沿链复制</div>
 ${mirrorLine(0,'A','B')}${mirrorLine(1,'M','N')}
@@ -696,7 +723,7 @@ ${mirrorLine(0,'A','B')}${mirrorLine(1,'M','N')}
 <small>R0 既存 C0 又存 C2。链长 2 表示每块有两个副本，一条链能承载许多块。这里每个字母代表一台机器上的一个存储目标，实际一台机器可参与多条链。</small></div>
 <div id="ec-layout" class="lay-fig">
 <div class="lay-top"><h4><em>02</em>EC 链 · 同一个块，分散到十个目标</h4><b>vnext 新增 · 8+2 示例</b></div>
-<p><strong>原复制链 R0 仍由 A、B 组成。</strong> 3FS 为不同编码规格预先配置 EC 链表。C0 转码后，A、B 各存一份布局记录，里面有 EC 表的编号、版本、起始位置和编码参数。C2 仍有两份完整数据。</p>
+<p>现在只把 C0 转成 EC，得到第二行的混合布局。<strong>原复制链 R0 仍由 A、B 组成。</strong> A、B 各保存一份 C0 的布局记录，里面有 EC 表的编号、版本、起始位置和编码参数。同链的 C2 仍有两份完整数据。</p>
 <div class="lay-meta"><b>复制链 R0</b><div><b>A</b><span>C0 · MetaChunk</span><span>C2 · 完整副本</span></div><div><b>B</b><span>C0 · MetaChunk</span><span>C2 · 完整副本</span></div></div>
 <div class="lay-note">↓　读 C0 时，先从 A 或 B 取布局，结合 EC 链表和路由定位分片</div>
 <div class="lay-ec" aria-label="C 至 J 存八个数据片，K 和 L 存两个校验片">
@@ -725,7 +752,7 @@ out+='<div class="cv-box" id="switch-demo"><div class="row"><h4>转换演示 · 
 '<div class="row"><b id="cv-title"></b><div class="cv-actions"><button id="cv-prev">上一步</button><button id="cv-next">下一步 →</button></div></div><p id="cv-detail" class="cv-detail"></p>'+
 '<div class="cv-legend" id="cv-status" aria-live="polite"></div></div></div>';
 out+='<p class="minor"><b>不必每次都先写两份。</b> 在允许直接写 EC 的配置下，一次完整覆盖 C0 时，客户端可以直接编码并写入分片。块未写满或频繁局部修改时保留副本。降级读只补本次所需的数据，不触发布局回转。</p>';
-out+='<div class="study"><small>'+ref(7,'论文 §3.5')+'　'+link(mappingSrc,'链表映射')+'　'+link(ecCode+'Encode.cc#L402-L530','分片定位与提交')+'　'+link(ecCode+'write.cc#L222-L290','副本写回')+'</small><a href="#ec-decision">模拟几种写入 ↘</a><a href="#conversion-notes">并发与回收细节 ↘</a></div>';
+out+='<div class="study"><small>'+ref(7,'论文 §3.5')+'　'+link(mappingSrc,'链表映射')+'　'+link(ecCode+'BatchWrite.cc#L115-L140','直写条件')+'　'+link(ecCode+'Encode.cc#L402-L530','分片定位与提交')+'　'+link(ecCode+'write.cc#L222-L290','副本写回')+'</small><a href="#ec-decision">模拟几种写入 ↘</a><a href="#conversion-notes">并发与回收细节 ↘</a></div>';
 out+='<p class="minor">下一节转到 KV 缓存。它和普通文件有一个区别，副本和 EC 两种布局都保留 KvMetaChunk，开源客户端默认先查它再取数。</p>';
 endTopic();
 topic('api-compare','1.3','从前缀匹配到生成回答','一次追问，谁查前缀，谁把 KV 送进显存？');
