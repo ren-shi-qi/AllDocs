@@ -233,13 +233,44 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 .hand-title>b{color:#5d4097;background:#f1ebfe;border-radius:5px;font-size:14px;padding:4px 9px}
 .hand-title h3{font-size:21px;margin:0}
 .handoff>p{font-size:16px;margin:12px 0 16px;max-width:none}
-.hand-path{--ink:#134ca1;--wash:#e8f1ff;display:grid;grid-template-columns:1.32fr 1fr .84fr 1.34fr .84fr 1fr;gap:8px;align-items:center;margin:9px 0}
-.hand-path.bypass{--ink:#056855;--wash:#e1f6ef}
-.hand-path small{font-size:13px;line-height:1.4;margin:0}
-.hand-path strong,.hand-path i{color:var(--ink)}
-.hand-path span{font-size:15px;text-align:center;background:var(--wash);color:var(--ink);font-weight:bold;padding:11px 4px;border-radius:6px}
-.hand-path i{text-align:center;font-style:normal;line-height:1.5;font-size:13px}
-.hand-path i:after{content:"";background:var(--ink);display:block;height:10px;clip-path:polygon(0 41%,90% 41%,90% 0,100% 50%,90% 100%,90% 59%,0 59%)}
+.handoff{container-type:inline-size}
+.hand-path{--ink:#174fa7;--wash:#edf4ff;--edge:#aac6ed;margin:16px 0;color:var(--ink);line-height:1.5}
+.hand-path.bypass{--ink:#056855;--wash:#ebf8f4;--edge:#93cebd;border-top:1px solid #dce5ef;padding-top:14px}
+.hp-label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:17px;font-weight:bold}
+.hp-label span{font-size:14px;color:#415b75;font-weight:400}
+.hp-label b{color:var(--ink);font-size:16px;margin-right:12px}
+.hp-line{display:grid;align-items:center;grid-template-columns:1fr .86fr 8fr;gap:7px;margin-top:16px}
+.hp-host{display:grid;grid-template-columns:1fr .52fr 1fr .52fr 1fr .52fr 1fr;gap:6px;align-items:center;position:relative;border:1px solid var(--edge);padding:19px 11px 12px;border-radius:10px}
+.hp-host:before{content:"计算节点 B";position:absolute;left:12px;top:-11px;background:white;padding:0 6px;font-size:13px;font-weight:bold}
+.hp-box{display:grid;align-content:center;gap:3px;min-height:67px;text-align:center;border-radius:7px;background:var(--wash);color:var(--ink);font-size:15px;font-weight:bold}
+.hp-line>.hp-box{color:#2d4a6c;background:#edf1f6}
+.hp-line>.hp-box,.hp-line>.hp-arrow{margin-top:7px}
+.hp-box.hp-nic{color:white;background:var(--ink)}
+.hp-box.hp-ram{color:#814906;background:#fff0d8}
+.hp-box span{font-weight:400;font-size:13px}
+.hp-arrow{display:grid;gap:3px;font-size:13px;text-align:center;color:var(--ink)}
+.hp-arrow:after{content:"";background:currentColor;height:10px;clip-path:polygon(0 40%,calc(100% - 9px) 40%,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,calc(100% - 9px) 60%,0 60%)}
+.hp-arrow.hp-direct{grid-column:2/-2}
+.hp-note{display:block;margin:10px 0 0;font-size:14px;line-height:1.6;color:#405b74}
+@container (max-width:880px){
+ .hp-line{grid-template-columns:80px 70px 1fr;gap:5px}
+ .hp-host{padding:17px 6px 10px;gap:4px}
+ .hp-box{font-size:14px}.hp-arrow,.hp-box span{font-size:12px}
+}
+@container (max-width:745px){
+ .hp-label{display:grid;font-size:16px}
+ .hp-label span,.hp-label b{font-size:13px}
+ .hp-label b{margin-right:8px}
+ .hp-line,.hp-host{grid-template-columns:1fr;gap:0}
+ .hp-line{margin-top:8px}
+ .hp-host{padding:16px 8px 8px;margin-top:12px}
+ .hp-box{display:flex;justify-content:space-between;align-items:center;padding:7px 11px;min-height:37px;gap:6px}
+ .hp-line>.hp-box,.hp-line>.hp-arrow{margin:0}
+ .hp-arrow,.hp-arrow.hp-direct{grid-column:auto;display:flex;align-items:center;gap:8px;margin-left:14px;min-height:29px}
+ .hp-line>.hp-arrow{margin-left:23px}
+ .hp-arrow:after{order:-1;height:23px;width:10px;clip-path:polygon(40% 0,60% 0,60% 70%,100% 70%,50% 100%,0 70%,40% 70%)}
+ .hp-note{font-size:13px}
+}
 .hand-caption{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid var(--l);padding-top:12px;margin-top:18px;font-size:15px}
 .hand-caption b{display:block;color:#154d98}
 .hand-caption div+div b{color:#056855}
@@ -265,8 +296,6 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
  .j-event{grid-template-columns:34px 120px minmax(0,1fr) 124px;gap:9px}
  .j-owner,.j-value,.j-event>div:nth-child(3){font-size:15px}
  .j-value{padding:7px 4px}
- .hand-path{grid-template-columns:1.2fr 1fr .8fr 1.25fr .8fr 1fr}
- .hand-path span{font-size:14px}
  #story .summary-rows>div{grid-template-columns:119px 1fr 1fr;gap:12px}
 }
 @media(max-width:750px){
@@ -284,10 +313,6 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
  .j-event small{font-size:12px}
  .j-event>div:nth-child(3){grid-area:2/2/3/4}
  .journey .pick button{padding:6px 9px;font-size:13px}
- .hand-path{grid-template-columns:1fr .9fr 1.33fr .9fr 1fr;gap:5px}
- .hand-path>div{grid-column:1/-1;margin-top:7px}
- .hand-path span,.hand-path i{font-size:12px;line-height:1.4}
- .hand-path span{display:grid;align-items:center;min-height:62px}
  .hand-caption{grid-template-columns:1fr;gap:10px;font-size:14px}
  .handoff>p{font-size:14px}
  #story .summary-rows>div{grid-template-columns:1fr;gap:6px;padding:12px 14px}
@@ -306,7 +331,7 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 #story .j-event.skipped>div:nth-child(3)>strong{color:#5a6b7d}
 #story .handoff>p b{color:#53378b}
 #appendix #prefix-notes code{overflow-wrap:anywhere}
-@media(max-width:380px){#story .journey .pick{display:grid;grid-template-columns:1fr 1fr;width:100%}#story .j-event small{font-size:11px}.j-event .j-value{font-size:13px}.j-blocks div{font-size:11px}.hand-path>span:last-child{word-break:normal}}
+@media(max-width:380px){#story .journey .pick{display:grid;grid-template-columns:1fr 1fr;width:100%}#story .j-event small{font-size:11px}.j-event .j-value{font-size:13px}.j-blocks div{font-size:11px}}
 @media print{#appendix details:not([open]){display:none!important}#appendix .aid-section,#appendix .return,#close-refs{display:none!important}}
 #key-example{display:grid;grid-template-columns:1fr 1.4fr 1.2fr;margin:14px 0 5px;padding:14px 0;background:#eff9f6;border:1px solid #c4e5db;border-radius:10px}
 #key-example{scroll-margin-top:15px}
@@ -1026,12 +1051,35 @@ out+=`<div class="journey" id="api-paths">
 </div>`;
 out+=`<div class="handoff" id="gpu-path">
  <div class="hand-title"><b>命中时 · 第 4 步</b><h3>为什么先写共享内存，而不直接用 GDS？</h3></div>
- <p><b>共享内存让取数进程提前读，引擎按层接收。</b> 假设 GPU 在算第 5 层，第 6 层的目标显存还没空出来，取数进程仍可先把数据放进主机内存，等引擎需要时再搬入显存。</p>
- <div class="hand-path deployed"><div><strong>DeepInfer 已部署</strong><small>主机暂存，按层搬运</small></div>
- <span>3FS 存储</span><i>跨网一次</i><span>主机共享内存</span><i>本机 GDR</i><span>GPU 显存</span></div>
- <div class="hand-path bypass"><div><strong>远端 GDS 对照</strong><small>假设存储栈支持直通</small></div>
- <span>3FS 存储</span><i>跨网一次</i><span>计算节点网卡</span><i>PCIe</i><span>GPU 显存</span></div>
- <div class="hand-caption"><div><b>共享内存多一次写入和读出</b>第二段用 GDR 让网卡在本机搬到显存，无需再次跨网。这里的共享内存连接取数进程和引擎，KV 客户端不经过 USRBIO。</div><div><b>GDS 直通省去主机中转</b>也支持异步读，但需要备好显存并适配存储接口。官方没有披露是否试过 GDS，也没有两条路径的对测结果。</div></div>
+ <p><b>计算节点 B 的网卡参与两次，同一份 KV 只跨机传一次。</b>第一次接收远端数据，写入共享内存。第二次在 B 内部读回这些数据，用 GDR 送入显存。</p>
+ <div class="hand-path deployed">
+  <div class="hp-label">DeepInfer · 已部署<span><b>网卡参与 2 次</b>PCIe 3 段 · 主机内存 1 写 1 读</span></div>
+  <div class="hp-line">
+   <div class="hp-box">3FS 存储<span>远端 KV</span></div><div class="hp-arrow">跨机 1 次</div>
+   <div class="hp-host" role="group" aria-label="计算节点 B">
+    <div class="hp-box hp-nic">网卡第 1 次<span>接收远端 KV</span></div>
+    <div class="hp-arrow">PCIe 写入</div>
+    <div class="hp-box hp-ram">主机共享内存<span>DRAM 暂存</span></div>
+    <div class="hp-arrow">PCIe 读回</div>
+    <div class="hp-box hp-nic">网卡第 2 次<span>本机 GDR 搬运</span></div>
+    <div class="hp-arrow">PCIe 写入</div>
+    <div class="hp-box">GPU 显存<span>HBM</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="hand-path bypass">
+  <div class="hp-label">远端 GDS 直通 · 假设对照<span><b>网卡参与 1 次</b>PCIe 1 段 · 主机内存无中转</span></div>
+  <div class="hp-line">
+   <div class="hp-box">3FS 存储<span>远端 KV</span></div><div class="hp-arrow">跨机 1 次</div>
+   <div class="hp-host" role="group" aria-label="计算节点 B">
+    <div class="hp-box hp-nic">网卡仅 1 次<span>接收远端 KV</span></div>
+    <div class="hp-arrow hp-direct">PCIe 直写显存，跳过主机内存</div>
+    <div class="hp-box">GPU 显存<span>HBM</span></div>
+   </div>
+  </div>
+ </div>
+ <small class="hp-note">只统计计算节点侧的有效数据搬运。两次操作是否复用同一张网卡，官方未说明。跨机次数按同一份数据的传输路径计算，多个分片可并行读取。</small>
+ <div class="hand-caption"><div><b>为什么先放在共享内存？</b>即使目标显存还在使用，独立进程也能提前取回 KV。引擎再按层加载，例如在计算第 5 层时，用 GDR 把第 6 层的 KV 搬入显存。这里的共享内存连接取数进程与引擎，KV 客户端不经过 USRBIO。</div><div><b>GDS 直通需要什么条件？</b>GDS 也能异步读，省去主机内存中转。前提是存储栈支持直通，且预取时已有可写的目标显存。DeepInfer 没有披露是否评测过 GDS，也没有给出两条路径的端到端性能对比。</div></div>
  </div>`;
 out+='<div class="study"><small>'+link(qa,'DeepInfer 部署说明')+'　'+link('https://docs.nvidia.com/gpudirect-storage/overview-guide/index.html','GDS 直通')+'　'+ref(10,'论文 §6.2')+'　'+link(kvReadSrc+'KvCacheRead.cc#L306-L385','KV 读取分支')+'</small><a href="#gds-detail">查看 PCIe 流量与 GDR 细节 ↘</a></div>';
 endTopic();
@@ -1293,24 +1341,24 @@ const gpuRoute=direct=>`<div class="gpu-route ${direct?'gds':''}">
 <div class="gpu-trade">${direct?'<b>直接写入指定的 GPU 缓冲区</b><span>省去主机中转。提前读取时，需要为在途数据留出可写的显存空间。</span>':'<b>提前取回，按层送入 GPU</b><span>取数进程先写共享内存。引擎按计算进度读同一份数据，代价是多一次主机写入和读出。</span>'}</div>
 <div class="gpu-source">远端存储　·　1 GiB KV</div>
 <div class="gpu-net">↓　跨网络 1 次　·　进入计算节点</div>
-<div class="gpu-node">网卡 ① <span>接收远端数据</span></div>
+<div class="gpu-node">网卡第 1 次 <span>接收远端数据</span></div>
 ${direct?`<div class="gpu-leg bypass"><span>PCIe ①<br>1 GiB</span><b>网卡直接写显存<br>跳过主机内存</b></div>`:
 `<div class="gpu-leg"><span>PCIe ① · 1 GiB</span><b>写入主机内存</b></div>
 <div class="gpu-node dram">共享内存 DRAM <span>1 次写入 ＋ 1 次读出</span></div>
 <div class="gpu-leg"><span>PCIe ② · 1 GiB</span><b>网卡读回数据</b></div>
-<div class="gpu-node">网卡 ② <span>本地搬运，用 GDR 访问显存</span></div>
+<div class="gpu-node">网卡第 2 次 <span>本机 GDR 搬运</span></div>
 <div class="gpu-leg"><span>PCIe ③ · 1 GiB</span><b>写入显存</b></div>`}
 <div class="gpu-node hbm">GPU 显存 HBM <span>收到 1 GiB</span></div>
 <div class="gpu-totals"><div><b>${direct?'1 次':'2 次'}</b><small>网卡参与</small></div><div><b>${direct?'1 GiB':'3 GiB'}</b><small>PCIe 搬运合计</small></div><div><b>${direct?'0':'2 GiB'}</b><small>主机内存读写</small></div></div>
 </div>`;
 item('ext','既然 GDS 能直达显存，为什么 DeepInfer 先写共享内存？',
 '<div class="gpu-explain"><p><b>共享内存让取数进程和推理引擎按各自的节奏工作。</b> 独立进程异步从 3FS 取回 KV，推理引擎里的线程从同一块主机内存逐层搬进显存，尽量让搬运和前向计算同时进行。</p>'+
-'<p><b>工程示例</b>　假设 GPU 正在算第 5 层，第 6 层的目标显存还在使用。左图可以先把第 6 层的 KV 留在主机内存。右图若要同时预取，就得另备可写的显存，或者等原来的位置可用。若目标显存早已备好，直通能少搬数据。</p>'+
-'<small>DeepInfer 公开了左图的流程和逐层重叠目标。上面的显存复用场景用来解释取舍，公开资料没有说明是否评测过 GDS，也没有给出两条路径的端到端对照结果。</small></div>'+
+'<p><b>工程示例</b>　假设 GPU 正在算第 5 层，第 6 层的目标显存还在使用。取数进程可以先把第 6 层的 KV 留在主机内存。GDS 直通若要同时预取，就得另备可写的显存，或者等原来的位置可用。若目标显存早已备好，直通能少搬数据。</p>'+
+'<small>DeepInfer 公开了先取数再逐层搬入的流程，目标是让搬运和计算重叠。上面的显存复用场景用来解释取舍，公开资料没有说明是否评测过 GDS，也没有给出两条路径的端到端对照结果。</small></div>'+
 '<div class="board"><h4>同样从远端读 1 GiB，区别在于数据先落在哪里</h4><small>按公开流程推算的有效数据流量，非硬件计数器实测。两条路径均假设只从远端取数一次。</small>'+
 '<div class="gpu-routes">'+gpuRoute(false)+gpuRoute(true)+'</div>'+
-note('<b>两条路径都只跨网络取一次。</b> 左图网卡第二次参与的是本机内存到显存的搬运。右图少了主机内存这一站，也可能用到 GDR。')+
-'<small>图中 ①、② 标记网卡的两次工作，不代表两张物理网卡。官方未说明是否复用同一张卡或具体的本机回环方式。PCIe 按端点间的数据搬运段计数，主机内存按读写字节计数，两者有重叠，不能相加。忽略协议、冗余片、重试和存储端内部 I/O。3 段搬运不代表同一条链路承载 3 倍流量或延迟增加到 3 倍。</small></div>'+
+note('<b>两条路径都只跨网络取一次。</b> 已部署路径中，网卡第二次参与的是本机内存到显存的搬运。GDS 直通省去了主机内存中转，也可能用到 GDR。')+
+'<small>网卡参与次数按计算节点上的工作阶段统计。官方未说明是否复用同一张卡或具体的本机回环方式。PCIe 按端点间的数据搬运段计数，主机内存按读写字节计数，两者有重叠，不能相加。忽略协议、冗余片、重试和存储端内部 I/O。3 段搬运不代表同一条链路承载 3 倍流量或延迟增加到 3 倍。</small></div>'+
 '<div class="gpu-why"><h4>看图时容易混淆的两个问题</h4>'+
 pair('<b>为什么第二段用 GDR？</b>DeepInfer 报告 CUDA 拷贝引擎处理细粒度 KV 时表现不佳。改用 RDMA 网卡搬运，可充分利用 PCIe 带宽，也不占用 GPU 计算单元（SM）。这项观察只涉及第二段。','<b>把 GDR 换成 GDS 就能直通吗？</b>GDR 让网卡访问显存。GDS 直通还需要存储栈支持把数据直接交给 GPU。3FS 专用客户端按缓存键读块，标准 cuFile 按文件句柄和偏移读，接入时还要解决接口和缓冲区的衔接。')+
 '<p><b>如何判断哪条更适合？</b>　GDS 也支持异步读取。让两条路径处理相同的 KV 块、并发量和显存预算，再比较 GPU 等待数据的时间、主机与显存的峰值占用、首个 token 的 P99 延迟。仅凭少两段 PCIe 搬运无法判断端到端收益。</p></div>'+
@@ -1541,8 +1589,8 @@ function renderRequest(mode){
  write('read',count?'先查复制链上的 KvMetaChunk，再并行取 EC 分片':'跳过历史块读取');
  write('return',count?'示例采用 4+2 EC。存储节点查本地 RocksDB 并返回分片。若缺数据片，B 取足 4 片即可解码。':'本轮仍可能写入新块，此处只统计从共享池取回的历史数据。');
  value('size',fmt(count*112)+' KiB','压缩块数据量');
- write('copy',count?'先异步读到主机共享内存，再逐层搬进显存':'无需把旧 KV 搬进显存');
- write('layer',!count?'本轮跳过缓存加载。':replay?'压缩块仍按原路径加载。SWA 快照缺失，编码器会额外重放命中末尾的 128 个 token。':'引擎逐层加载压缩块。本例的 SWA 快照可用，必要时可从原计算节点拉取。');
+ write('copy',count?'网卡参与两次，先接收 KV 到共享内存，再用 GDR 逐层送入显存':'无需把旧 KV 搬进显存');
+ write('layer',!count?'本轮跳过缓存加载。':replay?'压缩块仍按原路径加载。SWA 快照缺失，编码器会额外重放命中末尾的 128 个 token。':'第二次搬运在 B 内部完成。本例的 SWA 快照可用，必要时可从原计算节点拉取。');
  value('local',count?(replay?'SWA 缺失':'SWA 命中'):'跳过','窗口状态');
  write('compute',replay?'重放末尾 128 个 token，同时处理新增 256 个 token':'处理 '+fmt(fresh)+' 个未命中 token，再生成回答');
  value('work',fmt(fresh+replayN)+' tokens','编码器处理量');
