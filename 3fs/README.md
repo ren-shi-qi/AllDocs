@@ -26,7 +26,7 @@
 | USRBIO | 已打开的文件、偏移和批量请求 | 打开仍经过 FUSE，数据请求经共享队列 Ior 提交，文件内容放入共享缓冲区 Iov。 |
 | KV Cache Client | 先选缓存表，再按缓存键读写 | 客户端按表配置和缓存键定位复制链，通过 Chunk API 访问存储，跳过普通文件目录和 inode。 |
 
-**缓存表选范围，缓存键选块。** 例如在 `demo` 表中读取第 2 个压缩块。每块对应 128 个 token，论文 §6.2 用前 256 个 token 的前缀哈希和 KV 类型共同标识这个块。正文把它的缓存键简写为 K2。表名和 K2 都是示意。
+**部署时给缓存表命名。** 管理服务 mgmtd 下发 `kvcache.table_configs`，应用用 `open_table("demo")` 打开已配置的表。表名既选择复制链表配置，也参与哈希。多个缓存表可以共用一张复制链表。以读取第 2 个压缩块为例。每块对应 128 个 token，论文 §6.2 用前 256 个 token 的前缀哈希和 KV 类型共同标识这个块。正文把它的缓存键简写为 K2。表名和 K2 都是示意。
 
 [开源客户端](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/lib/README.md#usage)用 `open_table` 选择可复用的缓存表。每项读请求带一个 [BlobKey](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/lib/KvCacheLib.h#L20-L35)，包含对象键 `key`、根键 `root` 和树中深度 `depth`。公开接口未规定生产系统如何编码前缀哈希和 KV 类型。
 
@@ -40,7 +40,7 @@ chainId = chains[i]
 
 N 为复制链表的链数，M 为每棵树可用的链数（`chains_per_tree`），`%` 表示取余。选链只用到表名、根键、对象键和配置，`depth` 不参与 hash_v1 的计算。
 
-演示用表名 `demo`、根键 `root0` 和对象键 `K2`。当 N = 8、M = 4 时，起点为 6，偏移为 3。下标依次经过 6 → 7 → 0 → 1，得到 `i = (6 + 3) % 8 = 1`。示例链表里 `chains[1] = 20`，客户端根据集群路由向复制链 20 请求 KvMetaChunk。这里使用示例字符串的实际哈希值，链 ID 是演示用的编号。
+**根键和对象键由引擎提供。** 示例中 K1 是根块，根键和对象键均为 K1，深度为 0。后续 K2、K3 共享根键 K1。K3 的父块是 K2，深度是 2。K2 的对象键要区分前 256 个 token 的上下文及 KV 类型，数据只覆盖第 129～256 个 token。生产系统的前缀树划分和键编码未完全公开。
 
 ### 1.2　复制链、EC 链与双向转换
 
@@ -94,6 +94,25 @@ N 为复制链表的链数，M 为每棵树可用的链数（`chains_per_tree`�
 普通文件转成 EC 时，数据已写入分片。复制链[原子移除 DataChunk 并写入 MetaChunk](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/storage/blob/Encode.cc#L502-L518)，布局记录只占用实际序列化内容所需的内联空间。
 
 KV 的两种布局都要用 KvMetaChunk 描述对象。副本布局的 [KvMetaChunk 和 KvDataChunk](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/KvCacheBlobMeta.h#L44-L51) 由不同的 Chunk ID 前缀区分（0x11 和 0x10）。元数据默认上限为 4 KiB。开源客户端默认先查状态，也可配置同批试读副本数据。[用 EC 覆盖已有 KV 副本](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/KvCacheWrite.cc#L619-L722)时，旧记录移除到新记录提交之间，该键可能暂时不可见。
+
+**交互图 06 · 从缓存键到物理 SSD**
+
+用[官方五节点部署示例](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/deploy/data_placement/README.md#add-erasure-coding-ec)演示全局映射。这里采用三副本和 3+2 EC。表名、键、成员顺序与片序是教学示例，和上面的 V4.1-Flash 4+2 分开理解。
+
+| 步骤 | 点击 K2 时发生什么 |
+| --- | --- |
+| 选择表 | `demo` 指向复制链表 1。共有 160 条链，每棵树的范围为 4 条。 |
+| 根键定起点 | `H(K1) % 160 = 80`，可选下标 80～83。 |
+| 对象键定偏移 | `H(K2) % 4 = 3`，得到下标 83。在对应复制链上读取 KvMetaChunk，确认类型为 EC。 |
+| 找 EC 组 | 2 条复制链映射到 1 个 EC 组。下标 82、83 都对应组 41，取 83 ÷ 2 的整数部分。 |
+| 找 5 个分片目标 | EC 链表 2 中，每组 5 条单目标链。41 × 5 = 205，对应下标 205～209。图中所有下标从 0 开始。 |
+| 共用物理盘 | 示例中每台主机有 16 块 SSD，每块盘上有 6 个复制目标、5 个 EC 目标。复制链和分片组可落在同一物理盘的不同目标上。 |
+
+**为什么是 SSD 8？** [五节点部署的链表顺序](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/deploy/data_placement/docs/chain_table_layout.md#how-chains-are-ordered)按盘号排列。五台机器的同号盘对应 10 条复制链和 25 个 EC 目标。83 除以 10 取整为 8，205～209 各除以 25 取整也为 8。各节点的 SSD 8 是各自机器上的物理盘。
+
+切换 K2 和 K4，它们落在不同复制链上，却可以共用 EC 组 41。模拟节点 A 的 SSD 8 故障，观察 K2 同时少一份布局记录和一个数据片，K4 只少一个数据片。仍需能读到有效布局，并取得至少三个有效分片。
+
+[开源 KV 客户端](https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/client/kvcache/KvCacheClient.cc#L248-L261)还支持按对象记录 EC 组。KV 使用 EC 且 `ec_groups` 为空时才按全局映射推算。两种方式均使用预先建立的链表。
 
 ### 1.3　从前缀匹配到生成回答
 
@@ -178,6 +197,25 @@ KV 的两种布局都要用 KvMetaChunk 描述对象。副本布局的 [KvMetaCh
 | 观测到的保留时间下界 | API 至少 2.7 天，聊天至少 7.7 天 | 特定观测期的下界，无法据此承诺固定有效期 |
 
 ## 附录 · 按需查阅
+
+### 全闪集群的单节点硬件配置
+
+论文 §5.1、§6.2 的 240 节点通用池和 300 节点 KV 池采用相同的存储服务器。官方五节点演示的磁盘数与生产配置不同。
+
+| 组件 | 配置 | 单台合计 |
+| --- | --- | --- |
+| CPU | 1 × AMD EPYC 9A85 | 96 核 |
+| 内存 | 12 × 96 GB DDR5-6400 | 1,152 GB |
+| NVMe SSD | 20 × 30.72 TB PCIe 5.0 ×4 | 614.4 TB 原始容量 |
+| RDMA 网卡 | 2 × 400 Gbps Mellanox ConnectX-7，RoCE | 800 Gbps 标称单向带宽 |
+
+### 七节点三副本下的 BIBD 与 FDS
+
+[微软 FDS §3.3](https://www.usenix.org/system/files/conference/osdi12/osdi12-final-75.pdf#page=6)先列磁盘对，再为三副本补入符合故障域要求的第三个目标。忽略故障域、每个无序对一行，7 个目标有 21 行。3FS 表 4 的 BIBD 示例用 7 条链覆盖 21 对，每条链恰好覆盖 3 个不同的对，每对只出现一次。
+
+选择 A 时，AB、AC、AD、AE、AF、AG 在 FDS 初始表中占 6 行，在 BIBD 示例中由 ABC、EAD、FGA 三条链覆盖。两者都存三份数据。固定链长和共现次数，BIBD 表项数依然随节点数平方增长。这个比例不能直接推广到任意规模。
+
+### 其他材料
 
 - **原理**　论文图 1、首版与 vnext 对照、文件与块元数据、转换冲突与回收、SWA 重放、GDR 与 GDS、打孔淘汰、Mooncake 适配器。
 - **可靠性**　链顺序调整、BIBD 分流、解码与修复成本、元数据故障域。

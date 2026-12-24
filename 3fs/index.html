@@ -335,49 +335,101 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 @media print{#appendix details:not([open]){display:none!important}#appendix .aid-section,#appendix .return,#close-refs{display:none!important}}
 #key-example{display:grid;grid-template-columns:1fr 1.4fr 1.2fr;margin:14px 0 5px;padding:14px 0;background:#eff9f6;border:1px solid #c4e5db;border-radius:10px}
 #key-example{scroll-margin-top:15px}
-#hash-v1{margin:15px 0 10px;border:1px solid #d1dfec;border-radius:12px;padding:16px 18px;background:#fff;color:#183659;scroll-margin-top:15px}
-#hash-v1 .row{gap:9px;flex-wrap:wrap}
-#hash-v1 h4{font-size:19px;margin:0}
-#hash-v1 p{max-width:none;font-size:15px;line-height:1.6;margin:9px 0}
-#hash-v1 .pick button{padding:6px 13px}
-#hash-v1 code{font:600 15px/1.5 Consolas,monospace;color:#113e77}
-.hash-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
-.hash-steps>div{background:#f1f5fc;border-radius:7px;padding:10px 13px;display:grid;gap:3px}
-.hash-steps b{font-size:15px;color:#1a5098}
-.hash-steps span{color:#415a75;font:14px/1.5 Consolas,monospace}
-.hash-steps>div:last-child{background:#e2f5ee}
-#hash-v1 .hash-steps>div:last-child>*{color:#006753}
-.hash-slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
-.hash-slots>div{background:#f1f4f7;color:#53677d;border:1px solid transparent;border-radius:6px;display:grid;text-align:center;padding:5px 1px;gap:1px;font-size:13px}
-.hash-slots>div.candidate{background:#edf4ff;color:#18488d;border-color:#c8ddfc}
-.hash-slots>div.selected{background:#006c59;color:white;border-color:#006c59}
-.hash-slots b{font:700 15px/1.45 Arial;color:inherit}
-#hash-result{display:block;color:#065e50;font-weight:600;font-size:15px;line-height:1.55;margin-top:10px}
-#hash-v1 small{margin:6px 0 0;line-height:1.65;font-size:14px}
-#hash-v1 small a{white-space:nowrap}
-@media(max-width:900px){
- .hash-steps{grid-template-columns:1fr;gap:6px}
- .hash-steps>div{grid-template-columns:1fr 1.25fr 1.5fr;align-items:center}
+/* One request through the cached CR table, EC mapping and shared disks. */
+#hash-v1{--cr:#174e9b;--ec:#006a58;--dim:#4b647e;scroll-margin-top:16px;margin:17px 0 8px;border:1px solid #c6d7e9;padding:18px 20px;background:#fff;border-radius:13px;line-height:1.54}
+#hash-v1 .pick{gap:4px;flex-wrap:wrap}
+#hash-v1 .pick button{font-size:14px;padding:6px 12px}
+#hash-v1 .route-intro{font-size:15px;margin:10px 0 12px}
+#hash-v1 small{margin:0;line-height:1.55;color:#49627c;font-size:13px}
+#hash-v1 .rt-hints{margin-top:10px}
+.rt-inputs{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:22px}
+.rt-inputs>div{position:relative;background:#eff5fd;padding:10px 14px;border-radius:8px;display:grid;align-content:start;gap:3px}
+.rt-inputs>div+div:before{content:"→";position:absolute;right:100%;width:22px;top:50%;transform:translateY(-50%);text-align:center;color:var(--cr);font-size:18px}
+.rt-inputs b{font-size:15px;color:var(--cr)}
+.rt-inputs span{font-size:14px;color:#3b5772}
+#hash-v1 .rt-inputs code{font:600 15px/1.5 Consolas,monospace;color:#123764}
+#hash-v1 .rt-step{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 13px;font-size:15px;margin:12px 0 7px}
+#hash-v1 .rt-step b{color:#173657;font-size:16px}
+#hash-v1 .rt-step output{font-weight:bold;color:var(--cr)}
+.rt-buckets{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rt-slots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.rt-slot,.rt-ec{border:1px solid #d8e2ef;border-radius:7px;background:#f3f6fa;color:#4f637c;font-size:14px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:7px 4px;gap:0 12px;text-align:center}
+.rt-slot b,.rt-ec b{font-size:16px;color:inherit}
+.rt-slot.selected{background:var(--cr);border-color:var(--cr);color:#fff}
+.rt-branch{height:24px;position:relative;--join:#9daebf}
+.rt-branch:before{content:"";position:absolute;top:0;left:25%;right:25%;height:10px;border:solid var(--join);border-width:0 2px 2px;border-radius:0 0 5px 5px}
+.rt-branch:after{content:"";width:10px;height:14px;background:var(--join);clip-path:polygon(40% 0,60% 0,60% 50%,100% 50%,50% 100%,0 50%,40% 50%);position:absolute;bottom:0;left:calc(50% - 5px)}
+.rt-chosen .rt-branch{--join:var(--ec)}
+.rt-chosen .rt-ec{color:var(--ec);background:#def6ed;border-color:#69b9a5}
+#hash-v1 #route-explain{display:block;font-size:15px;margin:10px 0 0;color:#213f61}
+#hash-v1 #route-explain b{color:var(--ec)}
+#hash-v1 .rt-disks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.rt-host{background:#f3f6fa;border:1px solid #cddeee;border-radius:9px;text-align:center;padding:6px 7px 7px}
+.rt-host>strong{display:block;font-size:15px;color:#19324f}
+.rt-drive{margin-top:4px;background:white;border:1px solid #bbcde0;border-radius:7px;padding:3px 6px 6px;display:grid;gap:5px}
+.rt-drive>span{font-size:12px;color:#4a6380;letter-spacing:.05em}
+.rt-target{display:grid;align-content:center;font-size:13px;line-height:1.45;padding:5px 0;min-height:49px;border-radius:5px}
+.rt-target b{font-size:14px;color:inherit}
+.rt-target.cr{background:#e2edff;color:var(--cr)}
+.rt-target.blank{background:#f3f6fa;color:#677d93}
+.rt-target.ec{background:#dbf4ea;color:#00604e}
+.rt-target.parity{background:#fff0d6;color:#81490a}
+.rt-host.down{background:#fff1f0;border-color:#db8677}
+.rt-host.down>strong{color:#ae3927}
+.rt-host.down .rt-target{background:repeating-linear-gradient(135deg,#fff1ef 0 5px,#f8ddd8 5px 8px);color:#97301d;text-decoration:line-through}
+.rt-foot{display:flex;align-items:center;gap:8px 14px;margin:11px 0 0;background:#eff5fb;padding:9px 12px;border-radius:8px;font-size:14px}
+.rt-foot button{flex:none;color:#9e3525;border:1px solid #e4aca4;border-radius:6px;padding:6px 12px;background:#fff;font-size:14px;font-weight:bold}
+.rt-foot button[aria-pressed="true"]{background:#9e3525;color:white}
+#hash-v1 button:focus-visible,#fds-bibd button:focus-visible{outline:3px solid #996313;outline-offset:2px}
+@media(max-width:960px){
+ #hash-v1{padding:14px}
+ .rt-inputs>div{padding:9px}
+ #hash-v1 .rt-disks{gap:5px}
+ .rt-host{padding:5px 4px}
+ .rt-drive{padding:3px 3px 5px}
+ .rt-target b{font-size:13px}
 }
-@media(max-width:700px){
- #hash-v1{padding:12px}
- #hash-v1 h4{font-size:17px}
- .hash-steps>div{grid-template-columns:1fr 1fr;gap:2px;padding:9px}
- .hash-steps span{grid-column:1/-1}
- .hash-slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:810px){
+ .rt-inputs{grid-template-columns:1fr;gap:6px}
+ .rt-inputs>div{grid-template-columns:1fr auto;align-items:center;gap:2px 6px}
+ .rt-inputs span{grid-row:2;grid-column:1/-1}
+ .rt-inputs>div+div:before{display:none}
+ .rt-foot{align-items:flex-start;flex-direction:column}
+ #hash-v1 .rt-disks{grid-template-columns:1fr}
+ .rt-host{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;padding:5px}
+ .rt-host>strong{font-size:14px}
+ .rt-drive{grid-template-columns:55px 1fr 1fr;align-items:center;padding:5px;margin:0}
+ .rt-drive>span{font-size:12px;letter-spacing:0}
+ .rt-target{padding:3px 0;min-height:44px}
+ .rt-slot,.rt-ec{font-size:13px}
+ .rt-slot b,.rt-ec b{font-size:14px}
 }
-@media(max-width:470px){
- .hash-steps>div{grid-template-columns:auto 1fr;padding:7px 9px}
- #hash-v1 .hash-steps code{text-align:right;font-size:13px}
- .hash-steps b,.hash-steps span{font-size:13px}
- #hash-v1 .pick button{padding:6px 10px}
- #hash-v1 p,#hash-result{font-size:14px}
- .hash-slots>div,.hash-slots b{font-size:12px}
+@media(max-width:560px){
+ #hash-v1{padding:11px}
+ #hash-v1 .route-intro,#hash-v1 .rt-step,#hash-v1 #route-explain{font-size:14px}
+ #hash-v1 .rt-step b{font-size:15px}
+ #hash-v1 .rt-inputs code{font-size:13px;overflow-wrap:anywhere}
+ .rt-inputs b{font-size:14px}
+ .rt-inputs span{font-size:13px}
+ .rt-buckets{gap:6px}
+ .rt-slots{gap:4px}
+ .rt-slot,.rt-ec{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px}
+ .rt-slot b,.rt-ec b{font-size:13px}
+ .rt-host{grid-template-columns:53px minmax(0,1fr);padding:4px}
+ .rt-drive{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px}
+ .rt-drive>span{grid-column:1/-1;line-height:1.2}
+ .rt-target{font-size:12px;min-height:41px}
+ .rt-target b{font-size:12px;overflow-wrap:anywhere}
 }
-@media(max-width:360px){
- .hash-steps>div{grid-template-columns:1fr}
- #hash-v1 .hash-steps code{text-align:left}
+@media(max-width:400px){
+ .rt-inputs>div{grid-template-columns:1fr}
+ .rt-inputs span{grid-row:auto}
+ .rt-host{grid-template-columns:45px minmax(0,1fr)}
+ .rt-host>strong{font-size:12px}
+ .rt-slot b{font-size:12px}
+ .rt-target b{font-size:11px}
 }
+@media print{#hash-v1,.rt-disks,.rt-inputs,.rt-buckets{break-inside:avoid}}
 #ec-settings,#kv-key-code{scroll-margin-top:130px}
 .mode-note a{display:inline-block}
 #key-example>div{padding:0 17px;font-size:15px;line-height:1.58;color:#304e64}
@@ -666,6 +718,46 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
  #core-guide .core-links{margin-top:6px}
 }
 @media print{.kv-reading,.kv-boundary,#core-guide .core-row{break-inside:avoid}}
+/* Seven-target teaching example and production specifications. */
+#fds-bibd,#node-hardware{scroll-margin-top:14px}
+#fds-bibd .pair-methods{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:13px 0}
+.pm-case{--pm:#154b91;--pale:#e6efff;border:1px solid #d1dfed;border-radius:10px;padding:15px;background:white}
+.pm-case.bibd{--pm:#006455;--pale:#e1f6ee}
+.pm-head{display:flex;align-items:center;justify-content:space-between;color:var(--pm);flex-wrap:wrap;gap:6px;font-weight:bold}
+.pm-head strong{font-size:23px;color:inherit}
+#fds-bibd .pm-case p{font-size:14px;line-height:1.65;margin:6px 0 10px}
+.pm-array{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:8px 0;font-size:14px}
+.pm-array span,.pm-array b{border:1px solid #d7e1ed;border-radius:5px;padding:5px 0;color:#546983;background:#f4f7fb;font-family:Consolas,monospace;font-weight:bold}
+.pm-array .pm-hit{background:var(--pm);border-color:var(--pm);color:white}
+.pm-array .pm-picked{background:var(--pale);border-color:var(--pm);color:var(--pm)}
+.pm-case.bibd .pm-array>div{display:grid;grid-template-rows:auto repeat(3,1fr);gap:3px}
+#fds-bibd .pm-title{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+#fds-bibd .pick{flex-wrap:wrap;gap:4px}
+#fds-bibd .pick button{padding:5px 12px;font-size:14px}
+#pm-result{display:block;padding:10px 13px;background:#edf5ff;color:#173e73;font-size:15px;border-radius:7px;margin:10px 0}
+#node-hardware .scroll{margin:12px 0}
+#node-hardware table{width:100%;table-layout:fixed;min-width:0}
+#node-hardware th:first-child{width:18%}
+#node-hardware th:nth-child(2){width:43%}
+#node-hardware td:first-child{font-weight:bold;color:#183a66}
+#node-hardware td:last-child{color:#006756}
+@media(max-width:940px){
+ #fds-bibd .pair-methods{grid-template-columns:1fr}
+ .pm-case{padding:12px}
+}
+@media(max-width:760px){
+ #node-hardware td:nth-child(2):before{content:"配置　";font-weight:700}
+ #node-hardware td:last-child:before{content:"合计　";font-weight:700}
+ .pm-array{gap:3px;font-size:13px}
+ #fds-bibd .pick button{padding:4px 9px}
+ .pm-head strong{font-size:19px}
+}
+@media(max-width:480px){
+ #fds-bibd .pm-case{padding:10px 7px}
+ .pm-array{gap:2px;font-size:12px}
+ #fds-bibd .pick button{padding:4px 8px}
+ #fds-bibd .pm-head{font-size:14px}
+}
 </style>
 <header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语</a><a href="#base">01　原理</a><a href="#reliability">02　可靠性</a><a href="#performance">03　性能与选型</a><a href="#appendix">附录</a></div></nav></header>
 <div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>原理、可靠性与性能选型</h2><p>论文披露，DeepSeek 每天服务的 token 超过 100 万亿个。一次追问换了台 GPU，上一轮的缓存还能用吗？跟着请求看数据怎么读、故障怎么处理、接口怎么选。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
@@ -696,7 +788,9 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 <dt><a href="#key-example">缓存键 · 标识一个 KV 块</a></dt>
 <dd>论文用前缀哈希区分上下文，再用 KV 类型区分同一前缀的不同缓存。这个标识与注意力计算里的 K 向量含义不同。</dd>
 <dt><a href="#kv-key-code">缓存表 · Table</a></dt>
-<dd>把不同组的缓存隔开。应用可先打开一张表，再反复用缓存键读写。表名选择缓存空间，缓存键指明其中的块。</dd>
+<dd>部署时给缓存空间命名并指定复制链表。应用打开配置好的表，在其中按键读写。</dd>
+<dt><a href="#hash-v1">根键 root 与对象键 key</a></dt>
+<dd>根键标识前缀树的根，树内各块共用它。对象键标识当前块。根块的两个键相同。</dd>
 <dt><a href="#api-compare">KV Cache 专用客户端</a></dt>
 <dd>按缓存键批量读写块。客户端负责定位复制链，应用无需提供文件名和偏移。</dd>
 <dt><a href="#prod">Checkpoint · 训练检查点</a></dt>
@@ -706,11 +800,17 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 </dl></div>
 <div class="panel"><h3>副本与故障恢复</h3><dl>
 <dt><a href="#layouts">Chain · 存储节点组</a></dt>
-<dd>复制链在多个节点保存完整副本，EC 链把同一个 Chunk 的数据片和校验片分散保存。</dd>
+<dd>复制链的成员各存一份相同的记录。论文把承载一组数据片和校验片的节点称为 EC 链。</dd>
+<dt><a href="#hash-v1">Target · 存储目标</a></dt>
+<dd>存储节点在 SSD 上管理的逻辑存储单元。同一块 SSD 可以同时提供复制目标和 EC 目标。</dd>
+<dt><a href="#ec-settings">EC Group · 分片组</a></dt>
+<dd>同一个块的所有分片各有一个存储目标。部署工具把这些单目标链合成一组，例如 3+2 共 5 个目标。</dd>
 <dt><a href="#craq">CRAQ · 可分担读请求的链式复制</a></dt>
 <dd>多个副本都能提供读取。遇到待提交版本时，3FS 默认让客户端稍后重试。</dd>
 <dt><a href="#balance">BIBD · 平衡不完全区组设计</a></dt>
 <dd>均衡安排节点的搭配，让一个节点失效后，它的读请求能分散到更多节点。</dd>
+<dt><a href="#fds-bibd">FDS · Flat Datacenter Storage</a></dt>
+<dd>微软的分布式存储系统。它用磁盘配对的方式分散故障恢复流量，3FS 则用 BIBD 安排链成员。</dd>
 <dt><a href="#ec-layout">EC · 纠删码</a></dt>
 <dd>将数据切成若干片并生成校验片。部分分片丢失后，可用足够多的剩余分片重建。</dd>
 <dt><a href="#lazy-repair">概率式惰性修复</a></dt>
@@ -793,7 +893,7 @@ add('共享池日均读取 6.3 TiB/s，约一半请求在 14.7 ms 内读齐 KV',
 '<div class="kv-reading">'+fig(7,'同一天的集群带宽与单请求延迟')+
 '<div class="kv-explain"><div><h4><span>上图</span>整个缓存池要搬多少数据？</h4>'+
 '<div class="kv-metric"><span>日均读</span><strong>6.3 TiB/s</strong><em>峰值 10.8 TiB/s</em></div>'+
-'<p>300 个存储节点保存约 100 PiB 的 KV。蓝线汇总所有请求的读取流量，橙线是持续写入的新缓存。</p>'+
+'<p><a href="#node-hardware">300 个存储节点</a>保存约 100 PiB 的 KV。蓝线汇总所有请求的读取流量，橙线是持续写入的新缓存。</p>'+
 '<p class="kv-secondary">写入日均 530 GiB/s，峰值 858 GiB/s。</p></div>'+
 '<div><h4><span>下图</span>一次请求要等多久才能读齐？</h4>'+
 '<div class="kv-metric"><span>全天读取 P50（中位数）</span><strong>14.7 ms</strong></div>'+
@@ -947,28 +1047,11 @@ out+='<div id="interfaces"><div class="row"><div class="pick" aria-label="高亮
 </svg>
 `+'</div><div class="row"><small>依据 '+ref(4,'论文架构')+'、'+link(old+'#asynchronous-zero-copy-api','文件接口')+' 和 '+link(kvSource+'lib/README.md','KV 客户端接口')+' 绘制</small><small><a href="#io-path">文件读写细节 ↘</a>　<a href="#api-compare">看一次完整的缓存读取 ↓</a></small></div></div>';
 out+=`<div class="key-example" id="key-example">
-<div><b>缓存表选范围</b><span>先打开 <code>demo</code> 表。不同表可以使用相同的缓存键，彼此独立。</span></div>
-<div><b>缓存键选块</b><span>第 2 块只存第 129–256 个 token 的压缩 KV。为了区分上文，缓存键 K2 包含前 256 个 token 的前缀哈希和 KV 类型。</span></div>
-<div><b>客户端找位置</b><span>在 <code>demo</code> 表里读 K2，客户端按表配置和缓存键定位复制链。应用无需知道文件偏移。</span></div>
+<div><b>表名 · 在哪里找？</b><span>部署时配置 <code>demo</code> 及其复制链表。推理应用调用 <code>open_table("demo")</code>，之后复用这个表句柄。</span></div>
+<div><b>根键 · 属于哪棵树？</b><span>例如 K1 → K2 → K3 共用开头。以首块 K1 为根，后续块的根键仍是 K1。K3 的父块是 K2。</span></div>
+<div><b>对象键 · 取哪一块？</b><span>K2 标识第 2 块。它只存第 129～256 个 token 的压缩 KV，键却要区分前 256 个 token 的上下文和 KV 类型。</span></div>
 </div>`;
-out+='<div class="study"><small>每块 128 个 token。表名与 K2 为示意。'+ref(10,'论文 §6.2')+'　<a href="#kv-key-code">查看缓存键在代码中的表示 ↘</a></small><a href="#figure-one">论文图 1 与版本沿革 ↘</a></div>';
-out+=`<div id="hash-v1">
-<div class="row"><h4>hash_v1 · 从缓存键找到 KvMetaChunk</h4>
-<div class="pick" role="group" aria-label="切换同一棵树上的对象键">
-${['K1','K2','K3','K4'].map(k=>'<button data-hash-key="'+k+'" aria-pressed="'+(k==='K2')+'">'+k+'</button>').join('')}
-</div></div>
-<p><b>根键决定起点，对象键决定偏移。</b> 读写双方在本地算出同一条复制链，无需逐条访问候选链。</p>
-<p>假设缓存表 <code>demo</code> 对应的复制链表有 <b>N = 8</b> 条链，每棵树可用 <b>M = 4</b> 条。固定根键 <code>root0</code>，切换对象键看位置变化。</p>
-<div class="hash-steps">
- <div><b>① 起点 base</b><code>H(root) % N</code><span id="hash-base"></span></div>
- <div><b>② 偏移 offset</b><code>H(key) % M</code><span id="hash-offset"></span></div>
- <div><b>③ 下标 i</b><code>(base + offset) % N</code><span id="hash-index"></span></div>
-</div>
-<div id="hash-slots" class="hash-slots" aria-label="复制链表，按下标从零开始排列"></div>
-<output id="hash-result" aria-live="polite"></output>
-<small>本例 H(x) = Hash64("demo:" + x)，使用 SpookyHashV2，种子为 0。% 表示取余，到表尾后从下标 0 继续。</small>
-<small>hash_v1 是开源客户端的默认选链规则。示例键按实际算法计算，链 ID 为示意。<a href="#kv-key-code">完整公式与源码 ↘</a></small>
-</div></div>`;
+out+='<div class="study"><small>表名、树形及键名均为示意。'+ref(10,'论文 §6.2')+'　<a href="#kv-key-code">表配置与键字段 ↘</a></small><a href="#hash-v1">从缓存键追到 SSD ↓</a><a href="#figure-one">论文图 1 与版本沿革 ↘</a></div></div>';
 endTopic();
 const mappingSrc=codeRoot+'src/fbs/mgmtd/CrEcMappingInfo.h#L8-L20';
 const ecCode=fileReadSrc;
@@ -1072,7 +1155,7 @@ function recordCase(kv,ec){
  const below=ec?'<div class="rec-location">↓ 依据布局定位 EC 链 · 每片 '+size/k+' KiB<div class="rec-frags">'+fragments+'</div></div>':
   '<div class="rec-summary">'+(kv?'同一节点有两条记录，分别保存块状态和完整 KV。':'每个节点各存一份完整数据，无独立的 MetaChunk。')+'</div>';
  return '<div class="rec-case'+(ec?' is-ec':'')+'" role="group" aria-label="'+(kv?'KV 缓存':'普通文件')+(ec?'纠删码布局':'双副本布局')+'">'+
-  '<div class="rec-head"><b>'+(ec?k+'+2 EC':'双副本 · CR')+'</b><span>复制链 '+(kv?'20':'R0')+' · '+nodes.join(' → ')+'</span></div>'+
+  '<div class="rec-head"><b>'+(ec?k+'+2 EC':'双副本 · CR')+'</b><span>复制链 '+(kv?'R1':'R0')+' · '+nodes.join(' → ')+'</span></div>'+
   '<div class="rec-duo">'+copies+'</div>'+below+'</div>';
 }
 out+=`<div id="chunk-layouts" class="lay-fig" role="group" aria-labelledby="record-title">
@@ -1083,10 +1166,29 @@ out+=`<div id="chunk-layouts" class="lay-fig" role="group" aria-labelledby="reco
  <div class="rec-pair">${recordCase(true,false)}${recordCase(true,true)}</div>
  <div class="rec-notes"><div><b>普通文件</b>　先写齐分片，再原子提交布局变化。512 KiB 的内容由分片承载，MetaChunk 按实际长度内联写入，无需预留 512 KiB。</div>
  <div><b>KV Cache</b>　同一个 K2 用不同的 ID 前缀区分两条记录。<code>0x11</code> 对应 KvMetaChunk，<code>0x10</code> 对应 KvDataChunk。元数据默认上限为 4 KiB，按实际长度写入。</div></div>
- <small>两行各自假设一条双副本链。方框表示独立记录，大小不代表容量。D 为数据片，P 为校验片。省略文件目录、节点本地索引和临时回收记录。</small>
+ <small>两行各自假设一条双副本链，KV 示例用 4+2。方框表示独立记录，大小不代表容量。D 为数据片，P 为校验片。省略文件目录、节点本地索引和临时回收记录。</small>
 </div>`;
-out+='<div class="study"><small>'+link(ecCode+'Encode.cc#L502-L518','文件提交')+'　'+link(ecCode+'StorageClientBlobImpl.h#L422-L453','内联写入')+'　'+link(kvReadSrc+'KvCacheBlobMeta.h#L44-L51','KV 类型')+'　'+link(kvReadSrc+'KvCacheWrite.cc#L296-L362','KV 副本写入')+'　'+link(kvReadSrc+'KvCacheWrite.cc#L619-L722','KV 分片写入')+'</small><a href="#hash-v1">K2 如何定位链 20 ↑</a><a href="#read-compare">对照四种布局的读取过程 ↘</a></div>';
-out+='<p class="minor">下一节沿着 K2 的 EC 读路径走一遍。客户端先找到复制链上的 KvMetaChunk，再从 EC 链取回压缩 KV。</p>';
+out+='<div class="study"><small>'+link(ecCode+'Encode.cc#L502-L518','文件提交')+'　'+link(ecCode+'StorageClientBlobImpl.h#L422-L453','内联写入')+'　'+link(kvReadSrc+'KvCacheBlobMeta.h#L44-L51','KV 类型')+'　'+link(kvReadSrc+'KvCacheWrite.cc#L296-L362','KV 副本写入')+'　'+link(kvReadSrc+'KvCacheWrite.cc#L619-L722','KV 分片写入')+'</small><a href="#hash-v1">跟踪一次选链和分片定位 ↓</a><a href="#read-compare">对照四种布局的读取过程 ↘</a></div>';
+out+=`<div id="hash-v1" role="group" aria-labelledby="route-title">
+ <div class="lay-top"><h4 id="route-title"><em>06</em>一个 KV 块怎样找到复制链、EC 组和 SSD？</h4>
+  <div class="pick" role="group" aria-label="切换同一前缀树的对象键">${['K1','K2','K3','K4'].map(k=>'<button data-hash-key="'+k+'" aria-pressed="'+(k==='K2')+'">'+k+'</button>').join('')}</div></div>
+ <p class="route-intro"><b>两张链表在部署时建好。</b> 换用官方五节点示例，复制链存三份元数据，3+2 EC 存内容。切换 K1～K4，查看每块的位置。</p>
+ <div class="rt-inputs">
+  <div><b>① 表名 · demo</b><span>mgmtd 下发表名与布局，应用按名打开。</span><code>open_table("demo")</code><small>关联复制链表 1，共 160 条链</small></div>
+  <div><b>② 根键 · K1</b><span>同一棵树共享根键，确定候选区间。</span><code id="hash-base"></code><small>每棵树可选 4 条链，本例从 80 到 83</small></div>
+  <div><b id="rt-key"></b><span>当前块的键决定在区间内的偏移。</span><code id="hash-offset"></code><small id="rt-prefix"></small></div>
+ </div>
+ <div class="rt-step"><b>复制链表 1 · 先读 KvMetaChunk</b><output id="hash-index"></output></div>
+ <div id="hash-slots" class="rt-buckets" aria-label="复制链按每两条一组，映射到一组五个 EC 目标"></div>
+ <output id="route-explain" aria-live="polite"></output>
+ <div class="rt-step"><b>物理落盘 · 五台服务器各画一块 SSD</b><small>蓝色存布局副本，绿色存数据片，黄色存校验片。每个色块都是独立的存储目标（Target）。</small></div>
+ <div class="rt-disks" id="rt-disks"></div>
+ <div class="rt-foot"><button type="button" id="rt-fail" aria-pressed="false" aria-controls="rt-disks rt-impact">模拟 A 的 SSD 8 故障</button><span id="rt-impact" aria-live="polite"></span></div>
+ <small class="rt-hints">H(x) = SpookyHashV2.Hash64("demo:" + x, 0)，% 表示取余。CR[ ]、EC[ ] 内是从 0 开始的表下标。每块 SSD 有 6 个复制目标、5 个 EC 目标，图中只展示所选块涉及的位置。<a href="#disk-index">为什么是 SSD 8？↘</a></small>
+ <small>采用全局映射。表名、键、节点组合与片序为示意，哈希值按示例字符串计算。生产模型的编码参数见 <a href="#model-blocks">模型对照 ↘</a>。</small>
+</div>`;
+out+='<div class="study"><small>'+link(kvReadSrc+'lib/README.md#usage','缓存表配置')+'　'+link(kvReadSrc+'KvCacheChainMapping.h#L110-L137','hash_v1')+'　'+link(codeRoot+'deploy/data_placement/README.md#add-erasure-coding-ec','五节点部署')+'</small><a href="#ec-settings">复制链如何映射到 EC 组 ↘</a><a href="#kv-key-code">根键、对象键与前缀 ↘</a></div>';
+out+='<p class="minor">现在知道了块存在哪里。下一节回到 V4.1-Flash 的 4+2 配置，看推理入口如何决定要取哪些块。</p>';
 endTopic();
 topic('api-compare','1.3','从前缀匹配到生成回答','一次追问，谁查前缀，谁把 KV 送进显存？');
 out+='<p class="chapter-lead"><strong>入口先算命中长度，调度器再选计算节点。</strong> 在 DeepInfer 的 V4.1-Flash 部署中，即使上次由 A 生成，这次也能让空闲的 B 接手。B 直接读共享池，无需为了复用前缀而排队等 A。</p>';
@@ -1147,7 +1249,7 @@ part('reliability',2,'可靠性','故障时怎样继续读取，读完如何恢�
 topic('replica-failure','2.1','副本失联与重新入链','复制链 A → B → C 中的 B 失联，谁接手？');
 out+='<div class="board"><h4>假设链 A → B → C 中的 B 失联</h4>'+lane('<b>心跳超时</b>管理服务判定 B 不可用<br>B 与主节点失联超时后停服','<b>链版本递增</b>可用链变成 A → C<br>B 被移至链尾等待恢复','<b>拒绝过期请求</b>服务端核对链版本<br>客户端刷新路由并重试')+
 '<h4>B 重新上线后的顺序</h4>'+lane('<b>先恢复写入</b>A → C → B<br>B 暂不提供读取','<b>再比对历史块</b>以 C 为准比对块版本<br>补齐缺失或过期数据','<b>同步完成</b>默认保持 A → C → B<br>B 也能服务读取','newpath')+
-'<small>恢复期间，C 把局部修改合成整块后发给 B。B 追平后恢复读取，默认留在链尾。多条链可按 BIBD 分散放置，让更多节点分担读流量。</small></div>';
+'<small>恢复期间，C 把局部修改合成整块后发给 B。B 追平后恢复读取，默认留在链尾。多条链可按 BIBD 分散放置，让更多节点分担读流量。<a href="#fds-bibd">与 FDS 配对方法对比 ↘</a></small></div>';
 out+='<div class="study"><small>'+ref(8,'论文 §4')+'　'+link(old+'#data-recovery','恢复流程')+'</small><a href="#chain-return">何时调回 ABC ↘</a><a href="#balance">模拟读流量转移 ↘</a></div>';
 endTopic();
 topic('ec-failure','2.2','降级读之后的修复写回','客户端已解码，为什么还要修复？');
@@ -1193,7 +1295,7 @@ topic('prod','3.2','预处理、训练与换盘实测','文件吞吐看并发，
 item('data','并发足够时，POSIX AIO 和 USRBIO 都能接近网卡上限',
 '<p>图 2 在同一客户端比较同步文件 I/O、异步文件 I/O（POSIX AIO）和 USRBIO。每小时测试多种配置，汇总一天的随机读写中位数。</p>'+
 split(fig(2,'单客户端随机读写 · 左列延迟，右列带宽'),'<h4>低并发读延迟</h4>'+pair('<b>4 KiB</b>约 350 μs','<b>2 MiB</b>约 1 ms')+'<small>写入还要复制或编码，因此延迟更高。</small>'+num('≈ 23 GiB/s','并发充分时，两种异步接口均接近 200 Gbps 网卡上限'))+
-note('图 2 中，同配置下 USRBIO 通常延迟更低、带宽更高。图 3 未披露训练使用的接口。'),ref(8,'图 2 · §5.2'));
+note('图 2 中，同配置下 USRBIO 通常延迟更低、带宽更高。图 3 未披露训练使用的接口。<a href="#node-hardware">单节点硬件配置 ↘</a>'),ref(8,'图 2 · §5.2'));
 out+='<div class="summary-rows" id="chain-perf"><div><b>预处理 · 图 6</b><span>50 台计算节点，约 30 分钟排完 110.5 TiB，达到 <strong>3.66 TiB/min</strong>。</span><span>普通文件路径足以完成这次排序。<a href="#graysort">看排序原图 ↘</a></span></div>'+
 '<div><b>训练 · 图 3</b><span>集群日均写入 0.25 TiB/s，峰值 <strong>3.23 TiB/s</strong>，约为日均的 13 倍。</span><span>按保存窗口规划带宽。论文未说明检查点实际用哪种接口。<a href="#checkpoint">看峰值原图 ↘</a></span></div>'+
 '<div class="emline"><b>换盘 · 图 4、5</b><span>副本盘恢复约 <strong>108 分钟</strong>。盘上延迟约翻倍，四个客户端总体表现稳定。</span><span>这次换盘体现了分散读流量的价值，无法推算 EC 的重建速度。<a href="#disk-test">看换盘曲线 ↘</a></span></div></div>';
@@ -1218,10 +1320,10 @@ guideRow('02　为何独立建池','长前缀可能跨越大量数据块，隔�
 guideRow('03.1　客户端','保留 FUSE 兼容性，USRBIO 用共享缓冲区批量交付文件数据。推理取回 KV 后，引擎用 GDR 按层加载，计算节点网卡参与两个阶段。',[['io-path','Iov 与 Ior'],['file-paths','进程退出回收'],['api-paths','取回前缀'],['gpu-path','GDR 与 GDS']])+
 guideRow('03.2　文件元数据','FoundationDB 保证目录事务一致。只读打开省去持久化写，代价是放宽打开后删除文件的语义。同一文件的属性更新汇到同一服务再合并。',[['file-ops','目录事务'],['directory','更新与删除'],['metadata-ha','容错上限']])+
 guideRow('03.3　复制与 EC','BIBD 分散故障后的读流量。复制链按块分担读取，EC 在块内并行读片。稳定满块能转 EC，局部改写时回到副本，避免跨节点事务。',[['chain-reads','CRAQ'],['balance','BIBD 分流'],['parallel-read','并行读取'],['convert','双向转换']])+
-guideRow('03.4　KV 专用通道','客户端按缓存键取块，存储节点仍维护本地索引。空间满时按 LRU 打孔，故障时按访问机会修复，减少对即将淘汰的冷块的写入。',[['kv-index','键与选链'],['local-kv','本地索引'],['eviction','打孔'],['lazy-repair','概率修复']])+
+guideRow('03.4　KV 专用通道','客户端按缓存键取块，存储节点仍维护本地索引。空间满时按 LRU 打孔，故障时按访问机会修复，减少对即将淘汰的冷块的写入。',[['hash-v1','从键到 SSD'],['kv-index','缓存表配置'],['local-kv','本地索引'],['eviction','打孔'],['lazy-repair','概率修复']])+
 guideRow('03.5　拥塞控制','论文部署中，接收端最多允许 32 个接收请求同时在途。发往同一节点的请求合成一次 RPC，只占一个名额。逐条发送更容易耗尽名额。',[['incast','收发与授权']])+
-guideRow('04　实测与运维','预处理看任务完成时间，训练看检查点写入峰值，推理同时看读齐 KV 的尾延迟和跨天命中率。换盘时应同时看磁盘与客户端曲线。',[['deployment-table','三类集群'],['graysort','排序'],['checkpoint','检查点'],['disk-test','换盘'],['cache-perf','推理'],['small-files','小文件与清理']])+
-guideRow('05　能否复现','模型和前缀分布、调度与成本都会改变结果。输入费用降幅不能代表总成本降幅。BIBD 大规模分组、112 KiB 压缩块的物理分片大小仍需核实。',[['hit-study','命中与计费'],['capacity-table','分片大小'],['bibd-demo','规模约束'],['takeaway','接入条件']]);
+guideRow('04　实测与运维','预处理看任务完成时间，训练看检查点写入峰值，推理同时看读齐 KV 的尾延迟和跨天命中率。换盘时应同时看磁盘与客户端曲线。',[['node-hardware','节点硬件'],['deployment-table','三类集群'],['graysort','排序'],['checkpoint','检查点'],['disk-test','换盘'],['cache-perf','推理'],['small-files','小文件与清理']])+
+guideRow('05　能否复现','模型和前缀分布、调度与成本都会改变结果。输入费用降幅不能代表总成本降幅。BIBD 大规模分组、112 KiB 压缩块的物理分片大小仍需核实。',[['hit-study','命中与计费'],['capacity-table','分片大小'],['fds-bibd','BIBD 与 FDS'],['takeaway','接入条件']]);
 endAside();
 appendixGroup('01','原理与接口','base');
 aside('论文图 1 · 文件架构、四个块的放置与 2025 年版本对照','original-design');
@@ -1326,7 +1428,15 @@ link(kvReadSrc+'KvCacheBlobMeta.h#L199-L222','KV 字段')+'　'+link(kvReadSrc+'
 endAside();
 aside('复制与 EC · 部署配置、满块写入与后台编码','chain-writes');
 item('new','先有复制链，再给指定链配置 EC',
-'<div id="ec-settings"><p>官方五节点示例先创建复制链表 1，再增加 3+2 EC 链表 2，用 <code>add-cr-ec-mapping</code> 建立对应关系。链表编号和编码规格是该例的取值。正文用 8+2 演示分片。</p></div>'+
+'<div id="ec-settings"><p>先在五台服务器上创建复制链表 1，再在同一批机器上注册 EC 链表 2。待目标就绪后，用 <code>add-cr-ec-mapping</code> 添加映射。后续读写只需选取表中已有的目标。<a href="#hash-v1">回到五节点图 ↑</a></p></div>'+
+pair('<b>复制链表 1 · 160 条三副本链</b>每两条相邻的复制链归入一组，160 ÷ 2 = 80 组。每条链有 3 个副本，分组时的 2 表示每组复制链的条数。','<b>EC 链表 2 · 400 条单目标链</b>每五个相邻目标组成一个 3+2 EC 组，400 ÷ 5 = 80 组。同编号的两组相互对应。')+
+'<p>论文把一整组分片所在的节点称作 EC 链。开源部署工具进一步把每个分片目标登记为一条单目标链，用 EC Group 表示整组。5 台主机各有 16 块盘，每盘 6 个复制目标、5 个 EC 目标。复制目标合计 480 个，正好构成 160 条三副本链。</p>'+
+'<div class="board" id="disk-index"><h4>K2 的两类目标为什么都在各自节点的 SSD 8 上？</h4><p>五节点示例每台有 16 块 SSD，从 0 编号。生成器按盘号依次排列，五台机器的同号盘共同承载一段连续的表项。以下用 <a href="#hash-v1">图中 K2 的下标</a>计算。</p>'+
+lane('<b>复制链表 1</b>160 条 ÷ 16 个盘号<br>每个盘号对应 10 条链','<b>CR[83]</b>⌊83 ÷ 10⌋ = 8<br>目标在 A、B、C','<b>SSD 8 · 复制目标</b>各有一份 KvMetaChunk')+
+lane('<b>EC 链表 2</b>400 条 ÷ 16 个盘号<br>每个盘号对应 25 个目标','<b>EC[205] ～ EC[209]</b>下标各除以 25 取整都为 8<br>目标在 A 到 E','<b>SSD 8 · EC 目标</b>五台机器各有一个分片')+
+'<small>A、B、C 各自的 SSD 8 上两类目标共用物理盘。这里用的是链表顺序，下标不能替换为链 ID，也不能据此推定生产环境的盘号。'+link(codeRoot+'deploy/data_placement/docs/chain_table_layout.md#how-chains-are-ordered','官方链表顺序')+'</small></div>'+
+'<p><b>另一种 KV 选组方式</b>　若启用按对象分配，客户端还可以为单个 KV 对象选择组，并将组信息写入 KvMetaChunk 的 <code>ec_groups</code>。只有 EC 类型且组列表为空时，读取才按全局映射推算。两种方式都从已注册的链表中选目标。</p>'+
+'<small>'+link(codeRoot+'deploy/data_placement/docs/chain_table_layout.md','目标排序')+'　'+link(kvReadSrc+'KvCacheClient.cc#L665-L679','全局映射')+'　'+link(kvReadSrc+'KvCacheClient.cc#L174-L213','EC 组与链表下标')+'　'+link(kvReadSrc+'KvCacheBlobMeta.h#L212-L236','对象级 EC 组')+'</small>'+
 grid(['配置','作用','对普通文件的影响'],[
 ['CR → EC 映射','指定哪些复制链可配合哪些 EC 目标。','没有对应映射时，客户端尝试整块直写 EC 也会走复制。'],
 ['<code>direct_write_ec</code>','控制客户端整块直写 EC。','还需满足写入标志、大小和映射等条件。关闭直写后，后台仍可以转码。'],
@@ -1379,17 +1489,18 @@ item('new','KV Cache Client 用缓存键定位复制链，跳过文件目录',
 '<div id="kv-meta-intro"><div id="kv-key-code"><p><b>先选缓存表，再按缓存键读写。</b> 以正文的 K2 为例，推理入口先确认第 2 块可复用，随后计算节点 B 才把对应的 KV 数据读回来。</p></div></div>'+
 grid(['层次','第 2 块的例子','负责什么'],[
 ['论文 §6.2 · 缓存键','K2 标识第 2 个压缩块。前缀哈希覆盖第 1、2 块的上下文。','同一前缀可有多种 KV。例如 V4 区分 CSA/HCA 压缩块和 SWA 窗口块。正文的 V4.1-Flash 只把压缩块写入 3FS。'],
-['应用 · 选择缓存表','<code>open_table("demo")</code> 返回可复用的表句柄。','表名划定命名空间。这里的缓存表和记录存储节点组合的链表用途不同。'],
+['部署 · 声明表名','管理服务 mgmtd 下发 <code>kvcache.table_configs</code>。示例中 name 为 demo，复制链表 ID 与版本都为 1。','表名是业务配置。不同缓存表可以指向同一张复制链表，表名也参加哈希，隔离各自的键空间。'],
+['应用 · 选择缓存表','<code>open_table("demo")</code> 返回可复用的表句柄。','应用选择配置中已有的名字。若配置未定义这张表，调用失败。'],
 ['接口 · 提交缓存键','在表句柄上调用 <code>read</code>，每项请求携带一个 <code>BlobKey</code>。','<code>key</code> 标识对象，<code>root</code> 是同一棵树的根键，<code>depth</code> 表示块在树中的深度。'],
 ['客户端 · 准备批量读取','先调用 <code>register_io_buf</code> 注册 RDMA 缓冲区，按需切出不同区域。','每项请求都带缓存键和指向接收区的 <code>IoBufHandle</code>。一次提交可读取多个块。'],
 ['客户端 · 定位复制链','默认 hash_v1 用带表名前缀的根键与对象键计算链位置。','读到 KvMetaChunk 后，再按存储类型取完整副本或 EC 分片。']
 ],'config-grid')+
-'<p>K2 是讲解用的简写。论文说明缓存键的含义，公开接口接收字节串，未规定前缀哈希与 KV 类型在生产环境如何编码进这些字段。</p>'+
+'<p><b>引擎传入 root、key 和 depth。</b> K1 是根块，root 和 key 都是 K1，深度为 0。K2 的 root 为 K1，key 为 K2，深度为 1。后续 K3 的直接父块是 K2，根仍为 K1。生产中的前缀树划分和字节编码未完整公开。</p>'+
 '<p><b>hash_v1 计算复制链表的下标。</b> 令 H(x) = SpookyHashV2::Hash64(table + &quot;:&quot; + x, seed = 0)，N 是链表中的链数，M 是每棵树可用的链数（chains_per_tree）。</p>'+
 '<p><code>i = (H(root) % N + H(key) % M) % N</code><br><code>chainId = chains[i]</code></p>'+
 '<p>缓存表选定复制链表，客户端用集群管理服务下发的路由找到该链的可用节点。hash_v1 选链时用 root 和 key，depth 仍随请求提交。推理系统先用前缀哈希匹配上下文，3FS 再对键做哈希来定位复制链。<a href="#hash-v1">回到选链演示 ↑</a></p>'+
 '<small>'+link(kvReadSrc+'KvCacheClient.h#L924-L934','默认配置')+'　'+link(kvReadSrc+'KvCacheKey.h#L101-L109','拼接表名')+'　'+link(kvReadSrc+'KvCacheRead.cc#L299-L331','定位与读取')+'　'+link(codeRoot+'tests/kvcache/TestKvCacheChainMapping.cc#L41-L126','官方测试向量')+'</small>'+
-'<small>'+ref(10,'论文 §6.2')+'　'+link(kvReadSrc+'lib/KvCacheLib.cc#L769-L776','选择缓存表')+'　'+link(kvReadSrc+'lib/KvCacheLib.h#L20-L35','BlobKey')+'　'+link(kvReadSrc+'KvCacheKey.h#L50-L55','根键与深度')+'　'+link(kvReadSrc+'KvCacheChainMapping.h#L110-L137','默认选链规则')+'</small>'+
+'<small>'+ref(10,'论文 §6.2')+'　'+link(kvReadSrc+'lib/README.md#config-from-mgmtd-createfrommgmtd','管理服务配置')+'　'+link(kvReadSrc+'lib/KvCacheLib.cc#L769-L776','选择缓存表')+'　'+link(kvReadSrc+'lib/KvCacheLib.h#L20-L35','BlobKey')+'　'+link(kvReadSrc+'KvCacheKey.h#L50-L55','根键与深度')+'　'+link(kvReadSrc+'KvCacheChainMapping.h#L110-L137','默认选链规则')+'</small>'+
 lane('<b>① B 上的 KV 客户端</b>按表配置和缓存键选复制链<br>通过 Chunk API 批量请求','<b>② 复制链上的 KvMetaChunk</b>记录对象长度、版本和存储类型<br>副本和 EC 都有这条记录','<b>③ 存储节点返回数据</b>副本直接提供完整数据<br>EC 由多个节点并行提供分片','newpath')+
 '<div class="board" id="local-kv"><h4>跳过文件目录后，存储节点怎样找到磁盘位置？</h4>'+
 lane('<b>① 组织本地索引键</b>2 字节类型前缀、链 ID<br>以及 128 位前缀哈希','<b>② 查询本机 RocksDB</b>找到本地文件和偏移','<b>③ 读取数据</b>按偏移读出对应区间<br>将数据返回客户端')+
@@ -1497,12 +1608,24 @@ const mgmtdCode='https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179
  '<p>如果事先把 A → B → C 设为首选顺序，并开启 <code>try_adjust_target_order_as_preferred</code>，管理服务可在全链恢复后自动调整。这个例子里 C 会先移到链尾，再重新同步。论文没有披露线上是否启用。</p></div>',
  link(mgmtdCode+'MgmtdConfig.h#L44','默认配置')+'　'+link(mgmtdCode+'MgmtdData.cc#L167-L171','触发条件')+'　'+link(mgmtdCode+'updateChain.cc#L106-L141','顺序调整'));
 endAside();
-aside('BIBD · 选择一个失效节点，观察读流量分散','bibd-demo');
+aside('BIBD 与 FDS · 七节点故障分流和放置表对比','bibd-demo');
 item('old','BIBD 分散副本，让多个健康节点共同接手读请求',
 '<p>链版本解决请求发给谁的问题，副本布局决定接手的机器会不会过载。下图选择 A 时，受影响的三条链恰好覆盖其余六个节点。</p>'+
 '<div class="board"><div class="row"><h4>选择一个失效节点</h4><div class="pick" id="fail"></div></div><div class="nodes" id="chains"></div><div id="redirect" aria-live="polite"></div><small>据论文表 4 重绘。红色划线表示失效节点，蓝色表示同链的可用副本，灰色表示未受影响的链。每列从上往下是链头、中间节点、链尾。</small></div>'+
 note('这张链表离线生成。7 个节点各参加 3 条链，每对节点恰好同链 1 次。A 掉线后，其余 6 个节点各涉及 1 条受影响的链，实际分流仍取决于访问热点。EC 也可按这套原则安排分片。'),link(old+'#balanced-traffic-during-recovery','main · BIBD')+'　'+ref(6,'表 4'));
-out+=extra('七节点示例的适用条件与规模限制','<p>例图要求每对节点共同出现一次。若仍采用三副本，一条链覆盖 3 对节点，n 个节点便需要 n × (n − 1) ÷ 6 条链。例如 7 个节点需要 7 条链，8 个节点则算不出整数条链。这个约束只针对上述特定参数。</p><p>论文称链表比 FDS 的逐对记录方式小。但固定链长和两节点共现次数后，所需链数仍按节点数的平方增长。不能据此推断 240 台机器共享一张这样的全局表。论文未披露任意规模下的分组参数，也未给出跨机架故障保证。</p>',ref(6,'论文表 4')+'　'+link(wechat,'延伸问题来源'));
+out+='<div class="board" id="fds-bibd"><h3>同样覆盖 21 个节点对，为什么 BIBD 示例只要 7 条链？</h3>'+
+'<p>FDS（Flat Datacenter Storage）是微软的分布式存储系统，BIBD 是 3FS 用来安排节点组合的方法。两者都希望单点故障后，更多幸存节点能分担工作。这里比较各自构造放置表的方式。</p>'+
+'<div class="pm-title"><b>选一台机器，查看它与谁配对</b><div class="pick" id="pm-picker" role="group" aria-label="切换关注节点">'+[...'ABCDEFG'].map(x=>'<button data-pm="'+x+'">'+x+'</button>').join('')+'</div></div>'+
+'<div class="pair-methods"><div class="pm-case"><div class="pm-head"><span>FDS · 先列出所有磁盘对</span><strong>21 行</strong></div>'+
+'<p>用 A～G 代表 7 个磁盘目标。按每个无序对一行，先排出 7 × 6 ÷ 2 = 21 行。要存三副本，再为每行随机补一个符合故障域约束的目标。</p>'+
+'<div class="pm-array" id="pm-fds"></div><small>每格代表一行的起始配对。只高亮初始配对，未画随机选出的第三个目标。补入后，某些节点对可能重复出现。</small></div>'+
+'<div class="pm-case bibd"><div class="pm-head"><span>3FS · 一次安排三个成员</span><strong>7 条链</strong></div>'+
+'<p>论文表 4 的每条三副本链包含 3 对节点。例如 ABC 同时覆盖 AB、AC、BC。每对恰好出现 1 次，21 ÷ 3 = 7 条链。</p>'+
+'<div class="pm-array" id="pm-bibd"></div><small>每列第一格是完整复制链，下面三格是它覆盖的节点对。同一对节点顺序互换仍算一对。</small></div></div>'+
+'<output aria-live="polite" id="pm-result"></output>'+
+'<small>统一按 7 个放置目标、三副本、忽略故障域作构造示意。FDS 原文按磁盘讨论，3FS 表 4 按节点讨论。21 与 7 只比较表项数，两个方案都保存三份数据。</small>'+
+extra('规模限制 · 链表小了，增长速度有变化吗？','<p>若 n 个节点、每条链 k 个成员、每对节点恰好同链 λ 次，链数 b = λ × n × (n − 1) ÷ [k × (k − 1)]。固定 k 和 λ 时，两种构造的表项数都按节点数的平方增长。双副本且 λ = 1 时，BIBD 同样需要列出每一对。</p><p>三副本且 λ = 1 时，8 台机器会算出 8 × 7 ÷ 6 条链，结果不是整数，因此这组参数无法直接套用。论文没有说明如何把这个例子推广到任意规模，表项比例也不能推算生产环境的内存开销或恢复速度。</p>')+
+'<small>'+link('https://www.usenix.org/system/files/conference/osdi12/osdi12-final-75.pdf#page=6','FDS §3.3 · 配对与额外副本')+'　'+ref(6,'3FS 表 4')+'　'+ref(12,'3FS §8 · 相关工作')+'　<a href="#balance">回到故障分流 ↑</a></small></div>';
 endAside();
 aside('EC 故障 · 谁解码，何时写回，概率式惰性修复','recovery-cost');
 item('new','分片足够时，降级读无需等整盘恢复',
@@ -1609,7 +1732,19 @@ item('data','缓存保留数天，两款模型的周均命中率分别为 95.0% 
 grid(['命中率观察窗口','V4-Flash','V4-Pro'],[['§6.2 · 单日最低','94.1%','96.2%'],['图 8 · 一周内下界','> 92.0%','> 96.3%'],['图 8 · 一周平均','≈ 95.0%','≈ 97.6%']])+inference('保留时间取所有块服务器上从最后访问到淘汰的最短观测间隔。两个场景的下界均以天计，可以覆盖大量跨小时复用。','单日和一周是不同的观测窗口。论文没有对不同容量做对照，无法据此确定最小所需容量或计算 GPU 节省比例。')+
 '<div class="panel"><h4>输入费用试算　·　从 95% 到 99%，未命中部分减少 80%</h4>'+split('<div class="row"><label for="rate">目标命中率</label><b id="target"></b></div><input id="rate" type="range" min="95" max="100" value="99" step=".1"><small>以 V4.1-Flash 的非高峰价为例，每百万输入 token 命中 0.003 美元，未命中 0.15 美元。按 1/50 的比例折算每 100 个输入 token 的相对费用。价格以 '+link('https://api-docs.deepseek.com/quick_start/pricing/','官方价目表')+' 为准。</small>','<div id="bars"></div><div class="row"><span>输入费用变化</span><b class="num" id="save" aria-live="polite"></b></div>','two')+'</div>',ref(11,'图 8 · §1–2、§6.2'),pages[14].notes);
 endAside();
-aside('跨版本数据 · 首版基准、生产带宽与硬件配置','production-config');
+aside('单节点硬件配置 · 240 节点通用集群与 300 节点 KV 集群','node-hardware');
+out+='<h3>两套生产全闪集群采用相同的存储节点配置</h3>'+
+'<p>下表按一台存储服务器计算。CPU、内存、磁盘和网卡的型号与数量来自论文 §5.1。§6.2 说明 KV 专用池沿用相同硬件。</p>'+
+grid(['组件','单节点配置','每台合计'],[
+['CPU','1 × AMD EPYC 9A85','96 核'],
+['内存','12 × 96 GB DDR5-6400','1,152 GB'],
+['NVMe SSD','20 × 30.72 TB，PCIe 5.0 ×4','614.4 TB 原始容量'],
+['RDMA 网卡','2 × Mellanox ConnectX-7，每张 400&nbsp;Gbps','800 Gbps 标称单向带宽']
+],'config-grid')+
+'<p><b>网络与容量</b>　论文使用 RoCE，§7 讨论胖树网络和 ECMP 多路径。磁盘合计按十进制计算，尚未扣除冗余及预留空间。网卡速率相加只表示接口规格。图 2 的 200 Gbps 是计算客户端的网卡速率。</p>'+
+'<small>通用集群另有 3 台物理服务器运行元数据服务、FoundationDB 和管理服务。<a href="#hash-v1">五节点部署示例</a>每台有 16 块 SSD，演示参数与这里的生产配置不同。　'+ref(8,'论文 §5.1')+'　'+ref(10,'§6.2')+'　'+ref(12,'§7')+'　<a href="#deployment-table">比较三类集群 ↓</a></small>';
+endAside();
+aside('跨版本数据 · 首版基准与三类集群的生产带宽','production-config');
 out+='<div class="board" id="bench-history"><h3>两版公布的性能，哪些可以放在一起看？</h3>'+
 grid(['测量对象','2025 年首版 README','新版论文','怎样解读'],[
 ['排序','110.5 TiB，30 分 14 秒','图 6 同样为 3.66 TiB/min','规模与成绩一致。无法据此判断版本提速。'],
@@ -1621,7 +1756,7 @@ grid(['生产实例','用途与容量','冗余与块大小','聚合带宽 · 日
 ['通用全闪 · 240 节点','训练、评测与临时数据','按双副本计约 64 PiB，普通文件默认块 512 KiB','读 0.96 → 4.67 TiB/s<br>写 0.25 → 3.23 TiB/s'],
 ['独立全闪 · 300 节点','推理缓存约 100 PiB','V4 用 10+2，V4.1-Flash 用 4+2。压缩块 112–630 KiB','读 6.3 → 10.8 TiB/s<br>写 530 → 858 GiB/s'],
 ['机械盘 · 最大实例','约 500 PiB，Common Crawl 网页与历史检查点等备份','三副本或 8+3 EC，块增至 10 MiB 量级，减少连续读取时的拆分','论文未披露同口径带宽，报告每周约 5 块盘故障']
-],'config-grid')+'<p><b>通用集群有多少数据使用 8+2？</b> §3.5 用 512 KiB 满块演示 8+2，§5.1 按双副本估算通用集群容量。论文没有给出该集群的实际 EC 占比，无法据此重算可用容量。</p><p>两套全闪实例的单节点配置相同。每台有 96 核 AMD EPYC 9A85、12 × 96 GB DDR5-6400、20 × 30.72 TB PCIe 5.0 ×4 NVMe SSD 和两张 400 Gbps ConnectX-7 网卡，使用 RoCE 网络。通用集群另有 3 台物理节点部署元数据服务、FoundationDB 和集群管理服务。论文还提到，生产磁盘利用率经常超过 95%，为转码和故障恢复预留空间尤其重要。图 2 的 200 Gbps 指计算客户端。</p>',ref(7,'§3.5')+'　'+ref(8,'§5.1–5.2')+'　'+ref(11,'§6.2、§7')).replace('<details ','<details id="deployment-table" ');
+],'config-grid')+'<p><b>通用集群有多少数据使用 8+2？</b> §3.5 用 512 KiB 满块演示 8+2，§5.1 按双副本估算通用集群容量。论文没有给出该集群的实际 EC 占比，无法据此重算可用容量。</p><p>两套全闪实例使用<a href="#node-hardware">同样的存储节点硬件 ↑</a>。论文还提到，生产磁盘利用率经常超过 95%，为转码和故障恢复预留空间尤其重要。</p>',ref(7,'§3.5')+'　'+ref(8,'§5.1–5.2')+'　'+ref(11,'§6.2、§7')).replace('<details ','<details id="deployment-table" ');
 endAside();
 aside('落地前核对 · 负载回放、缓存成本和论文未解问题');
 out+='<div class="board" id="takeaway"><h3>上线前验证 · 负载、命中与成本</h3><small>'+link(wechat,'微信文章 · 适用边界与技术审视')+'　结合论文与 '+link(qa,'DeepInfer 部署说明')+' 整理。下列为选型建议。</small>'+
@@ -1630,7 +1765,7 @@ grid(['要验证什么','线上结果依赖什么','如何在自己的负载上�
 ['历史前缀能否复用','相同 token 前缀、兼容的模型与分词器、可共享的缓存。','回放真实请求，按模型版本和复用间隔统计命中率。语义相似不能直接复用。'],
 ['节省是否覆盖投入','命中率从 95% 到 99% 时，按前述假设输入费用下降约 56.8%。','将节省的预填充 GPU 时间与 SSD、冗余、网络和运维成本放在一起算，小集群尤其要看利用率。']])+
 '<p><b>开源范围</b>　3FS 与 DeepInfer 提供存储和推理实现。部署问答说明缓存管理与负载均衡尚未完全开源。接入时还需验证 Entrypoint 与 kvcache-store 如何匹配前缀、调度器怎样分配预填充和解码任务、跨节点如何均衡负载，以及如何清理缓存。例如，'+link('https://docs.sglang.io/docs/advanced_features/hicache_design','SGLang HiCache')+' 列出了 hf3fs 存储后端，'+link('https://developer.aliyun.com/article/1695651','阿里云 Tair')+' 介绍了针对 3FS 的工程优化。两者能说明有接入实践，不能替代 vnext 客户端的同负载对测。</p>'+
-pair('<b>BIBD 的规模限制</b>固定每条链的节点数和每对节点的共现次数后，链数随节点数的平方增长。论文未披露任意规模下的分组方案。<a href="#balance">看七节点演示 ↑</a>','<b>4+2 的物理分片大小</b>直接等分为 28 KiB，与论文所述大于 32 KiB 有差异。需要核实实际落盘尺寸，现有信息无法确认是否有填充。')+'</div>';
+pair('<b>BIBD 的规模限制</b>固定每条链的节点数和每对节点的共现次数后，链数随节点数的平方增长。论文未披露任意规模下的分组方案。<a href="#balance">看七节点演示 ↑</a>　<a href="#fds-bibd">对比 FDS ↑</a>','<b>4+2 的物理分片大小</b>直接等分为 28 KiB，与论文所述大于 32 KiB 有差异。需要核实实际落盘尺寸，现有信息无法确认是否有填充。')+'</div>';
 endAside();
 $('#story').innerHTML=out+'</div><footer><b>原始资料</b>　'+link(pdf,'DeepSeek 3FS 系统论文')+'　'+link(old,'main 设计文档')+'　'+link(repo,'vnext 仓库')+'<br><b>延伸资料</b>　'+link(qa,'DeepInfer 部署问答')+'　'+link(model,'V4.1-Flash 模型说明')+'　'+link(wechat,'微信文章《DeepSeek 3FS最新论文：100 PiB KV Cache的生产存储架构》')+'<br><b>对比资料</b>　'+link(moonDesc,'Mooncake 副本描述符')+'　'+link(nativeMap,'3FS KV 选链')+'　'+link(moonAdapter,'HF3FS 适配器')+'<br>图 1–8 均取自论文原图，点击可放大。其他图示依据标注章节绘制，容量和成本比例为算例。</footer>';
 
@@ -1692,24 +1827,45 @@ $('#save-map').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mapSource],{type:'image/svg+xml;charset=utf-8'}));a.download='3fs-interfaces.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 showPath('all');
-// SpookyHashV2::Hash64 with seed 0 on the literal ASCII strings demo:root0 and demo:K1..K4.
-// Store exact integers so the low bits survive the modulo operations.
-const routeHashes={root0:1782490915630568254n,K1:7506926860574130320n,K2:15317229290642031971n,K3:7549401153393327985n,K4:3606653695937380370n};
-const routeChains=[10,20,30,40,50,60,70,80];
+// Exact SpookyHashV2::Hash64 results for the ASCII strings demo:K1..K4, seed 0.
+// Only the relevant four CR rows are shown. Node letters and rotation illustrate the layout.
+const routeHashes={K1:7506926860574130320n,K2:15317229290642031971n,K3:7549401153393327985n,K4:3606653695937380370n};
+const crMembers=['ADE','BCE','BCD','ABC'];
+const routeHosts='ABCDE';
+let routeKey='K2',routeFailed=false;
 function showChainHash(key){
- const n=routeChains.length,m=4,base=Number(routeHashes.root0%BigInt(n)),offset=Number(routeHashes[key]%BigInt(m)),i=(base+offset)%n;
+ routeKey=key;
+ const n=160,m=4,base=Number(routeHashes.K1%BigInt(n)),offset=Number(routeHashes[key]%BigInt(m)),i=(base+offset)%n;
+ const group=Math.floor(i/2),start=5*group,replicas=crMembers[offset],depth=Number(key.slice(1))-1;
  document.querySelectorAll('#hash-v1 [data-hash-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hashKey===key)));
- $('#hash-base').textContent='H("root0") % '+n+' = '+base;
- $('#hash-offset').textContent='H("'+key+'") % '+m+' = '+offset;
- $('#hash-index').textContent='('+base+' + '+offset+') % '+n+' = '+i;
- $('#hash-slots').innerHTML=routeChains.map((chain,j)=>{
-   const distance=(j-base+n)%n,cls=j===i?'selected':distance<m?'candidate':'';
-   return '<div class="'+cls+'"><span>下标 '+j+'</span><b>链 '+chain+'</b><span>'+(distance===0?'起点':distance<m?'偏移 '+distance:'—')+'</span></div>';
+ $('#rt-key').textContent='③ 对象键 · '+key;
+ $('#hash-base').textContent='H(K1) % '+n+' = '+base;
+ $('#hash-offset').textContent='H('+key+') % '+m+' = '+offset;
+ $('#rt-prefix').textContent='深度 '+depth+' · '+(depth===0?'根块的对象键等于根键':'前 '+128*(depth+1)+' 个 token 的前缀');
+ $('#hash-index').textContent='下标 i = ('+base+' + '+offset+') % '+n+' = '+i;
+ $('#hash-slots').innerHTML=[base/2,base/2+1].map(g=>{
+  const active=g===group;
+  const slots=[2*g,2*g+1].map(j=>'<div class="rt-slot '+(j===i?'selected':'candidate')+'"><b>CR['+j+']</b><span>'+crMembers[j-base].split('').join(' → ')+'</span></div>').join('');
+  return '<div class="rt-pair'+(active?' rt-chosen':'')+'"><div class="rt-slots">'+slots+'</div><div class="rt-branch"></div><div class="rt-ec"><b>EC 组 '+g+'</b><span>EC['+g*5+'] ～ EC['+(g*5+4)+']</span></div></div>';
  }).join('');
- $('#hash-result').textContent=key+' 的下标为 '+i+'。本地查表得到 chains['+i+'] = '+routeChains[i]+'，客户端直接向复制链 '+routeChains[i]+' 请求 KvMetaChunk。';
+ $('#route-explain').innerHTML='在 CR['+i+'] 读到 '+key+' 的类型为 EC。<b>每 2 条复制链共用 1 个 EC 组</b>，组号 = ⌊'+i+' ÷ 2⌋ = <b>'+group+'</b>。每组有 5 片，从 EC 链表 2 的下标 <b>'+group+' × 5 = '+start+'</b> 开始。';
+ $('#rt-disks').innerHTML=[...routeHosts].map((host,j)=>{
+  const hasMeta=replicas.includes(host),lost=routeFailed&&host==='A';
+  const cr=hasMeta?'<div class="rt-target cr"><span>CR['+i+']</span><b>KvMetaChunk</b></div>':'<div class="rt-target blank"><span>复制目标</span><b>无此块记录</b></div>';
+  const ec='<div class="rt-target '+(j<3?'ec':'parity')+'"><span>EC['+(start+j)+']</span><b>'+key+' · '+(j<3?'D'+(j+1):'P'+(j-2))+'</b></div>';
+  return '<div class="rt-host'+(lost?' down':'')+'"><strong>节点 '+host+'</strong><div class="rt-drive"><span>SSD 8'+(lost?' · 离线':'')+'</span>'+cr+ec+'</div></div>';
+ }).join('');
+ const overlap=replicas.includes('A');
+ $('#rt-fail').setAttribute('aria-pressed',String(routeFailed));
+ $('#rt-fail').textContent=routeFailed?'恢复 A 的 SSD 8':'模拟 A 的 SSD 8 故障';
+ $('#rt-impact').textContent=routeFailed?
+  (overlap?'A 的 SSD 8 同时失去 1 份布局记录和 D1，还剩 2 份记录、4 个分片。':'A 的 SSD 8 只失去 D1，3 份布局记录都还在，剩下 4 个分片。')+
+  '假设路由和其余目标可用，读到有效布局后，任取 3 个有效片即可还原。':
+  '节点 '+replicas.split('').sort().join('、')+' 上，同一块 SSD 的不同目标分别存放 '+key+' 的布局记录和一个 EC 分片。两类目标逻辑独立，共享这块盘的故障风险。';
 }
 document.querySelectorAll('#hash-v1 [data-hash-key]').forEach(b=>b.onclick=()=>showChainHash(b.dataset.hashKey));
-showChainHash('K2');
+$('#rt-fail').onclick=()=>{routeFailed=!routeFailed;showChainHash(routeKey)};
+showChainHash(routeKey);
 const repairRate=$('#repair-rate');
 repairRate.oninput=()=>{
   const p=repairRate.valueAsNumber/100;
@@ -1806,8 +1962,23 @@ function parallelRead(mode){
 $('#pr-swap').onclick=()=>{firstReplica=firstReplica==='A'?'B':'A';parallelRead(parallelMode)};
 document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>parallelRead(b.dataset.pr));
 parallelRead('two');
+// The FDS cells are unordered seed pairs. In Table 4 each column covers three pairs.
+const pmNodes=[...'ABCDEFG'];
+function comparePairs(node){
+ const active=pair=>pair.includes(node);
+ const seedPairs=pmNodes.flatMap((x,i)=>pmNodes.slice(i+1).map(y=>x+y));
+ const cell=p=>'<span class="'+(active(p)?'pm-picked':'')+'">'+p+'</span>';
+ $('#pm-fds').innerHTML=seedPairs.map(cell).join('');
+ $('#pm-bibd').innerHTML=chains.map(c=>{
+  const [x,y,z]=[...c].sort();
+  return '<div><b class="'+(active(c)?'pm-hit':'')+'">'+c+'</b>'+[x+y,x+z,y+z].map(cell).join('')+'</div>';
+ }).join('');
+ document.querySelectorAll('[data-pm]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.pm===node)));
+ $('#pm-result').textContent='与 '+node+' 相关的 6 个配对，在 FDS 的初始表中各占一行，在 BIBD 中分布于 '+chains.filter(active).join('、')+' 三条链。若 '+node+' 离线，另外 6 个节点各参与其中 1 条受影响的链。';
+}
+$('#pm-picker').onclick=e=>{if(e.target.dataset.pm)fail(e.target.dataset.pm)};
 $('#fail').innerHTML=[...'ABCDEFG'].map(x=>'<button>'+x+'</button>').join('');
-function fail(x){document.querySelectorAll('#fail button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===x));$('#chains').innerHTML=chains.map((s,i)=>'<div><small>链 '+(i+1)+'</small>'+[...s].map(c=>'<b class="'+(x===c?'lost':s.includes(x)?'peer':'')+'">'+c+'</b>').join('')+'</div>').join('');$('#redirect').textContent=x+' 失效后，可接手的副本分别是　'+chains.map((s,i)=>s.includes(x)?'链 '+(i+1)+' → '+s.replace(x,'').split('').join('、'):'').filter(Boolean).join('　/　')}
+function fail(x){comparePairs(x);document.querySelectorAll('#fail button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===x));$('#chains').innerHTML=chains.map((s,i)=>'<div><small>链 '+(i+1)+'</small>'+[...s].map(c=>'<b class="'+(x===c?'lost':s.includes(x)?'peer':'')+'">'+c+'</b>').join('')+'</div>').join('');$('#redirect').textContent=x+' 失效后，可接手的副本分别是　'+chains.map((s,i)=>s.includes(x)?'链 '+(i+1)+' → '+s.replace(x,'').split('').join('、'):'').filter(Boolean).join('　/　')}
 $('#fail').onclick=e=>{if(e.target.tagName==='BUTTON')fail(e.target.textContent)};fail('A');
 const zoom=$('dialog');document.querySelectorAll('[data-fig]').forEach(b=>b.onclick=()=>{$('dialog img').src=b.firstChild.src;$('dialog b').textContent=b.firstChild.alt;zoom.showModal()});zoom.onclick=e=>{if(e.target===zoom||e.target.tagName==='BUTTON')zoom.close()};
 
