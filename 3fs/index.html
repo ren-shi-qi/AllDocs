@@ -847,6 +847,80 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
  .px-row.px-key em{font-size:12px}
 }
 @media print{.px-plot,.px-evidence{break-inside:avoid}}
+/* 3.4 · The starting layout determines the direction of the space trade-off. */
+#ec-space,#ec-speed{scroll-margin-top:76px}
+#ec-space{padding:15px 18px;background:white;border:1px solid #cddbeb;border-radius:12px}
+.vs-top,.vs-title,.vs-controls,.vs-legend,.vs-heading{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
+.vs-top,.vs-title,.vs-heading{justify-content:space-between}
+.vs-top h4,.vs-heading h4{margin:0;font-size:18px;line-height:1.5}
+.vs-controls{gap:5px;padding:3px;border-radius:9px;background:#eff3fc}
+.vs-controls button{border:0;background:none;border-radius:7px;color:#25456e;font:inherit;font-size:15px;font-weight:700;line-height:1.4;min-width:68px;padding:5px 12px;cursor:pointer}
+.vs-controls button[aria-pressed=true]{background:#4642a4;color:white}
+.vs-controls button:not([aria-pressed=true]):hover{background:#dfe6fb}
+.vs-legend{margin:5px 0 10px;color:#45607e;font-size:13px}
+.vs-legend span{display:inline-flex;align-items:center;gap:5px}
+.vs-legend i{height:10px;width:13px;border-radius:2px}
+.vs-data{background:#286cc6}
+.vs-copy{background:repeating-linear-gradient(135deg,#b2c9f2 0 5px,#d0dff9 5px 9px)}
+.vs-parity{background:#efae48}
+.vs-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vs-card{background:#f7faff;border:1px solid #dce6f2;border-radius:9px;padding:12px 15px;min-width:0}
+.vs-title{font-size:16px;margin-bottom:8px;gap:4px 9px}
+.vs-title strong{font-size:16px;color:#007060}
+.vs-ram .vs-title strong{color:#a35505}
+.vs-bar{display:grid;grid-template-columns:56px minmax(0,1fr) 73px;align-items:center;gap:9px;font-size:14px;line-height:1.4;min-height:31px;font-variant-numeric:tabular-nums}
+.vs-bar>b{text-align:right;white-space:nowrap}
+.vs-track{display:flex;height:16px;background:#e5ecf6;border-radius:3px;overflow:hidden}
+.vs-track>i{width:50%;border-right:1px solid white}
+#ec-space .vs-card p{margin:8px 0 0;border-top:1px solid #dce6f2;padding-top:8px;font-size:14px;line-height:1.55}
+#ec-space .vs-card p b{color:#214e9d;white-space:nowrap}
+#ec-space .vs-note{display:block;font-size:13px;line-height:1.6;margin:10px 0 0}
+.vs-heading{margin:16px 0 8px}
+.vs-heading span{color:#526681;font-size:14px}
+#ec-speed table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:0;background:#fff;font-size:14px;line-height:1.58}
+#ec-speed th,#ec-speed td{padding:9px 12px;white-space:normal;word-break:normal;font-weight:400;color:inherit;text-align:left;border:1px solid #d4e0ee;overflow-wrap:anywhere}
+#ec-speed thead th{background:#e8eff9;color:#163e76;font-weight:700}
+#ec-speed thead th:nth-child(1){width:13%}
+#ec-speed thead th:nth-child(2){width:24%}
+#ec-speed thead th:nth-child(3){width:29%}
+#ec-speed tbody th{color:#164986;font-weight:bold}
+#ec-speed tbody td:last-child{background:#f5f9fe}
+#ec-speed td b{color:#1752a2}
+#ec-tradeoff .vs-decision{padding:12px 15px;border-left:4px solid #705aba;background:#f0eefc;border-radius:0 8px 8px 0;font-size:15px;line-height:1.65;margin:12px 0}
+#ec-tradeoff .vs-decision b{color:#493593}
+@media(max-width:915px){
+ .vs-cards{gap:9px}
+ .vs-card{padding:10px}
+ #ec-space{padding:12px}
+ #ec-speed th,#ec-speed td{padding:8px}
+ .vs-title,.vs-title strong{font-size:15px}
+}
+@media(max-width:800px){
+ .vs-cards{grid-template-columns:minmax(0,1fr)}
+ #ec-speed table,#ec-speed tbody,#ec-speed tr,#ec-speed th,#ec-speed td{display:block}
+ #ec-speed table{position:relative}
+ #ec-speed thead{position:absolute;left:0;top:0;clip-path:inset(50%);width:100%;height:1px;overflow:hidden}
+ #ec-speed thead th:nth-child(n){width:auto}
+ #ec-speed table{background:none}
+ #ec-speed tr{margin:0 0 10px;border:1px solid #d4e0ee;border-radius:8px;overflow:hidden;background:white}
+ #ec-speed tbody th,#ec-speed td{padding:8px 11px;border:0;width:100%}
+ #ec-speed tbody th{background:#e8eff9}
+ #ec-speed td{display:grid;grid-template-columns:5em minmax(0,1fr);gap:5px}
+ #ec-speed td::before{content:attr(data-name);font-weight:600;color:#3c5f87}
+ #ec-speed td+td{border-top:1px solid #e0e8f1}
+}
+@media(max-width:480px){
+ .vs-top,.vs-heading{align-items:flex-start;flex-direction:column}
+ .vs-controls{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+ .vs-controls button{min-width:0;padding:7px 6px}
+ .vs-bar{grid-template-columns:52px minmax(0,1fr) 60px;gap:6px;font-size:13px}
+ .vs-legend{margin:9px 0;gap:5px 10px}
+ .vs-title,.vs-title strong{font-size:14px}
+ .vs-top h4,.vs-heading h4{font-size:17px}
+ #ec-space{padding:10px}
+ #ec-speed td{grid-template-columns:4.5em minmax(0,1fr)}
+}
+@media print{.vs-card,#ec-speed tr{break-inside:avoid}}
 </style>
 <header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语</a><a href="#base">01　原理</a><a href="#reliability">02　可靠性</a><a href="#performance">03　性能与选型</a><a href="#appendix">附录</a></div></nav></header>
 <div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>原理、可靠性与性能选型</h2><p>论文披露，DeepSeek 每天服务的 token 超过 100 万亿个。一次追问换了台 GPU，上一轮的缓存还能用吗？跟着请求看数据怎么读、故障怎么处理、接口怎么选。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
@@ -902,6 +976,8 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
 <dd>微软的分布式存储系统。它用磁盘配对的方式分散故障恢复流量，3FS 则用 BIBD 安排链成员。</dd>
 <dt><a href="#ec-layout">EC · 纠删码</a></dt>
 <dd>将数据切成若干片并生成校验片。部分分片丢失后，可用足够多的剩余分片重建。</dd>
+<dt><a href="#ec-tradeoff">vSegment · 虚拟内存段</a></dt>
+<dd>把多个成员的内存空间组织成一个逻辑段，按条带分散数据。条带布局和对象副本数分别配置。第 3.4 节用单份条带讨论增加 EC 的取舍。</dd>
 <dt><a href="#lazy-repair">概率式惰性修复</a></dt>
 <dd>对 EC 编码的推理缓存，等到降级读时，才按概率决定是否把重建的分片写回磁盘。</dd>
 </dl></div>
@@ -1437,7 +1513,25 @@ pages[11].body+
 '<div class="px-next"><b>怎样批量取回命中的块？</b> 训练样本能预先索引文件偏移，KV 块却在不断新增和淘汰。沿用 USRBIO，缓存层还要维护每个键对应的文件与偏移。<strong>专用客户端按缓存键批量取块。</strong> <a href="#moon">Mooncake 的文件映射 ↘</a></div>';
 item('data',pages[13].title,pages[13].body,ref(pages[13].page,pages[13].ref));
 endTopic();
-out+='<div class="conclude"><h3>把三次选择分开</h3><p><b>用什么接口？</b> 文件先测 POSIX，批量提交和拷贝开销高时评估 USRBIO。按缓存键读写 KV 可用专用客户端。</p><p><b>用什么布局？</b> 经常局部更新的块保留副本，稳定满块可以用 EC 换容量。</p><p><b>坏了还能读吗？</b> 同时检查块状态有没有可用副本、数据能否取齐，以及故障时的响应时间。</p></div></section>';
+topic('ec-tradeoff','3.4','SSD 与内存 vSegment 的 EC 取舍','EC 能省空间，读写也一定更快吗？');
+out+=`<p class="chapter-lead"><strong>EC 不保证读写提速，省不省空间取决于原来存了几份。</strong> 3FS 把双副本换成 EC，能省掉部分冗余，一个块还可以分到多块 SSD 并行读。单份内存 vSegment 已能按条带并行传输，再加校验片主要是为了在缺片时恢复数据。</p>
+<div id="ec-space">
+ <div class="vs-top"><h4>同样保存 100 GiB 有效数据</h4><div class="vs-controls" role="group" aria-label="选择数据片数和校验片数">
+  <button data-vs-k="4" aria-pressed="false">4+2</button><button data-vs-k="8" aria-pressed="true">8+2</button><button data-vs-k="10" aria-pressed="false">10+2</button>
+ </div></div>
+ <div class="vs-legend"><span><i class="vs-data"></i>原始数据</span><span><i class="vs-copy"></i>第二份副本</span><span><i class="vs-parity"></i>校验片</span></div>
+ <div id="vs-capacity" class="vs-cards" aria-live="polite"></div>
+ <small class="vs-note">容量算例 · EC 占用 = 有效数据 × (k + 2) / k，k 为数据片数。按满条带计算，忽略元数据、对齐与迁移临时空间。内存 EC 是设计推演，vSegment 副本数可单独配置。若内存原本就存两份，容量变化与双副本 SSD 一样。</small>
+</div>
+<div id="ec-speed">
+ <div class="vs-heading"><h4>3FS 普通文件读写，时间花在哪里？</h4><span id="vs-example"></span></div>
+ <table aria-label="3FS 双副本与 EC 读写路径对比"><thead><tr><th scope="col">操作</th><th scope="col">双副本复制链</th><th scope="col" id="vs-ec-head">EC</th><th scope="col">对速度的影响</th></tr></thead><tbody id="vs-operations"></tbody></table>
+</div>
+<div class="vs-decision"><b>内存 vSegment 怎么选？</b> 如果缺块能从 SSD 快速补回，单份条带可以保留更多热 KV。若缺一片就要重算很长的前缀，可评估 EC。要让故障时的读请求成功，数据片和校验片需分散到独立故障域，布局信息也要可读。建议在相同内存预算下回放同一批请求，比较命中率、写吞吐和故障时的 P99 读延迟。</div>
+<small>表中只计算数据和校验片。论文没有在相同硬件和负载下对照双副本与 EC。图 7 的 14.7 ms 衡量整个缓存池取数的表现，无法单独归因于 EC。</small>`;
+out+='<div class="study"><small>'+ref(7,'论文 §3.5 · 读写流程')+'　'+ref(11,'§6.2 · KV 实测')+'　'+link('https://docs.ceph.com/en/tentacle/rados/operations/erasure-code/#erasure-coded-pool-overhead','EC 容量公式')+'</small><a href="#parallel-read">并行读演示 ↑</a><a href="#convert">布局转换 ↑</a><a href="#limits">元数据容错 ↑</a></div>';
+endTopic();
+out+='<div class="conclude"><h3>把三次选择分开</h3><p><b>用什么接口？</b> 文件先测 POSIX，批量提交和拷贝开销高时评估 USRBIO。按缓存键读写 KV 可用专用客户端。</p><p><b>用什么布局？</b> 频繁改写的文件块保留副本，稳定满块可改用 EC 节省空间。内存若从单份条带起步，EC 要额外占用校验空间。</p><p><b>坏了还能读吗？</b> 同时检查块状态有没有可用副本、数据能否取齐，以及故障时的响应时间。</p></div></section>';
 // Appendix. Each drill-down is collapsed until the reader follows a link or expands it.
 out+='<div id="appendix" role="region" aria-labelledby="appendix-title"><div class="aid-title"><h2 id="appendix-title">附录 · 原图与深入讨论</h2><button class="fold" id="close-refs">收起全部附录</button></div><p>点击标题展开，或从核心观点跳到具体图表。正文中的 ↘ 也能直接打开对应附录。</p>';
 const appendixGroup=(n,title,id)=>{out+='<h3 class="aid-section" data-back="'+id+'"><b>'+n+'</b>'+title+'<a href="#'+id+'">回到正文 ↑</a></h3>'};
@@ -1448,7 +1542,7 @@ out+=guideRow('01　版本与目标','从训练文件走向在线推理。vnext 
 guideRow('02　为何独立建池','长前缀命中考验读带宽。两组聊天缓存块复用间隔的 P99.9 都超过 46 小时。独立 SSD 池以较低的单位容量成本保留历史块，也能让不同计算节点共享。',[['scenes','负载差异'],['prefix-demand','长前缀与隔天复用'],['prefix-stats','完整分位数'],['model-blocks','模型压缩'],['pool-compare','调度对照']])+
 guideRow('03.1　客户端','保留 FUSE 兼容性，USRBIO 用共享缓冲区批量交付文件数据。推理取回 KV 后，引擎用 GDR 按层加载，计算节点网卡参与两个阶段。',[['io-path','Iov 与 Ior'],['file-paths','进程退出回收'],['api-paths','取回前缀'],['gpu-path','GDR 与 GDS']])+
 guideRow('03.2　文件元数据','FoundationDB 保证目录事务一致。只读打开省去持久化写，代价是放宽打开后删除文件的语义。同一文件的属性更新汇到同一服务再合并。',[['file-ops','目录事务'],['directory','更新与删除'],['metadata-ha','容错上限']])+
-guideRow('03.3　复制与 EC','BIBD 分散故障后的读流量。复制链按块分担读取，EC 在块内并行读片。稳定满块能转 EC，局部改写时回到副本，避免跨节点事务。',[['chain-reads','CRAQ'],['balance','BIBD 分流'],['route-retry','旧版读写'],['parallel-read','并行读取'],['convert','双向转换']])+
+guideRow('03.3　复制与 EC','BIBD 分散故障后的读流量。复制链按块分担读取，EC 在块内并行读片。稳定满块能转 EC，局部改写时回到副本，避免跨节点事务。',[['chain-reads','CRAQ'],['balance','BIBD 分流'],['route-retry','旧版读写'],['parallel-read','并行读取'],['convert','双向转换'],['ec-tradeoff','SSD 与内存 EC']])+
 guideRow('03.4　KV 专用通道','客户端按缓存键取块，存储节点仍维护本地索引。空间满时按 LRU 打孔，故障时按访问机会修复，减少对即将淘汰的冷块的写入。',[['hash-v1','从键到 SSD'],['kv-index','缓存表配置'],['local-kv','本地索引'],['eviction','打孔'],['lazy-repair','概率修复']])+
 guideRow('03.5　拥塞控制','论文部署中，接收端最多允许 32 个接收请求同时在途。发往同一节点的请求合成一次 RPC，只占一个名额。逐条发送更容易耗尽名额。',[['incast','收发与授权']])+
 guideRow('04　实测与运维','预处理看任务完成时间，训练看检查点写入峰值，推理同时看读齐 KV 的尾延迟、保留时间和一周命中率。换盘时应同时看磁盘与客户端曲线。',[['node-hardware','节点硬件'],['deployment-table','三类集群'],['graysort','排序'],['checkpoint','检查点'],['disk-test','换盘'],['cache-perf','推理'],['small-files','小文件与清理']])+
@@ -2103,6 +2197,32 @@ function parallelRead(mode){
 $('#pr-swap').onclick=()=>{firstReplica=firstReplica==='A'?'B':'A';parallelRead(parallelMode)};
 document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>parallelRead(b.dataset.pr));
 parallelRead('two');
+// The two cards share a 200 GiB scale. Vary k, keeping the shard size fixed for the I/O example.
+function showEcCost(k){
+ const size=k*64,parity=200/k,physical=100+parity;
+ const fmt=n=>String(Math.round(n*10)/10);
+ const capacity=fmt(10000/physical);
+ const bar=(label,total,other)=>'<div class="vs-bar"><span>'+label+'</span><span class="vs-track" aria-hidden="true"><i class="vs-data"></i>'+other+'</span><b>'+total+' GiB</b></div>';
+ const card=memory=>'<div class="vs-card'+(memory?' vs-ram':'')+'"><div class="vs-title"><b>'+(memory?'内存 vSegment · 单份条带':'3FS SSD · 双副本')+'</b><strong>'+(memory?'多占 '+fmt(parity):'节省 '+fmt((200-physical)/2))+'%</strong></div>'+
+   (memory?bar('单份',100,''):bar('双副本',200,'<i class="vs-copy"></i>'))+
+   bar(k+'+2',fmt(physical),'<i class="vs-parity" style="width:'+parity/2+'%"></i>')+
+   '<p>若物理'+(memory?'内存':'容量')+'固定为 100 GiB，能存的有效数据从 <b>'+(memory?'100 降至 ':'50 增至 ')+capacity+' GiB</b>。'+
+   (memory?'写入要额外编码，丢失同组任意两片仍能解码还原。':'用 '+fmt(parity)+' GiB 校验替代原来的 100 GiB 额外副本。')+'</p></div>';
+ document.querySelectorAll('[data-vs-k]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.vsK===k)));
+ $('#vs-capacity').innerHTML=card(false)+card(true);
+ $('#vs-example').textContent='算例 · 1 块 '+size+' KiB，每片 64 KiB';
+ $('#vs-ec-head').textContent=k+'+2 EC';
+ const ops=[
+ ['读一个整块','选一个可读副本，直接返回 '+size+' KiB。','先取布局，再并发请求 '+k+' 个数据片和 1 个校验片。先到 '+k+' 片即可还原。','<b>单盘带宽受限时可能更快。</b> 多盘可同时读，但要多查一次布局，缺数据片还需解码。'],
+ ['批量读多块','不同块可分给不同副本并行读。','块间和块内都可并行，单块要发出更多请求。','若客户端网卡已经跑满，再增加并发也难提高总吞吐。'],
+ ['整块写入','客户端发 '+size+' KiB 给 A，A 再转发 '+size+' KiB 给 B，收到确认后提交。','客户端编码，并行发 '+(k+2)+' 片，共 <b>'+(size+128)+' KiB</b>。分片写齐后提交布局。','<b>总写入量减少，客户端却要多发 '+fmt(parity)+'%。</b> 磁盘写带宽受限时可能受益，编码、慢片和客户端出口会限制提速。'],
+ ['局部改写','沿复制链更新修改范围。','已转 EC 的块要先恢复为副本，再改写。','频繁改小段会增加转换开销，保留复制布局通常更合适。']
+ ];
+ $('#vs-operations').innerHTML=ops.map(([op,...cells])=>'<tr><th scope="row">'+op+'</th>'+cells.map((html,i)=>'<td data-name="'+['双副本',k+'+2 EC','速度影响'][i]+'"><div>'+html+'</div></td>').join('')+'</tr>').join('');
+}
+document.querySelectorAll('[data-vs-k]').forEach(b=>b.onclick=()=>showEcCost(+b.dataset.vsK));
+showEcCost(8);
+
 // Client and server can have different chain versions during reconfiguration.
 // "Read" and "write" below are two independent examples, not a read-modify-write.
 const rrPhases=[
