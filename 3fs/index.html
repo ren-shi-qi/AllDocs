@@ -757,7 +757,51 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
  .pm-array{gap:2px;font-size:12px}
  #fds-bibd .pick button{padding:4px 8px}
  #fds-bibd .pm-head{font-size:14px}
+}/* Walk one file operation through a replica-chain change. */
+#route-retry{background:white;border:1px solid #cbdceb;border-radius:13px;padding:17px 20px;margin:14px 0 8px;scroll-margin-top:12px}
+#route-retry .rr-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px}
+#route-retry .rr-tabs button{font-size:15px;font-weight:600;background:#edf3fb;color:#26517b;border-radius:7px;line-height:1.45;padding:9px 3px}
+#route-retry button[aria-pressed=true]{color:#fff;background:#184f9f}
+#route-retry button:focus-visible{outline:3px solid #9a6111;outline-offset:2px}
+.rr-state{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.rr-snapshot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;align-items:center;border:1px solid #c9ddeb;border-radius:8px;padding:10px 14px;color:#173b66;font-size:15px}
+.rr-snapshot b{color:inherit}
+.rr-snapshot strong{font-size:19px;word-spacing:1px}
+.rr-snapshot.rr-old{background:#fff5e6;border-color:#e7c995;color:#8b4e05}
+#rr-match{font-size:14px;color:#007061;font-weight:bold;text-align:center}
+#rr-match.rr-old{color:#a64d0b}
+#route-retry .rr-caption{margin:9px 0 13px;color:#425e79;font-size:14px;line-height:1.56;max-width:none}
+.rr-cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.rr-io{--fill:#eaf2ff;--line:#b6ccec;--ink:#174c96;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.rr-io.rr-write{--fill:#e4f6f1;--line:#aed7cb;--ink:#036153}
+#route-retry .rr-io h4{font-size:16px;display:flex;align-items:baseline;gap:12px;color:var(--ink);margin:0;background:var(--fill);padding:10px 13px}
+.rr-io h4 b{font-size:18px}
+.rr-io ol{padding:5px 14px;margin:0;list-style:none}
+.rr-io li{position:relative;padding:7px 0 7px 33px;color:#344f6a;font-size:14px;line-height:1.55}
+.rr-io li b{display:block;color:#173558;font-size:15px}
+.rr-io li span{position:absolute;top:8px;left:0;display:grid;place-items:center;width:23px;height:23px;background:var(--fill);color:var(--ink);border-radius:50%;font-size:13px;font-weight:bold}
+.rr-io li:not(:last-child):after{content:"";position:absolute;left:11px;top:31px;bottom:-8px;border-left:2px solid var(--line)}
+#route-retry .rr-summary{background:#eff5fc;padding:10px 13px;margin-top:12px;border-radius:7px;color:#234464;font-size:15px;line-height:1.62}
+#route-retry small{margin:8px 0 0;line-height:1.55}
+#rr-source code{overflow-wrap:anywhere}
+@media(max-width:930px){
+ .rr-snapshot{display:grid;justify-items:center;justify-content:center;text-align:center}
+ #route-retry .rr-tabs button{font-size:14px}
 }
+@media(max-width:735px){
+ #route-retry{padding:12px}
+ #route-retry .rr-tabs{grid-template-columns:1fr 1fr;margin-bottom:10px}
+ #route-retry .rr-tabs button{font-size:13px}
+ .rr-state{grid-template-columns:1fr 1fr;gap:7px}
+ .rr-snapshot{padding:7px 2px;font-size:13px;line-height:1.4}
+ .rr-snapshot strong{font-size:16px;word-spacing:0}
+ #rr-match{grid-column:1/-1;grid-row:2}
+ .rr-cols{grid-template-columns:1fr;gap:10px}
+ .rr-io ol{padding:4px 10px}
+ #route-retry .rr-io h4{font-size:15px}
+ #route-retry .rr-caption,#route-retry .rr-summary{font-size:14px}
+}
+@media print{#route-retry{break-inside:avoid}}
 </style>
 <header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语</a><a href="#base">01　原理</a><a href="#reliability">02　可靠性</a><a href="#performance">03　性能与选型</a><a href="#appendix">附录</a></div></nav></header>
 <div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>原理、可靠性与性能选型</h2><p>论文披露，DeepSeek 每天服务的 token 超过 100 万亿个。一次追问换了台 GPU，上一轮的缓存还能用吗？跟着请求看数据怎么读、故障怎么处理、接口怎么选。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
@@ -1246,11 +1290,23 @@ endTopic();
 bridge('命中长度告诉我们哪些块可以复用。真正取数时，先要读到块的布局，再要拿到足够的数据。','reliability','模拟一次故障');
 // Failure handling
 part('reliability',2,'可靠性','故障时怎样继续读取，读完如何恢复冗余？',5);
-topic('replica-failure','2.1','副本失联与重新入链','复制链 A → B → C 中的 B 失联，谁接手？');
-out+='<div class="board"><h4>假设链 A → B → C 中的 B 失联</h4>'+lane('<b>心跳超时</b>管理服务判定 B 不可用<br>B 与主节点失联超时后停服','<b>链版本递增</b>可用链变成 A → C<br>B 被移至链尾等待恢复','<b>拒绝过期请求</b>服务端核对链版本<br>客户端刷新路由并重试')+
-'<h4>B 重新上线后的顺序</h4>'+lane('<b>先恢复写入</b>A → C → B<br>B 暂不提供读取','<b>再比对历史块</b>以 C 为准比对块版本<br>补齐缺失或过期数据','<b>同步完成</b>默认保持 A → C → B<br>B 也能服务读取','newpath')+
-'<small>恢复期间，C 把局部修改合成整块后发给 B。B 追平后恢复读取，默认留在链尾。多条链可按 BIBD 分散放置，让更多节点分担读流量。<a href="#fds-bibd">与 FDS 配对方法对比 ↘</a></small></div>';
-out+='<div class="study"><small>'+ref(8,'论文 §4')+'　'+link(old+'#data-recovery','恢复流程')+'</small><a href="#chain-return">何时调回 ABC ↘</a><a href="#balance">模拟读流量转移 ↘</a></div>';
+topic('replica-failure','2.1','副本失联与重新入链','B 失联，带着旧链版本的读写请求怎么办？');
+const rrStorage=codeRoot+'src/storage/service/',rrClient=readSrc+'storage/',rrTests=codeRoot+'tests/storage/service/TestIncorrectRoutingInfo.cc';
+out+=`<p class="chapter-lead"><strong>“过期”指请求携带的复制链版本已经落后。</strong> 客户端记住的是 A → B → C。B 心跳超时后，管理服务把可用链改成 A → C。即使文件内容没变，也要核对链版本，以免从落后的副本读数据，或沿旧链写入。</p>
+<div id="route-retry">
+ <div class="rr-tabs" role="group" aria-label="切换复制链的故障与恢复阶段">
+  <button data-rr="0" aria-pressed="true">① 客户端还用旧链</button><button data-rr="1" aria-pressed="false">② 已刷新路由</button>
+  <button data-rr="2" aria-pressed="false">③ B 回来同步</button><button data-rr="3" aria-pressed="false">④ B 已追平</button>
+ </div>
+ <div id="rr-body" aria-live="polite" aria-atomic="true">
+  <div class="rr-state"><div id="rr-cache" class="rr-snapshot"></div><div id="rr-match"></div><div id="rr-server" class="rr-snapshot"></div></div>
+  <p id="rr-caption" class="rr-caption"></p>
+  <div class="rr-cols"><div class="rr-io" id="rr-read"></div><div class="rr-io rr-write" id="rr-write"></div></div>
+  <div class="rr-summary" id="rr-summary"></div>
+ </div>
+ <small>这里按开源 vnext 的普通文件默认批量读和客户端写演示，链版本号为示意。论文 §4 概述了版本不符时的拒绝与重试，代码对发给当前链头的写请求另有处理。</small>
+</div>`;
+out+='<div class="study"><small>'+ref(8,'论文 §4')+'　'+link(rrStorage+'StorageOperator.cc#L608-L639','读版本校验')+'　'+link(rrStorage+'StorageOperator.cc#L1399-L1423','写入复核')+'</small><a href="#rr-source">版本校验和重试细节 ↘</a><a href="#chain-return">何时调回 ABC ↘</a><a href="#balance">故障分流 ↘</a></div>';
 endTopic();
 topic('ec-failure','2.2','降级读之后的修复写回','客户端已解码，为什么还要修复？');
 out+='<p class="chapter-lead" id="decode-owner"><strong>解码把完整数据交给本次请求，写回才能恢复磁盘上的冗余。</strong> 在 <a href="#degraded">1.2 的缺片演示 ↑</a> 中，缺少 D3 时客户端能交付 C0，但丢失的 64 KiB 分片还需要重新传输并写入 SSD。</p>'+
@@ -1319,7 +1375,7 @@ out+=guideRow('01　版本与目标','从训练文件走向在线推理。vnext 
 guideRow('02　为何独立建池','长前缀可能跨越大量数据块，隔天复用又需要大容量。模型压缩减少每块占用，独立 SSD 池让空闲的计算节点也能复用历史前缀。',[['scenes','负载差异'],['prefix-stats','两组分位数'],['model-blocks','模型压缩'],['pool-compare','调度对照']])+
 guideRow('03.1　客户端','保留 FUSE 兼容性，USRBIO 用共享缓冲区批量交付文件数据。推理取回 KV 后，引擎用 GDR 按层加载，计算节点网卡参与两个阶段。',[['io-path','Iov 与 Ior'],['file-paths','进程退出回收'],['api-paths','取回前缀'],['gpu-path','GDR 与 GDS']])+
 guideRow('03.2　文件元数据','FoundationDB 保证目录事务一致。只读打开省去持久化写，代价是放宽打开后删除文件的语义。同一文件的属性更新汇到同一服务再合并。',[['file-ops','目录事务'],['directory','更新与删除'],['metadata-ha','容错上限']])+
-guideRow('03.3　复制与 EC','BIBD 分散故障后的读流量。复制链按块分担读取，EC 在块内并行读片。稳定满块能转 EC，局部改写时回到副本，避免跨节点事务。',[['chain-reads','CRAQ'],['balance','BIBD 分流'],['parallel-read','并行读取'],['convert','双向转换']])+
+guideRow('03.3　复制与 EC','BIBD 分散故障后的读流量。复制链按块分担读取，EC 在块内并行读片。稳定满块能转 EC，局部改写时回到副本，避免跨节点事务。',[['chain-reads','CRAQ'],['balance','BIBD 分流'],['route-retry','旧版读写'],['parallel-read','并行读取'],['convert','双向转换']])+
 guideRow('03.4　KV 专用通道','客户端按缓存键取块，存储节点仍维护本地索引。空间满时按 LRU 打孔，故障时按访问机会修复，减少对即将淘汰的冷块的写入。',[['hash-v1','从键到 SSD'],['kv-index','缓存表配置'],['local-kv','本地索引'],['eviction','打孔'],['lazy-repair','概率修复']])+
 guideRow('03.5　拥塞控制','论文部署中，接收端最多允许 32 个接收请求同时在途。发往同一节点的请求合成一次 RPC，只占一个名额。逐条发送更容易耗尽名额。',[['incast','收发与授权']])+
 guideRow('04　实测与运维','预处理看任务完成时间，训练看检查点写入峰值，推理同时看读齐 KV 的尾延迟和跨天命中率。换盘时应同时看磁盘与客户端曲线。',[['node-hardware','节点硬件'],['deployment-table','三类集群'],['graysort','排序'],['checkpoint','检查点'],['disk-test','换盘'],['cache-perf','推理'],['small-files','小文件与清理']])+
@@ -1596,12 +1652,22 @@ link(moonAllocate,'Master 分配')+'　'+link(moonFree,'回收与访问记录')+
 out+='</div>';
 endAside();
 appendixGroup('02','故障与修复','reliability');
-aside('副本恢复 · 心跳、链版本与首选顺序 ABC','rejoin');
-item('old','节点掉线后，先隔离旧路由，再恢复副本',
-'<p>如果更新传到一半，B 失联了，客户端可能还记着旧的复制链。管理服务调整成员并递增链版本，存储节点据此拒绝过期请求。</p>'+
-'<div class="board"><h4>假设链 A → B → C 中的 B 失联</h4>'+lane('<b>心跳超时</b>管理服务判定 B 不可用<br>B 与主节点失联超时后停服','<b>链版本递增</b>可用链变成 A → C<br>B 被移至链尾等待恢复','<b>拒绝过期请求</b>服务端核对链版本<br>客户端刷新路由并重试')+
-'<h4>B 重新上线后的顺序</h4>'+lane('<b>先恢复写入</b>A → C → B<br>B 暂不提供读取','<b>再比对历史块</b>以 C 为准比对块版本<br>补齐缺失或过期数据','<b>同步完成</b>默认保持 A → C → B<br>B 也能服务读取','newpath')+
-'<small>管理服务采用主备部署，持久状态保存在 FoundationDB。恢复期间，前驱把局部更新扩展为完整块发送，避免在落后副本上直接打补丁。</small></div>',link(old+'#data-recovery','main · 恢复流程')+'　'+ref(8,'§4'));
+aside('副本恢复 · 旧路由、读写重试与首选顺序 ABC','rejoin');
+out+='<div class="board" id="rr-source"><h3>链版本不匹配，谁刷新路由、谁发起重试？</h3>'+
+'<p><b>链版本标记路由，块版本标记数据。</b> 管理服务把同一条链的可用成员从 A → B → C 改为 A → C，链版本就会变化。即使块内容完全没改，原先带 v17 的读请求也可能在 C 收到 v18 后被拒绝。</p>'+
+lane('<b>检测故障</b>主管理服务收不到 B 的心跳，超时后标记它不可用。','<b>调整成员</b>把 B 移到链尾等待恢复，更新链版本。B 与主服务失联超时后自行停服。','<b>处理旧请求</b>客户端可刷新管理服务下发的路由。若存储端版本落后，服务端也要更新路由。')+
+'<p>论文 §4 概括了拒绝、刷新、重试的过程。下表按开源 vnext 的普通文件存储请求展开。版本比较还受路径与配置影响。</p>'+
+grid(['遇到的情况','存储服务如何处理','客户端看到什么'],[
+ ['读请求 v17 → C 已到 v18','默认批量读严格比对版本，C 不用旧路由返回数据。','遇到版本不匹配，客户端刷新路由，用新版本重试未完成的读取。'],
+ ['写请求 v17 → A 仍是链头','获得块锁后再次确认链头身份与本地存储目标。条件满足可将写请求改用 v18，沿 A → C 提交。','客户端等提交确认。旧版本写请求有机会在本次调用内成功。'],
+ ['写到不再是链头的目标','拒绝以旧链头的身份写入。若锁等待期间更换了本地存储目标，也要停止原路径。','遇到可重试的路由错误，按最新路由找到当前链头后重试。'],
+ ['请求 v18 → 节点仍在 v17','严格读或客户端写遇到版本超前，存储节点也会触发路由刷新。','客户端可能短暂等待、重试，直到路由一致或超过重试时限。'],
+ ['请求发往已失联的 B','若 B 不可达，可能没有任何响应。','可能先遇到连接失败或超时。读可切到其他可读副本，写必须找到当前链头。']
+],'config-grid')+
+'<p><b>应用要自己重发吗？</b> 一般由 3FS 客户端对可重试错误重试。若持续失败，最终错误会返回上层。若写请求已发出但确认丢失，仅凭超时无法判断是否已提交，应用应先确认操作结果和重试语义。</p>'+
+'<small>默认批量读开关 <code>batch_read_ignore_chain_version</code> 为 false。<code>AllowOlderRequest</code> 是客户端写入链头时的判断，链内转发还有独立的版本检查。示例不推断线上部署是否调整过这些参数。</small>'+
+'<small>'+ref(8,'论文 §4')+'　'+link(rrStorage+'TargetMap.cc#L174-L194','版本比较')+'　'+link(rrStorage+'StorageOperator.h#L52','默认读配置')+'　'+link(rrStorage+'StorageOperator.cc#L608-L639','读目标检查')+'　'+link(rrStorage+'StorageOperator.cc#L364-L386','写入链头校验')+'　'+link(rrStorage+'StorageOperator.cc#L1399-L1423','持锁复核')+'</small>'+
+'<small>'+link(rrClient+'StorageClientImpl.h#L1165-L1184','未完成请求')+'　'+link(rrClient+'StorageClientImpl.h#L1285-L1308','刷新与退避')+'　'+link(rrClient+'StorageClientImpl.h#L1037-L1066','重试时限')+'　'+link(rrTests+'#L106-L154','旧版写入测试')+'　'+link(rrTests+'#L523-L578','读版本测试')+'　<a href="#route-retry">回到读写演示 ↑</a></small></div>';
 const mgmtdCode='https://github.com/deepseek-ai/3FS/blob/a17ef08a098acd5427c9179dbed7c3d82335e3f7/src/mgmtd/service/';
  out+=extra('同步完成后，A → C → B 还会变回 A → B → C 吗？',
  '<div id="chain-return"><p><b>开源默认配置下顺序保持 A → C → B。</b> B 追平后由 SYNCING 变为 SERVING，此时 A、C、B 都能承担读取。</p>'+
@@ -1962,6 +2028,80 @@ function parallelRead(mode){
 $('#pr-swap').onclick=()=>{firstReplica=firstReplica==='A'?'B':'A';parallelRead(parallelMode)};
 document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>parallelRead(b.dataset.pr));
 parallelRead('two');
+// Client and server can have different chain versions during reconfiguration.
+// "Read" and "write" below are two independent examples, not a read-modify-write.
+const rrPhases=[
+ {
+  client:[17,'A → B → C'],server:[18,'A → C'],
+  caption:'A、C 已经收到 v18，客户端仍用 v17。下面分别看一次读和一次写。若请求直接发给失联的 B，客户端可能先遇到连接失败或超时。',
+  read:['C 在线，仍可能拒绝旧读请求',
+    ['客户端 → C，携带 v17','客户端按旧路由选择了 C 读这个块。'],
+    ['C 已用 v18，返回版本不匹配','默认批量读要求版本一致。C 拒绝本次读取，不返回块数据。'],
+    ['客户端更新路由，重试未完成的读','客户端向管理服务刷新路由，再带 v18 从 A 或 C 取一份已提交的数据。']],
+  write:['A 仍是链头，可以沿新链写入',
+    ['客户端 → A，携带 v17','写入交给链头 A。A 没有失联，且仍是 v18 的链头。'],
+    ['A 锁住该块后再次检查','若链头仍是 A 上的同一个存储目标，A 就能改用 v18 处理这次写入。'],
+    ['按 A → C 写，确认沿 C → A 返回','若检查发现 A 已不再是链头，A 会拒绝写入。客户端刷新路由，向新链头重试。']],
+  note:'新链可用后，读写无需等待 B 恢复。遇到可重试的错误，3FS 客户端会自动重试，应用可能感到延迟增加。如果到达重试时限仍未成功，客户端会向上层返回错误。'
+ },
+ {
+  client:[18,'A → C'],server:[18,'A → C'],
+  caption:'客户端已取得新路由，B 暂时不参与服务。这里展示两条独立请求，读和写都使用 v18。',
+  read:['从 A 或 C 选一个可读副本',
+    ['客户端 → C，携带 v18','假设客户端本次选中 C，也可以选择 A。'],
+    ['C 检查链版本和副本状态','版本匹配，且 C 的数据已追平。'],
+    ['返回一份已提交的数据','默认强一致读遇到待提交版本时需要重试，无需等 B 上线。']],
+  write:['只经过当前可用链 A → C',
+    ['客户端把新写入发给 A','A 是当前链头，收到请求后准备更新。'],
+    ['A → C 转发写入','当前链尾 C 完成提交后，向 A 确认。'],
+    ['A 提交，回复客户端','本次写入无需等待 B。B 缺少的这次更新将在恢复时补齐。']],
+  note:'请求已经可以继续，冗余尚未恢复。此时最新数据只有 A、C 两份，继续发生故障时，可供读取和恢复的副本会更少。'
+ },
+ {
+  client:[19,'A → C → B'],server:[19,'A → C → B'],
+  caption:'B 重新加入链尾，状态为 SYNCING。它一边接收新写入，一边从前一个节点 C 补齐历史数据。',
+  read:['只从 A 或 C 读',
+    ['客户端查看当前副本状态','B 已经在线，但尚未成为可读副本。'],
+    ['从 A、C 中择一读取','路由和版本检查通过后，读取已提交内容。'],
+    ['无需等待 B 同步完历史块','后台同步与前台读可以重叠，仍可能争用磁盘和网络。']],
+  write:['B 已参与新写入',
+    ['客户端 → A → C','假设这次只修改块内的 4 KiB。'],
+    ['C 把更新后的整块发给 B','B 的旧内容可能落后，只发 4 KiB 补丁会让其他字节仍然过时。'],
+    ['B 提交，确认沿 B → C → A 返回','写入需要等本次链上确认，无需等所有历史块都同步完成。']],
+  note:'B 同时把本地块的元数据发给 C。C 比对版本，只补齐缺失或落后的历史块。B 全部追平后才能参与普通读取。'
+ },
+ {
+  client:[20,'A → C → B'],server:[20,'A → C → B'],
+  caption:'B 的状态从 SYNCING 切换为 SERVING。默认顺序保持 A → C → B，三个副本都可以参与读取。',
+  read:['B 恢复提供读取',
+    ['客户端在 A、C、B 中选一个','本次示例让 B 接手。'],
+    ['B 校验路由和块状态','B 已完成同步，能够提供已提交的数据。'],
+    ['B 直接把数据返回客户端','读取同一块只需要一份完整副本。']],
+  write:['仍由 A 接收写入',
+    ['客户端向 A 提交','B 重新可读，写请求仍从链头进入。'],
+    ['A → C → B 依次转发','B 已追平，局部更新可正常按修改范围转发。'],
+    ['B → C → A 逐级确认','链头提交并回复客户端，三份副本共同保护最新内容。']],
+  note:'若配置了自动恢复首选顺序，管理服务还可继续调整链成员顺序。客户端始终按当前生效的路由读写。'
+ }
+];
+function showRetryPhase(index){
+ const p=rrPhases[index],outdated=p.client[0]!==p.server[0];
+ const snapshot=(label,[version,members])=>'<b>'+label+' · v'+version+'</b><strong>'+members+'</strong>';
+ const steps=(type,[title,...items])=>'<h4><b>'+type+'</b>'+title+'</h4><ol>'+items.map(([action,desc],i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><b>'+action+'</b>'+desc+'</li>').join('')+'</ol>';
+ document.querySelectorAll('[data-rr]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rr)===index)));
+ $('#rr-cache').innerHTML=snapshot('客户端缓存',p.client);
+ $('#rr-cache').classList.toggle('rr-old',outdated);
+ $('#rr-server').innerHTML=snapshot('服务端链成员',p.server);
+ $('#rr-match').classList.toggle('rr-old',outdated);
+ $('#rr-match').textContent=outdated?'版本不匹配':'版本一致';
+ $('#rr-caption').textContent=p.caption;
+ $('#rr-read').innerHTML=steps('读',p.read);
+ $('#rr-write').innerHTML=steps('写',p.write);
+ $('#rr-summary').textContent=p.note;
+}
+document.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>showRetryPhase(Number(b.dataset.rr)));
+showRetryPhase(0);
+
 // The FDS cells are unordered seed pairs. In Table 4 each column covers three pairs.
 const pmNodes=[...'ABCDEFG'];
 function comparePairs(node){
