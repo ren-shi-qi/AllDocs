@@ -802,6 +802,51 @@ details.extra{margin:8px 0 16px;background:white;border:1px solid var(--l);borde
  #route-retry .rr-caption,#route-retry .rr-summary{font-size:14px}
 }
 @media print{#route-retry{break-inside:avoid}}
+.px-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:stretch}
+.px-plot{--ink:#144ea2;--fill:#3c78d4;--mist:#edf4ff;display:flex;flex-direction:column;background:#fff;border:1px solid #cbdceb;border-radius:12px;padding:16px 19px;min-width:0}
+.px-plot.px-days{--ink:#006c60;--fill:#118d7e;--mist:#e7f6f2}
+.px-plot h4{font-size:19px;line-height:1.4;color:var(--ink);margin:0 0 3px}
+.px-plot .px-caption{font-size:14px;line-height:1.55;color:#526981;margin-bottom:12px}
+.px-plot .px-row{display:grid;grid-template-columns:87px 65px minmax(0,1fr) 52px;gap:12px;align-items:center;font-size:15px;line-height:1.3;min-height:36px;font-variant-numeric:tabular-nums}
+.px-row span:nth-child(2),.px-row b{text-align:right;white-space:nowrap}
+.px-plot b{color:var(--ink)}
+.px-row.px-key{font-size:13px;min-height:29px;color:#5a6d85;border-bottom:1px solid #dae4ed}
+.px-row.px-key i{font-style:normal;position:relative;height:19px}
+.px-row.px-key em{position:absolute;left:40%;transform:translateX(-50%);font-style:normal;white-space:nowrap;color:#91510a}
+.px-track{height:12px;display:block;background:#eef2f7;position:relative;border-radius:2px}
+.px-track i{display:block;height:100%;border-radius:2px;background:var(--fill)}
+.px-days .px-track:after{content:"";position:absolute;top:-12px;height:36px;left:40%;border-left:2px dashed #a65a09}
+.px-row.px-hot b{background:var(--mist);border-radius:4px;box-shadow:0 0 0 3px var(--mist)}
+.px-rows{flex:1;margin-bottom:10px}
+.px-plot .px-take{padding:10px 12px;border-radius:7px;font-size:15px;line-height:1.6;background:var(--mist)}
+.px-evidence{display:grid;grid-template-columns:1fr 1.14fr 1.17fr;gap:20px;background:#fff;border:1px solid #cbdceb;border-radius:11px;margin-top:13px;padding:14px 18px;font-size:14px;line-height:1.6}
+.px-evidence>div+div{border-left:1px solid #cfdeee;padding-left:19px}
+.px-evidence b{display:block;font-size:16px;color:#164c91;margin-bottom:2px}
+.px-evidence strong{color:#007165}
+#kv .px-method{display:block;font-size:13px;line-height:1.65;margin-top:9px}
+#kv .px-next{font-size:16px;line-height:1.7;margin:18px 0 7px;padding:12px 16px;border-left:4px solid #3065ba;background:#eaf2fd}
+#kv .px-next a{display:inline-block;font-size:14px}
+@media(max-width:1050px){
+ .px-plot{padding:14px}
+ .px-plot .px-row{grid-template-columns:77px 59px minmax(0,1fr) 45px;gap:9px;font-size:14px}
+ .px-plot .px-row.px-key{font-size:13px}
+ .px-charts{gap:10px}
+ .px-evidence{gap:12px}
+ .px-evidence>div+div{padding-left:12px}
+}
+@media(max-width:830px){
+ .px-charts,.px-evidence{grid-template-columns:minmax(0,1fr)}
+ .px-evidence>div+div{border:0;border-top:1px solid #dbe6ef;padding:9px 0 0}
+ .px-plot .px-take{font-size:14px}
+}
+@media(max-width:425px){
+ .px-plot,.px-evidence{padding:12px 10px}
+ .px-plot .px-row{grid-template-columns:67px 48px minmax(0,1fr) 42px;gap:6px;font-size:13px}
+ .px-plot h4{font-size:17px}
+ .px-plot .px-caption{font-size:13px;margin-bottom:6px}
+ .px-row.px-key em{font-size:12px}
+}
+@media print{.px-plot,.px-evidence{break-inside:avoid}}
 </style>
 <header><nav><b>DeepSeek　/　3FS</b><div><a href="#toc">目录</a><a href="#terms">术语</a><a href="#base">01　原理</a><a href="#reliability">02　可靠性</a><a href="#performance">03　性能与选型</a><a href="#appendix">附录</a></div></nav></header>
 <div class="hero"><div class="split" style="width:min(1120px,92%);margin:auto"><div><small>系统论文解读　 /　 2026.12.18　 ·　 约 20 分钟</small><h1>DeepSeek <em>3FS</em></h1><h2>原理、可靠性与性能选型</h2><p>论文披露，DeepSeek 每天服务的 token 超过 100 万亿个。一次追问换了台 GPU，上一轮的缓存还能用吗？跟着请求看数据怎么读、故障怎么处理、接口怎么选。</p></div><div><div class="row"><b>≈ 1 EiB</b><small>全部 3FS 集群存储量</small></div><div class="meter"><div></div></div><div class="row"><b style="color:#78dcca">≈ 100 PiB</b><small>其中约一成用于 KV Cache</small></div></div></div></div>
@@ -926,12 +971,37 @@ inference('恢复盘延迟从约 2 ms 升至 4 ms，但文件分布在数十至�
 '对照图 4 和图 5 的时间轴。设备端延迟明显上升，客户端整体曲线却变化不大。评估恢复影响时需要同时观察设备和应用两个视角。');
 
 pages.push({"notes":"每一格代表 64 KiB，先用两行图让大家数出 16 格和 10 格。后台转换以块为单位，论文举例是写满且约 30 分钟没有被覆盖。这样新写入不必同步更新分散在多台机器上的校验数据。普通文件的副本数据可以在首批请求里返回，EC 块要先取得布局再读分片。KV 客户端默认先读两种布局共有的 KvMetaChunk。客户端可以并行多读一份校验，利用最快到达的足够数量的响应减少等待。"});
-add('长前缀需要读带宽，隔天再用还需要缓存容量',85,'§2 · 据表 1、表 2 重绘',3,
-'<div class="flow"><b>前缀越长，涉及的块越多</b><b class="green">多块并发读取，考验随机读带宽</b></div>'+
-split('<div class="panel"><h3>读取上下文长度 · P90</h3><div>'+bar('Flash API',165/261*100,'165K')+bar('Pro API',100,'261K')+bar('Flash 聊天',157/261*100,'157K')+'</div><small>单位为 token，观测 3 天</small></div>',
-'<div class="panel"><h3>缓存块复用间隔 · P99</h3><div>'+bar('Flash API',1553/80712*100,'26 分',true)+bar('Pro API',2323/80712*100,'39 分',true)+bar('Flash 聊天',100,'22.4 小时',true)+bar('Pro 聊天',45966/80712*100,'12.8 小时',true)+'</div><small>观测 4 天，按秒换算</small></div>','two')+note('上下文、命中长度和块大小共同影响读取量。复用间隔越长，对保留时间的要求越高。'),
-'论文披露，DeepSeek 每天服务超过 100 万亿个 token。这个数字衡量总体服务规模，不能直接换算成缓存读取流量。左侧 P90 表示约九成请求在该长度以内，剩下的一成仍然很长。右侧看缓存块两次使用的时间间隔，Flash 聊天的第 99 百分位约为 22.4 小时。两个样本窗口不同，不能把两个分位数拼成同一个请求。');
-
+// Tables 1 and 2 have different measurement windows and populations.
+// Keep the raw values for the appendix. The bars show one percentile per panel.
+const pxContext=[
+ ['Flash API',14300,165000,259000,483000,1000000],
+ ['Pro API',54300,261000,371000,507000,1000000],
+ ['Flash 聊天',9500,157000,307000,632000,972000]
+];
+const pxIntervals=[
+ ['Flash API',8,161,163,1553,50130],
+ ['Pro API',13,108,243,2323,59938],
+ ['Flash 聊天',66,1545,8855,80712,198536],
+ ['Pro 聊天',37,391,1723,45966,166718]
+];
+const pxChart=(days,values)=>{
+ const hour=s=>(s/3600).toFixed(1);
+ const rows=values.map(([name,p50,p90,p95,p99,last])=>{
+  const prev=days?(p99/3600).toFixed(p99<3600?2:1):String(p50/10000);
+  const main=days?hour(last):(p90/10000).toFixed(1);
+  const width=days?last/(60*3600):p90/300000;
+  return '<div class="px-row'+(days&&last>=86400?' px-hot':'')+'"><span>'+name+'</span><span>'+prev+'</span><span class="px-track" aria-hidden="true"><i style="width:'+width*100+'%"></i></span><b>'+main+'</b></div>';
+ }).join('');
+ const key=days?'<span>P99</span><i><em>24 小时</em></i><b>P99.9</b>':'<span>P50</span><i></i><b>P90</b>';
+ return '<div class="px-plot'+(days?' px-days':'')+'"><h4>'+(days?'隔天复用，旧块要留得住':'长前缀命中，一次要读很多块')+'</h4>'+
+ '<div class="px-caption">'+(days?'表 2 · 缓存块复用间隔（小时）　条形为 P99.9':'表 1 · 读取上下文长度（万 token）　条形为 P90')+'</div>'+
+ '<div class="px-rows"><div class="px-row px-key"><span>V4 模型</span>'+key+'</div>'+rows+'</div>'+
+ '<div class="px-take">'+(days?'<b>两组聊天的 P99.9 都超过 24 小时。</b> 以 Flash 为例，P99 是 22.4 小时，P99.9 达到 55.1 小时。只留一天会错过部分复用。':'<b>三组请求的 P90 都超过 15 万 token。</b> 同一模型命中的前缀越长，需并发读回的 KV 块越多，对随机读带宽的要求越高。')+'</div></div>';
+};
+add('长前缀需要读带宽，隔天复用需要大容量',85,'§2 · 表 1、表 2',3,
+'<div id="prefix-demand" class="px-charts">'+pxChart(false,pxContext)+pxChart(true,pxIntervals)+'</div>'+
+'<small class="px-method">表 1 观测 3 天，上下文长度是可命中前缀的上限。表 2 观测 4 天，P99.9 表示约 99.9% 的复用间隔不超过该值。两表分别统计请求和缓存块。</small>',
+'论文披露，DeepSeek 每天服务超过 100 万亿个 token。一次要读多少，由实际命中的前缀和块大小决定。一次命中后要等多久才会再用，决定了旧块要在池里保留多久。两表的分位数不能拼成同一次请求。');
 pages.push({"notes":"注意三个不同的“类型”。论文里的 KV 类型区分同一前缀的不同缓存。KvMetaChunk 里的存储类型区分复制与 EC。论文还提到本地 RocksDB 的 2 字节类型前缀，用于区分普通文件块和缓存块。"});
 add('共享池日均读取 6.3 TiB/s，约一半请求在 14.7 ms 内读齐 KV',80,'§6.2 · 独立 KV Cache 集群',11,
 '<div class="kv-reading">'+fig(7,'同一天的集群带宽与单请求延迟')+
@@ -1356,13 +1426,16 @@ out+='<div class="summary-rows" id="chain-perf"><div><b>预处理 · 图 6</b><s
 '<div><b>训练 · 图 3</b><span>集群日均写入 0.25 TiB/s，峰值 <strong>3.23 TiB/s</strong>，约为日均的 13 倍。</span><span>按保存窗口规划带宽。论文未说明检查点实际用哪种接口。<a href="#checkpoint">看峰值原图 ↘</a></span></div>'+
 '<div class="emline"><b>换盘 · 图 4、5</b><span>副本盘恢复约 <strong>108 分钟</strong>。盘上延迟约翻倍，四个客户端总体表现稳定。</span><span>这次换盘体现了分散读流量的价值，无法推算 EC 的重建速度。<a href="#disk-test">看换盘曲线 ↘</a></span></div></div>';
 endTopic();
-topic('kv','3.3','KV 客户端的动机与实测','同是批量随机读，推理为什么要用缓存键取块？');
-out+='<p class="chapter-lead">训练样本的文件偏移可以预先编好索引。KV 不断新增、淘汰，USRBIO 仍要知道文件和偏移。<strong>专用客户端直接接收缓存键，省去缓存层维护文件区间的工作。</strong></p>'+
-'<div class="summary-rows"><div><b>前缀有多长？</b><span>V4-Flash 聊天上下文长度 P90 达 <strong>15.7 万 token</strong>。</span><span>前缀越长，可能复用的块越多。客户端批量读取分散的块，减少逐块往返。</span></div>'+
-'<div class="emline"><b>要保留多久？</b><span>同类聊天缓存块的复用间隔 P99 约 <strong>22.4 小时</strong>。</span><span>SSD 单位容量成本低于显存和内存。独立部署后，即使计算节点缩容，缓存容量也能保持稳定。</span></div></div>'+
-'<div class="study"><small>上下文长度只表示可能复用的范围。两组分位数来自不同观测窗口。'+ref(3,'论文表 1、2')+'</small><a href="#prefix-stats">更多分位数 ↘</a><a href="#pool-compare">本机与共享池 ↘</a><a href="#moon">Mooncake 的文件映射 ↘</a></div>';
+topic('kv','3.3','长前缀、隔天复用与 KV 读取实测','长前缀、隔天复用，为什么把 KV 存到共享 SSD 上？');
+out+='<p class="chapter-lead"><strong>长前缀占用的空间大，隔天复用又要求新旧缓存块同时保留。</strong> SSD 的单位容量成本低于 GPU 显存和主机内存，让 DeepSeek 能以较低成本保存几天的历史 KV。代价是命中后要从远端读回数据。</p>'+
+pages[11].body+
+'<div id="ssd-retention" class="px-evidence">'+
+'<div><b>共享 SSD 池约 100 PiB</b>独立部署后，计算集群缩容时缓存容量保持稳定。换一台机器也能复用旧块。</div>'+
+'<div><b>图 8 · 实际保留了多久？</b>一周内，从最后访问到淘汰，API 缓存至少保留 <strong>2.7 天</strong>，聊天缓存至少保留 <strong>7.7 天</strong>。</div>'+
+'<div><b>图 8 · 一周平均命中率</b>V4-Flash 约 <strong>95.0%</strong>，V4-Pro 约 <strong>97.6%</strong>。两者分别来自不同模型的线上流量。</div></div>'+
+'<div class="study"><small>'+ref(2,'表 1')+'　'+ref(3,'表 2 · SSD 选型')+'　'+ref(11,'图 8')+'</small><a href="#prefix-stats">完整分位数 ↘</a><a href="#pool-compare">本机与共享池 ↘</a><a href="#hit-study">图 8 与费用试算 ↘</a></div>'+
+'<div class="px-next"><b>怎样批量取回命中的块？</b> 训练样本能预先索引文件偏移，KV 块却在不断新增和淘汰。沿用 USRBIO，缓存层还要维护每个键对应的文件与偏移。<strong>专用客户端按缓存键批量取块。</strong> <a href="#moon">Mooncake 的文件映射 ↘</a></div>';
 item('data',pages[13].title,pages[13].body,ref(pages[13].page,pages[13].ref));
-out+='<div class="study"><small>图 8 中，API 和聊天缓存保留时间的观测下界分别为 2.7 天和 7.7 天。V4-Flash、V4-Pro 周均命中率分别为 95.0%、97.6%。</small><a href="#hit-study">图 8 与费用试算 ↘</a></div>';
 endTopic();
 out+='<div class="conclude"><h3>把三次选择分开</h3><p><b>用什么接口？</b> 文件先测 POSIX，批量提交和拷贝开销高时评估 USRBIO。按缓存键读写 KV 可用专用客户端。</p><p><b>用什么布局？</b> 经常局部更新的块保留副本，稳定满块可以用 EC 换容量。</p><p><b>坏了还能读吗？</b> 同时检查块状态有没有可用副本、数据能否取齐，以及故障时的响应时间。</p></div></section>';
 // Appendix. Each drill-down is collapsed until the reader follows a link or expands it.
@@ -1372,13 +1445,13 @@ aside('核心观点速查 · 设计、实测与适用边界','core-guide');
 out+='<small>按'+link(wechat,'公众号文章')+'的五个主题编排，其中第 3 项分为五个设计取舍。点击关键词查看图表、演示与出处。</small>';
 const guideRow=(name,point,refs)=>'<div class="core-row"><b>'+name+'</b><div>'+point+'</div><div class="core-links">'+refs.map(([id,label])=>'<a href="#'+id+'">'+label+'</a>').join('')+'</div></div>';
 out+=guideRow('01　版本与目标','从训练文件走向在线推理。vnext 在已有复制链和文件接口上增加 EC 与专用 KV 客户端。3FS 重视带宽、一致性和异构兼容，单次小 I/O 延迟与频繁增删文件是短板。',[['delta','版本沿革'],['interfaces','三个入口'],['io-model','小读上限'],['small-files','目录写入']])+
-guideRow('02　为何独立建池','长前缀可能跨越大量数据块，隔天复用又需要大容量。模型压缩减少每块占用，独立 SSD 池让空闲的计算节点也能复用历史前缀。',[['scenes','负载差异'],['prefix-stats','两组分位数'],['model-blocks','模型压缩'],['pool-compare','调度对照']])+
+guideRow('02　为何独立建池','长前缀命中考验读带宽。两组聊天缓存块复用间隔的 P99.9 都超过 46 小时。独立 SSD 池以较低的单位容量成本保留历史块，也能让不同计算节点共享。',[['scenes','负载差异'],['prefix-demand','长前缀与隔天复用'],['prefix-stats','完整分位数'],['model-blocks','模型压缩'],['pool-compare','调度对照']])+
 guideRow('03.1　客户端','保留 FUSE 兼容性，USRBIO 用共享缓冲区批量交付文件数据。推理取回 KV 后，引擎用 GDR 按层加载，计算节点网卡参与两个阶段。',[['io-path','Iov 与 Ior'],['file-paths','进程退出回收'],['api-paths','取回前缀'],['gpu-path','GDR 与 GDS']])+
 guideRow('03.2　文件元数据','FoundationDB 保证目录事务一致。只读打开省去持久化写，代价是放宽打开后删除文件的语义。同一文件的属性更新汇到同一服务再合并。',[['file-ops','目录事务'],['directory','更新与删除'],['metadata-ha','容错上限']])+
 guideRow('03.3　复制与 EC','BIBD 分散故障后的读流量。复制链按块分担读取，EC 在块内并行读片。稳定满块能转 EC，局部改写时回到副本，避免跨节点事务。',[['chain-reads','CRAQ'],['balance','BIBD 分流'],['route-retry','旧版读写'],['parallel-read','并行读取'],['convert','双向转换']])+
 guideRow('03.4　KV 专用通道','客户端按缓存键取块，存储节点仍维护本地索引。空间满时按 LRU 打孔，故障时按访问机会修复，减少对即将淘汰的冷块的写入。',[['hash-v1','从键到 SSD'],['kv-index','缓存表配置'],['local-kv','本地索引'],['eviction','打孔'],['lazy-repair','概率修复']])+
 guideRow('03.5　拥塞控制','论文部署中，接收端最多允许 32 个接收请求同时在途。发往同一节点的请求合成一次 RPC，只占一个名额。逐条发送更容易耗尽名额。',[['incast','收发与授权']])+
-guideRow('04　实测与运维','预处理看任务完成时间，训练看检查点写入峰值，推理同时看读齐 KV 的尾延迟和跨天命中率。换盘时应同时看磁盘与客户端曲线。',[['node-hardware','节点硬件'],['deployment-table','三类集群'],['graysort','排序'],['checkpoint','检查点'],['disk-test','换盘'],['cache-perf','推理'],['small-files','小文件与清理']])+
+guideRow('04　实测与运维','预处理看任务完成时间，训练看检查点写入峰值，推理同时看读齐 KV 的尾延迟、保留时间和一周命中率。换盘时应同时看磁盘与客户端曲线。',[['node-hardware','节点硬件'],['deployment-table','三类集群'],['graysort','排序'],['checkpoint','检查点'],['disk-test','换盘'],['cache-perf','推理'],['small-files','小文件与清理']])+
 guideRow('05　能否复现','模型和前缀分布、调度与成本都会改变结果。输入费用降幅不能代表总成本降幅。BIBD 大规模分组、112 KiB 压缩块的物理分片大小仍需核实。',[['hit-study','命中与计费'],['capacity-table','分片大小'],['fds-bibd','BIBD 与 FDS'],['takeaway','接入条件']]);
 endAside();
 appendixGroup('01','原理与接口','base');
@@ -1754,9 +1827,11 @@ out+='<p>空间可以按布局计算，故障时的响应时间需要实测。�
 use(9);
 out+=extra('换盘实验的范围与故障频次','<p>被换下的 SSD 存有约 25 TiB 副本数据。论文还报告，部署中约每两周至一个月遇到一次 SSD 故障，机械盘集群每周约有 5 块盘故障。这些是具体部署的观测频次，缺少相同的盘数量和观察窗口，不能据此计算两种介质的单盘故障率之比。</p>',ref(7,'§4')+'　'+ref(9,'§5.4')+'　'+ref(11,'§7'));
 endAside();
-aside('表 1、2 · 上下文长度与缓存块复用间隔','prefix-stats');
-use(11,'data','<p>论文报告每天服务超过 100 万亿个 token。存储要承担多少流量，还取决于前缀长度和复用间隔。以 V4-Flash 聊天为例，上下文长度的 P90 为 15.7 万 token，缓存块复用间隔的 P99 约为 22.4 小时。前者刻画可能复用的上下文长度，后者刻画块的两次访问间隔。实际读取量还取决于命中的长度与模型的块大小。</p>'+pages[11].body);
-out+=extra('表 1、2 · 上下文长度和缓存复用间隔的完整分位数',grid(['上下文长度 · 3 天','P50','P90','P95','P99','最大'],[['Flash API','14.3K','165K','259K','483K','1M'],['Pro API','54.3K','261K','371K','507K','1M'],['Flash 聊天','9.5K','157K','307K','632K','972K']])+grid(['复用间隔 · 4 天（秒）','P50','P90','P95','P99','P99.9'],[['Flash API',8,161,163,'1,553','50,130'],['Pro API',13,108,243,'2,323','59,938'],['Flash 聊天',66,'1,545','8,855','80,712','198,536'],['Pro 聊天',37,391,'1,723','45,966','166,718']])+'<p>表 1 三组请求的上下文长度 P50 均超过 9 千，P90 均超过 15 万，最长达 100 万 token。表 2 两组聊天的复用间隔 P99 均超过 12 小时，两组 API 的 P99.9 均超过 13 小时。前者决定可能要取多少块，后者关系到要留多久。表 1 未列 Pro 聊天，两个窗口的分位数不能拼成同一次请求。</p>',ref(2,'表 1')+'　'+ref(3,'表 2'));
+aside('表 1、2 · 上下文长度与缓存块复用间隔的完整分位数','prefix-stats');
+const pxFormat=(data,fmt)=>data.map(([name,...nums])=>[name,...nums.map(fmt)]);
+item('data','两张表分别统计请求和缓存块',grid(['上下文长度 · 3 天','P50','P90','P95','P99','最大'],pxFormat(pxContext,n=>n===1000000?'1M':n/1000+'K'))+
+grid(['复用间隔 · 4 天（秒）','P50','P90','P95','P99','P99.9'],pxFormat(pxIntervals,n=>n.toLocaleString('en-US')))+
+'<p>表 1 只列了三组请求，未单列 Pro 聊天。表 2 中，Flash 和 Pro 聊天缓存块的 P99.9 分别为 198,536 秒和 166,718 秒，换算后约为 55.1 小时和 46.3 小时。API 的 P99.9 也都超过 13 小时。<a href="#prefix-demand">回到长前缀与隔天复用图 ↑</a></p>',ref(2,'表 1')+'　'+ref(3,'表 2'),pages[11].notes);
 endAside();
 aside('KV 客户端 · 旧版用文件偏移，新版用缓存键','kv-vs-file');
 out+='<div id="kv-why"><h3>样本和 KV 都是批量随机读，为什么用不同接口？</h3><p>打包样本时，数据集索引可以预先记录每条样本的文件偏移。推理缓存不断写入、淘汰，应用用缓存键标识每个块。<strong>如果沿用文件接口，缓存层还要持续维护键与文件位置的对应关系。</strong></p></div>'+
@@ -1772,10 +1847,10 @@ extra('文件方案的两种取舍 · 独立文件或合并存放',pair('<b>假�
 out+='<p>如果同一前缀隔天再被访问，原计算节点可能已经下线。共享 SSD 池让另一台节点也能按缓存键读回尚未淘汰的块。<a href="#cache-perf">图 7</a>反映整套系统表现，无法单独量出更换客户端的收益。</p>';
 endAside();
 aside('调度对照 · 计算节点本地缓存与独立共享池');
-item('ext','隔了几个小时，下一次请求还要回到原来的机器吗？',
-'<div id="pool-compare"><p>论文观测中，V4-Flash 缓存块的复用间隔 P99 约为 22.4 小时。要让这些块留得住，得有足够的容量。等请求再次到来，还要看接手的机器能不能读到它们。</p>'+
+item('ext','隔天再来，下一次请求还要回到原来的机器吗？',
+'<div id="pool-compare"><p>以隔天再次访问同一个前缀为例。即使缓存容量足够，调度器也得把请求交给能读到旧块的计算节点。切换 A 的状态，看看 B 能否直接接手。</p>'+
 '<div class="pool-points"><div><b>为什么用 SSD？</b>相比 GPU 显存和主机内存，SSD 单位容量成本更低，适合长期保留大量历史块。</div><div><b>为什么独立部署？</b>计算节点缩容时，存储池容量保持不变。节点 B 接手请求，也能读到 A 之前写入的块。</div></div>'+
-'<div class="board"><div class="row"><h4>同一个前缀 K，首次由 A 处理，数小时后再次请求</h4><div class="pick" role="group" aria-label="原计算节点的状态"><button data-pool="idle">A 空闲</button><button data-pool="busy">A 忙碌</button><button data-pool="gone">A 已下线</button></div></div>'+
+'<div class="board"><div class="row"><h4>同一个前缀 K，首次由 A 处理，隔天再次请求</h4><div class="pick" role="group" aria-label="原计算节点的状态"><button data-pool="idle">A 空闲</button><button data-pool="busy">A 忙碌</button><button data-pool="gone">A 已下线</button></div></div>'+
 '<div class="pools" aria-live="polite">'+['local','shared'].map((k,j)=>'<div class="pool-side '+k+'"><h4>'+(j?'独立共享 · K 已写入 3FS':'仅本机缓存 · K 只在 A 的内存')+'</h4><div class="pool-nodes"><div class="pool-a"><b></b><span></span></div><div class="pool-b"><b>B · 空闲</b><span>'+(j?'可访问共享池':'本机没有 K')+'</span></div></div><div class="pool-path"></div><p></p></div>').join('')+'</div>'+
 '<small>对照示例只改变计算节点 A 的状态。左侧假设没有其他副本或迁移，右侧假设 K 已持久化、仍未淘汰且存储服务可用。图示说明调度选择，未测量延迟。</small></div></div>'+
 note('<b>约 100 PiB 是 DeepSeek 部署的共享池容量。</b> 这个数值不能从 P99 复用间隔直接算出，还要知道每秒新增多少不同的块、每块多大、希望保留多久。共享让调度更灵活，代价是读取落盘块要经过网络和 SSD。')+
